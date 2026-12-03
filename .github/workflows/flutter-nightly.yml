@@ -9,6 +9,10 @@ on:
 
 jobs:
   run-flutter-nightly-build:
+    # Neo Desk: у организации токен по умолчанию только на чтение,
+    # а сборка загружает файлы в релиз nightly форка
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
