@@ -11,6 +11,9 @@ on:
 
 jobs:
   run-flutter-tag-build:
+    # NeoDesk: токен организации по умолчанию только на чтение, а flutter-build запрашивает contents: write
+    permissions:
+      contents: write
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
