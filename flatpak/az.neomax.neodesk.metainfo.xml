@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>az.neomax.neodesk</id>
+  <developer id="az.neomax">
+    <name>NeomaxTech</name>
+  </developer>
+  <launchable type="desktop-id">az.neomax.neodesk.desktop</launchable>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>NeoDesk</name>
+  <summary>Secure remote desktop access</summary>
+  <description>
+    <p>
+        NeoDesk is a remote desktop application by NeomaxTech for remote support and administration.
+    </p>
+    <ul>
+      <li> Works on Windows, macOS, Linux, iOS and Android. </li>
+      <li> Supports VP8 / VP9 / AV1 software codecs, and H264 / H265 hardware codecs. </li>
+      <li> P2P connection with end-to-end encryption based on NaCl. </li>
+    </ul>
+    <p>
+        Based on RustDesk.
+    </p>
+  </description>
+  <categories>
+    <category>Utility</category>
+  </categories>
+  <url type="homepage">https://neomax.az/neodesk</url>
+  <requires>
+    <display_length compare="ge">600</display_length>
+    <internet>always</internet>
+  </requires>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+</component>

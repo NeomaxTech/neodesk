@@ -14,6 +14,14 @@ import shutil
 from xml.sax.saxutils import quoteattr
 
 g_indent_unit = "\t"
+
+# Default product identity of this fork. A build with any other --app-name is
+# treated like a custom client (random component GUIDs, name substitution).
+DEFAULT_APP_NAME = "NeoDesk"
+DEFAULT_MANUFACTURER = "NeomaxTech"
+# Fixed UpgradeCode of NeoDesk, generated for this fork so that the MSI never
+# upgrades or collides with a RustDesk installation. Never change it.
+NEODESK_UPGRADE_CODE = "32AD5EC6-9F54-43CD-A33D-FCD8DF100E28"
 g_version = ""
 g_build_date = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 
@@ -27,15 +35,15 @@ g_arpsystemcomponent = {
     },
     "Contact": {
         "msi": "ARPCONTACT",
-        "v": "https://github.com/rustdesk/rustdesk",
+        "v": "https://neomax.az",
     },
     "HelpLink": {
         "msi": "ARPHELPLINK",
-        "v": "https://github.com/rustdesk/rustdesk/issues/",
+        "v": "https://neomax.az/neodesk",
     },
     "ReadMe": {
         "msi": "ARPREADME",
-        "v": "https://github.com/rustdesk/rustdesk",
+        "v": "https://neomax.az/neodesk",
     },
 }
 
@@ -81,7 +89,7 @@ def make_parser():
         help='Connection type, e.g. "incoming", "outgoing". Default is empty, means incoming-outgoing',
     )
     parser.add_argument(
-        "--app-name", type=str, default="RustDesk", help="The app name."
+        "--app-name", type=str, default=DEFAULT_APP_NAME, help="The app name."
     )
     parser.add_argument(
         "-v", "--version", type=str, default="", help="The app version."
@@ -93,7 +101,7 @@ def make_parser():
         "-m",
         "--manufacturer",
         type=str,
-        default="Purslane Tech Pte. Ltd.",
+        default=DEFAULT_MANUFACTURER,
         help="The app manufacturer.",
     )
     return parser
@@ -243,7 +251,10 @@ def put_app_exe_on_media2():
 
 def gen_pre_vars(args, dist_dir):
     def func(lines, index_start):
-        upgrade_code = uuid.uuid5(uuid.NAMESPACE_OID, app_name + ".exe")
+        if app_name == DEFAULT_APP_NAME:
+            upgrade_code = NEODESK_UPGRADE_CODE
+        else:
+            upgrade_code = uuid.uuid5(uuid.NAMESPACE_OID, app_name + ".exe")
 
         indent = g_indent_unit * 1
         to_insert_lines = [
@@ -276,7 +287,7 @@ def replace_app_name_in_langs(app_name):
         with open(file_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
         for i, line in enumerate(lines):
-            lines[i] = line.replace("RustDesk", app_name)
+            lines[i] = line.replace(DEFAULT_APP_NAME, app_name)
         with open(file_path, "w", encoding="utf-8") as f:
             f.writelines(lines)
 
@@ -498,14 +509,12 @@ def init_global_vars(dist_dir, app_name, args):
 
 
 def update_license_file(app_name):
-    if app_name == "RustDesk":
+    if app_name == DEFAULT_APP_NAME:
         return
     license_file = Path(sys.argv[0]).parent.joinpath("Package/License.rtf")
     with open(license_file, "r", encoding="utf-8") as f:
         license_content = f.read()
-    license_content = license_content.replace("website rustdesk.com and other ", "")
-    license_content = license_content.replace("RustDesk", app_name)
-    license_content = re.sub(r"Purslane(?: Tech Pte\.)? Ltd", app_name, license_content, flags=re.IGNORECASE)
+    license_content = license_content.replace(DEFAULT_APP_NAME, app_name)
     with open(license_file, "w", encoding="utf-8") as f:
         f.write(license_content)
 
@@ -544,7 +553,7 @@ if __name__ == "__main__":
     if not gen_pre_vars(args, dist_dir):
         sys.exit(-1)
 
-    if app_name != "RustDesk":
+    if app_name != DEFAULT_APP_NAME:
         replace_component_guids_in_wxs()
 
     if not gen_upgrade_info():

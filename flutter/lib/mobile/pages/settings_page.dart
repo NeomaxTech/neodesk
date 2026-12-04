@@ -38,7 +38,7 @@ class SettingsPage extends StatefulWidget implements PageShape {
   State<SettingsPage> createState() => _SettingsState();
 }
 
-const url = 'https://rustdesk.com/';
+const url = 'https://neomax.az';
 
 enum KeepScreenOn {
   never,
@@ -1066,7 +1066,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
                 title: Text('${translate('Version')}: $version'),
                 value: Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text('rustdesk.com',
+                  child: Text('neomax.az',
                       style: TextStyle(
                         decoration: TextDecoration.underline,
                       )),
@@ -1099,8 +1099,19 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
-                  launchUrlString('https://rustdesk.com/privacy.html'),
+                  launchUrlString('https://neomax.az/neodesk/privacy'),
               leading: Icon(Icons.privacy_tip),
+            ),
+            SettingsTile(
+              title: Text('© 2026 NeomaxTech'),
+              value: Padding(
+                padding: EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                    'NeoDesk is free software under AGPL-3.0, based on RustDesk © Purslane Tech Pte. Ltd.\nhttps://github.com/NeomaxTech/neodesk'),
+              ),
+              onPressed: (context) =>
+                  launchUrlString('https://github.com/NeomaxTech/neodesk'),
+              leading: Icon(Icons.copyright),
             )
           ],
         ),
@@ -1212,16 +1223,28 @@ void showAbout(OverlayDialogManager dialogManager) {
         Text('Version: $version'),
         InkWell(
             onTap: () async {
-              const url = 'https://rustdesk.com/';
+              const url = 'https://neomax.az';
               await launchUrl(Uri.parse(url));
             },
             child: Padding(
               padding: EdgeInsets.symmetric(vertical: 8),
-              child: Text('rustdesk.com',
+              child: Text('neomax.az',
                   style: TextStyle(
                     decoration: TextDecoration.underline,
                   )),
             )),
+        Text('© 2026 NeomaxTech'),
+        Text(
+            'NeoDesk is free software under AGPL-3.0,\nbased on RustDesk © Purslane Tech Pte. Ltd.'),
+        InkWell(
+            onTap: () async {
+              await launchUrl(
+                  Uri.parse('https://github.com/NeomaxTech/neodesk'));
+            },
+            child: Text('https://github.com/NeomaxTech/neodesk',
+                style: TextStyle(
+                  decoration: TextDecoration.underline,
+                ))),
       ]),
       actions: [],
     );
