@@ -1076,6 +1076,21 @@ pub fn check_software_update() {
     }
 }
 
+/// App name of the stock NeoDesk build. Builds with any other app name (white-label MSP
+/// builds) are custom clients and do not use the stock update channel.
+pub const STOCK_APP_NAME: &str = "NeoDesk";
+/// GitHub owner/repository that publishes stock NeoDesk releases and signed update metadata.
+pub(crate) const UPDATE_RELEASE_OWNER: &str = "NeomaxTech";
+pub(crate) const UPDATE_RELEASE_REPO: &str = "neodesk";
+
+/// `https://github.com/<owner>/<repo>/releases/download/<release_id>/`
+#[cfg(not(any(target_os = "android", target_os = "ios")))]
+pub(crate) fn update_release_download_url_prefix(release_id: &str) -> String {
+    format!(
+        "https://github.com/{UPDATE_RELEASE_OWNER}/{UPDATE_RELEASE_REPO}/releases/download/{release_id}/"
+    )
+}
+
 pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
     let url = url::Url::parse(update_url)?;
     if url.scheme() != "https" || url.host_str() != Some("github.com") {
@@ -1106,10 +1121,12 @@ pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String>
     };
     let segments = segments.collect::<Vec<_>>();
     let release_id = match segments.as_slice() {
-        ["rustdesk", "rustdesk", "releases", "tag", release_id] => *release_id,
-        ["rustdesk", "rustdesk", "releases", "tag", release_id, ""] => *release_id,
+        [UPDATE_RELEASE_OWNER, UPDATE_RELEASE_REPO, "releases", "tag", release_id] => *release_id,
+        [UPDATE_RELEASE_OWNER, UPDATE_RELEASE_REPO, "releases", "tag", release_id, ""] => {
+            *release_id
+        }
         _ => bail!(
-            "Update URL is not a RustDesk release tag URL: {}",
+            "Update URL is not a NeoDesk release tag URL: {}",
             update_url
         ),
     };
@@ -1183,7 +1200,7 @@ fn process_software_update_check_response(bytes: Bytes) -> ResultType<()> {
 }
 
 // No need to check `danger_accept_invalid_cert` for now.
-// Because the url is always `https://api.rustdesk.com/version/latest`.
+// Because the url is always `https://rs.neomax.az/version/latest`.
 #[tokio::main(flavor = "current_thread")]
 pub async fn do_check_software_update() -> hbb_common::ResultType<()> {
     let (request, url) =
@@ -2716,7 +2733,12 @@ pub fn get_builtin_option(key: &str) -> String {
 
 #[inline]
 pub fn is_custom_client() -> bool {
-    get_app_name() != "RustDesk"
+    is_custom_app_name(&get_app_name())
+}
+
+#[inline]
+fn is_custom_app_name(app_name: &str) -> bool {
+    app_name != STOCK_APP_NAME
 }
 
 pub fn verify_login(_raw: &str, _id: &str) -> bool {
@@ -3128,33 +3150,55 @@ mod tests {
     }
 
     #[test]
-    fn parses_stable_rustdesk_release_url() {
-        let update_url = "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6";
+    fn parses_stable_neodesk_release_url() {
+        let update_url = "https://github.com/NeomaxTech/neodesk/releases/tag/1.5.3";
 
-        assert_eq!(release_id_from_update_url(update_url).unwrap(), "v1.4.6");
-        assert_eq!(display_version_from_release_id("v1.4.6").unwrap(), "1.4.6");
+        assert_eq!(release_id_from_update_url(update_url).unwrap(), "1.5.3");
+        assert_eq!(display_version_from_release_id("1.5.3").unwrap(), "1.5.3");
         assert_eq!(
             release_id_from_update_url(&format!("{update_url}/")).unwrap(),
-            "v1.4.6"
+            "1.5.3"
         );
+        assert_eq!(
+            release_id_from_update_url("https://github.com/NeomaxTech/neodesk/releases/tag/v1.5.3")
+                .unwrap(),
+            "v1.5.3"
+        );
+        assert_eq!(display_version_from_release_id("v1.5.3").unwrap(), "1.5.3");
+        assert_eq!(
+            update_release_download_url_prefix("1.5.3"),
+            "https://github.com/NeomaxTech/neodesk/releases/download/1.5.3/"
+        );
+    }
+
+    #[test]
+    fn stock_neodesk_is_not_a_custom_client() {
+        // APP_NAME itself is mutated by other tests in this process, so check the name rule.
+        assert_eq!(STOCK_APP_NAME, "NeoDesk");
+        assert!(!is_custom_app_name("NeoDesk"));
+        assert!(is_custom_app_name("RustDesk"));
+        assert!(is_custom_app_name("AcmeRemote"));
+        assert!(is_custom_app_name("neodesk"));
     }
 
     #[test]
     fn rejects_untrusted_release_urls_and_unstable_versions() {
         for update_url in [
-            "http://github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com:8443/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com:443/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://user@github.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://example.com/rustdesk/rustdesk/releases/tag/v1.4.6",
-            "https://github.com/other/rustdesk/releases/tag/v1.4.6",
-            "https://github.com/rustdesk/other/releases/tag/v1.4.6",
-            "https://github.com/rustdesk/rustdesk/releases/download/v1.4.6/rustdesk.exe",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6?x=1",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6#asset",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1.4.6/extra",
-            "https://github.com/rustdesk/rustdesk/releases/tag/v1%2F4%2F6",
-            "https://github.com/rustdesk/rustdesk/releases/tag/%2e%2e",
+            "http://github.com/NeomaxTech/neodesk/releases/tag/1.5.3",
+            "https://github.com:8443/NeomaxTech/neodesk/releases/tag/1.5.3",
+            "https://github.com:443/NeomaxTech/neodesk/releases/tag/1.5.3",
+            "https://user@github.com/NeomaxTech/neodesk/releases/tag/1.5.3",
+            "https://example.com/NeomaxTech/neodesk/releases/tag/1.5.3",
+            "https://github.com/other/neodesk/releases/tag/1.5.3",
+            "https://github.com/NeomaxTech/other/releases/tag/1.5.3",
+            "https://github.com/rustdesk/rustdesk/releases/tag/1.5.3",
+            "https://github.com/neomaxtech/neodesk/releases/tag/1.5.3",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1.5.3/neodesk.exe",
+            "https://github.com/NeomaxTech/neodesk/releases/tag/1.5.3?x=1",
+            "https://github.com/NeomaxTech/neodesk/releases/tag/1.5.3#asset",
+            "https://github.com/NeomaxTech/neodesk/releases/tag/1.5.3/extra",
+            "https://github.com/NeomaxTech/neodesk/releases/tag/1%2F5%2F3",
+            "https://github.com/NeomaxTech/neodesk/releases/tag/%2e%2e",
         ] {
             assert!(release_id_from_update_url(update_url).is_err());
         }

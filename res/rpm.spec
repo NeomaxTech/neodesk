@@ -3,7 +3,7 @@ Version:    1.5.3
 Release:    0
 Summary:    NeoDesk remote desktop
 License:    GPL-3.0
-URL:        https://neomax.az/neodesk
+URL:        https://desk.neomax.az
 Vendor:     NeomaxTech <support@neomax.az>
 Requires:   gtk3 libxcb libXfixes alsa-lib libva2 gstreamer1-plugins-base
 Recommends: libayatana-appindicator-gtk3 libxdo

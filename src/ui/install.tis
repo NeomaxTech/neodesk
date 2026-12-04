@@ -50,7 +50,7 @@ class Install: Reactor.Component {
     }
 
     event click $(#agreement) {
-        view.open_url("https://neomax.az/neodesk/privacy");
+        view.open_url("https://desk.neomax.az/privacy");
     }
 
     event click $(#submit) {

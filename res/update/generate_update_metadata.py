@@ -21,11 +21,12 @@ from update_metadata_policy import (
     validate_release_base_url,
 )
 
-APP_NAME = "rustdesk"
+APP_NAME = "neodesk"
+METADATA_FILE_NAME = "neodesk-update.json"
 SCHEMA_VERSION = 1
 SIGNATURE_ALGORITHM = "ed25519"
-SIGNATURE_CONTEXT = b"RustDesk update metadata v1\n"
-KEY_ID = "2026-ed25519-main"
+SIGNATURE_CONTEXT = b"NeoDesk update metadata v1\n"
+KEY_ID = "2026-ed25519-neodesk"
 SEED_ENV = "RUSTDESK_UPDATE_ED25519_SEED"
 PUBLIC_KEY_ENV = "RUSTDESK_UPDATE_ED25519_PUBLIC_KEY"
 
@@ -268,8 +269,8 @@ def build_parser():
     sign.add_argument("--package-id", required=True)
     sign.add_argument("--release-base-url", required=True)
     sign.add_argument("--published-at", required=True)
-    sign.add_argument("--metadata-out", required=True)
-    sign.add_argument("--signature-out", required=True)
+    sign.add_argument("--metadata-out", default=METADATA_FILE_NAME)
+    sign.add_argument("--signature-out", default=f"{METADATA_FILE_NAME}.sig")
     sign.set_defaults(func=command_sign)
     verify = commands.add_parser("verify")
     verify.add_argument("--metadata", required=True)

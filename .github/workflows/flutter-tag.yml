@@ -16,4 +16,6 @@ jobs:
     with:
       upload-artifact: true
       upload-tag: ${{ github.ref_name }}
-      publish-update-metadata: ${{ github.repository == 'rustdesk/rustdesk' }}
+      # Signed update metadata only for stable x.y.z / vx.y.z tags of the NeoDesk repository;
+      # the client ignores any other release id.
+      publish-update-metadata: ${{ github.repository == 'NeomaxTech/neodesk' && github.ref_type == 'tag' && !contains(github.ref_name, '-') }}

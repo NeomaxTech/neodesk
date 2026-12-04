@@ -1709,8 +1709,8 @@ class RustdeskImpl {
   }
 
   bool isCustomClient({dynamic hint}) {
-    // is_custom_client() checks if app name is not "RustDesk"
-    return mainGetAppNameSync(hint: hint) != "RustDesk";
+    // is_custom_client() checks if app name is not "NeoDesk"
+    return mainGetAppNameSync(hint: hint) != "NeoDesk";
   }
 
   bool isDisableSettings({dynamic hint}) {

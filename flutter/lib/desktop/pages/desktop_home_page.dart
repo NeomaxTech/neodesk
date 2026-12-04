@@ -442,11 +442,11 @@ class _DesktopHomePageState extends State<DesktopHomePage>
     if (!bind.isCustomClient() &&
         updateUrl.isNotEmpty &&
         !isCardClosed &&
-        bind.mainUriPrefixSync().contains('rustdesk')) {
+        bind.mainUriPrefixSync().contains('neodesk')) {
       final isToUpdate = (isWindows || isMacOS) && bind.mainIsInstalled();
       String btnText = isToUpdate ? 'Update' : 'Download';
       GestureTapCallback onPressed = () async {
-        final Uri url = Uri.parse('https://neomax.az/neodesk/download');
+        final Uri url = Uri.parse('https://desk.neomax.az/');
         await launchUrl(url);
       };
       if (isToUpdate) {
@@ -496,19 +496,19 @@ class _DesktopHomePageState extends State<DesktopHomePage>
           launchUrl(Uri.parse(
               'x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture'));
           watchIsCanScreenRecording = true;
-        }, help: 'Help', link: 'https://neomax.az/neodesk/docs/macos/#enable-permissions');
+        }, help: 'Help', link: 'https://desk.neomax.az/docs/macos/#enable-permissions');
       } else if (!isOutgoingOnly && !bind.mainIsProcessTrusted(prompt: false)) {
         return buildInstallCard("Permissions", "config_acc", "Configure",
             () async {
           bind.mainIsProcessTrusted(prompt: true);
           watchIsProcessTrust = true;
-        }, help: 'Help', link: 'https://neomax.az/neodesk/docs/macos/#enable-permissions');
+        }, help: 'Help', link: 'https://desk.neomax.az/docs/macos/#enable-permissions');
       } else if (!bind.mainIsCanInputMonitoring(prompt: false)) {
         return buildInstallCard("Permissions", "config_input", "Configure",
             () async {
           bind.mainIsCanInputMonitoring(prompt: true);
           watchIsInputMonitoring = true;
-        }, help: 'Help', link: 'https://neomax.az/neodesk/docs/macos/#enable-permissions');
+        }, help: 'Help', link: 'https://desk.neomax.az/docs/macos/#enable-permissions');
       } else if (!isOutgoingOnly &&
           !svcStopped.value &&
           bind.mainIsInstalled() &&
@@ -550,21 +550,21 @@ class _DesktopHomePageState extends State<DesktopHomePage>
               marginTop: LinuxCards.isEmpty ? 20.0 : 5.0,
               help: 'Help',
               link: currentIsWayland
-                  ? 'https://neomax.az/neodesk/docs/linux/#x11-required'
-                  : 'https://neomax.az/neodesk/docs/linux/#login-screen'));
+                  ? 'https://desk.neomax.az/docs/linux/#x11-required'
+                  : 'https://desk.neomax.az/docs/linux/#login-screen'));
         }
       } else if (bind.mainCurrentIsWayland()) {
         LinuxCards.add(buildInstallCard(
             "Warning", "wayland_experiment_tip", "", () async {},
             marginTop: LinuxCards.isEmpty ? 20.0 : 5.0,
             help: 'Help',
-            link: 'https://neomax.az/neodesk/docs/linux/#x11-required'));
+            link: 'https://desk.neomax.az/docs/linux/#x11-required'));
       } else if (bind.mainIsLoginWayland()) {
         LinuxCards.add(buildInstallCard("Warning",
             "Login screen using Wayland is not supported", "", () async {},
             marginTop: LinuxCards.isEmpty ? 20.0 : 5.0,
             help: 'Help',
-            link: 'https://neomax.az/neodesk/docs/linux/#login-screen'));
+            link: 'https://desk.neomax.az/docs/linux/#login-screen'));
       }
       if (LinuxCards.isNotEmpty) {
         return Column(

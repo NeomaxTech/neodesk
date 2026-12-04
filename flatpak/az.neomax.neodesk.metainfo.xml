@@ -25,7 +25,7 @@
   <categories>
     <category>Utility</category>
   </categories>
-  <url type="homepage">https://neomax.az/neodesk</url>
+  <url type="homepage">https://desk.neomax.az</url>
   <requires>
     <display_length compare="ge">600</display_length>
     <internet>always</internet>

@@ -1,7 +1,13 @@
 use crate::{
-    common::{display_version_from_release_id, release_id_from_update_url},
+    common::{
+        display_version_from_release_id, release_id_from_update_url,
+        update_release_download_url_prefix, UPDATE_RELEASE_OWNER, UPDATE_RELEASE_REPO,
+    },
     hbbs_http::create_http_client_with_url_strict,
-    update_metadata::{UpdateArtifactQuery, UpdateMetadataRequirements, VerifiedUpdateArtifact},
+    update_metadata::{
+        UpdateArtifactQuery, UpdateMetadataRequirements, VerifiedUpdateArtifact,
+        UPDATE_METADATA_FILE_NAME,
+    },
 };
 use hbb_common::{bail, ResultType};
 use std::{
@@ -106,9 +112,8 @@ pub(super) fn verified_update_artifact_from_release_page_url(
 ) -> ResultType<VerifiedUpdateArtifact> {
     let release_id = release_id_from_update_url(update_url)?;
     let display_version = display_version_from_release_id(&release_id)?;
-    let expected_artifact_url_prefix =
-        format!("https://github.com/rustdesk/rustdesk/releases/download/{release_id}/");
-    let metadata_url = format!("{expected_artifact_url_prefix}rustdesk-update.json");
+    let expected_artifact_url_prefix = update_release_download_url_prefix(&release_id);
+    let metadata_url = format!("{expected_artifact_url_prefix}{UPDATE_METADATA_FILE_NAME}");
     let signature_url = format!("{metadata_url}.sig");
     let metadata_bytes = fetch_update_sidecar_bytes(&metadata_url)?;
     let signature_bytes = fetch_update_sidecar_bytes(&signature_url)?;
@@ -177,8 +182,8 @@ pub fn get_update_download_file_from_url(url: &str) -> Option<PathBuf> {
     let tag = segments.next()?;
     let filename = segments.next()?;
 
-    if owner != "rustdesk"
-        || repo != "rustdesk"
+    if owner != UPDATE_RELEASE_OWNER
+        || repo != UPDATE_RELEASE_REPO
         || releases != "releases"
         || download != "download"
         || tag.is_empty()
@@ -214,29 +219,30 @@ mod tests {
     #[test]
     fn update_download_file_accepts_expected_github_asset_urls() {
         let file = get_update_download_file_from_url(
-            "https://github.com/rustdesk/rustdesk/releases/download/1.4.0/rustdesk-1.4.0-x86_64.dmg",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1.5.3/neodesk-1.5.3-x86_64.dmg",
         )
         .expect("valid GitHub release asset URL");
 
         assert_eq!(
             file.file_name().and_then(|name| name.to_str()),
-            Some("rustdesk-1.4.0-x86_64.dmg")
+            Some("neodesk-1.5.3-x86_64.dmg")
         );
     }
 
     #[test]
     fn update_download_file_rejects_untrusted_or_malformed_urls() {
         for url in [
-            "http://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
-            "https://example.com/rustdesk.exe",
-            "https://github.com/other/project/releases/download/1/rustdesk.exe",
-            "https://github.com/rustdesk/rustdesk/releases/download/1/",
-            "https://github.com/rustdesk/rustdesk/releases/download/1/nested/rustdesk.exe",
-            "https://github.com/rustdesk/rustdesk/releases/download/1/C:rustdesk.exe",
-            "https://user@github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
-            "https://github.com:443/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
-            "https://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe?download=1",
-            "https://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe#download",
+            "http://github.com/NeomaxTech/neodesk/releases/download/1/neodesk.exe",
+            "https://example.com/neodesk.exe",
+            "https://github.com/other/project/releases/download/1/neodesk.exe",
+            "https://github.com/rustdesk/rustdesk/releases/download/1/rustdesk.exe",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1/",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1/nested/neodesk.exe",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1/C:neodesk.exe",
+            "https://user@github.com/NeomaxTech/neodesk/releases/download/1/neodesk.exe",
+            "https://github.com:443/NeomaxTech/neodesk/releases/download/1/neodesk.exe",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1/neodesk.exe?download=1",
+            "https://github.com/NeomaxTech/neodesk/releases/download/1/neodesk.exe#download",
             "not a url",
         ] {
             assert!(get_update_download_file_from_url(url).is_none(), "{url}");

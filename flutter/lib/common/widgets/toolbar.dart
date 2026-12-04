@@ -19,7 +19,7 @@ import 'package:url_launcher/url_launcher.dart';
 bool isEditOsPassword = false;
 const String kPeerOptionAllowWaylandKeyboard = 'allow-wayland-keyboard';
 const String kWaylandKeyboardIssueUrl =
-    'https://neomax.az/neodesk/docs/linux/';
+    'https://desk.neomax.az/docs/linux/';
 final Set<String> _waylandKeyboardPromptSuppressedConnectionIds = <String>{};
 
 Future<bool> openWaylandKeyboardIssueUrl() {

@@ -233,9 +233,9 @@ class _InstallPageBodyState extends State<_InstallPageBody>
                           InkWell(
                             hoverColor: Colors.transparent,
                             onTap: () => launchUrlString(
-                                'https://neomax.az/neodesk/privacy'),
+                                'https://desk.neomax.az/privacy'),
                             child: Tooltip(
-                              message: 'https://neomax.az/neodesk/privacy',
+                              message: 'https://desk.neomax.az/privacy',
                               child: Row(children: [
                                 Icon(Icons.launch_outlined, size: 16)
                                     .marginOnly(right: 5),

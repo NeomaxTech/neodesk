@@ -2663,7 +2663,7 @@ class _AboutState extends State<_About> {
                       .marginSymmetric(vertical: 4.0)),
               InkWell(
                   onTap: () {
-                    launchUrlString('https://neomax.az/neodesk/privacy');
+                    launchUrlString('https://desk.neomax.az/privacy');
                   },
                   child: Text(
                     translate('Privacy Statement'),

@@ -39,11 +39,11 @@ g_arpsystemcomponent = {
     },
     "HelpLink": {
         "msi": "ARPHELPLINK",
-        "v": "https://neomax.az/neodesk",
+        "v": "https://desk.neomax.az",
     },
     "ReadMe": {
         "msi": "ARPREADME",
-        "v": "https://neomax.az/neodesk",
+        "v": "https://desk.neomax.az",
     },
 }
 

@@ -20,19 +20,22 @@ use artifact::{validate_artifact, validate_artifact_file_name, ArtifactUrlPolicy
 #[cfg(target_os = "macos")]
 pub(crate) use offline::{verify_offline_update_metadata, OfflineUpdateMetadataRequirements};
 
-const UPDATE_METADATA_SIGNATURE_CONTEXT: &[u8] = b"RustDesk update metadata v1\n";
-const UPDATE_APP: &str = "rustdesk";
-pub(crate) const PUBLIC_UPDATE_PACKAGE_ID: &str = "rustdesk";
+const UPDATE_METADATA_SIGNATURE_CONTEXT: &[u8] = b"NeoDesk update metadata v1\n";
+const UPDATE_APP: &str = "neodesk";
+pub(crate) const PUBLIC_UPDATE_PACKAGE_ID: &str = "neodesk";
+pub(crate) const UPDATE_METADATA_FILE_NAME: &str = "neodesk-update.json";
 const METADATA_SCHEMA_VERSION: u32 = 1;
 const SIGNATURE_SCHEMA_VERSION: u32 = 1;
 const SIGNATURE_ALGORITHM: &str = "ed25519";
 
+// base64 I2snfY6dhPzU9XA0s2SuJt/CHGmyWG7s2QH+URVzyZU=; CI's `check-key` compares it with the
+// RUSTDESK_UPDATE_ED25519_PUBLIC_KEY repository variable before publishing.
 const TRUSTED_UPDATE_KEYS: &[TrustedUpdateKey] = &[TrustedUpdateKey {
-    key_id: "2026-ed25519-main",
+    key_id: "2026-ed25519-neodesk",
     algorithm: SIGNATURE_ALGORITHM,
     public_key: [
-        52, 214, 32, 65, 191, 134, 137, 75, 157, 74, 67, 221, 150, 161, 118, 215, 218, 35, 236,
-        156, 127, 120, 133, 156, 197, 141, 37, 22, 47, 106, 181, 177,
+        35, 107, 39, 125, 142, 157, 132, 252, 212, 245, 112, 52, 179, 100, 174, 38, 223, 194, 28,
+        105, 178, 88, 110, 236, 217, 1, 254, 81, 21, 115, 201, 149,
     ],
 }];
 

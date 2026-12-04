@@ -1099,7 +1099,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
             SettingsTile(
               title: Text(translate("Privacy Statement")),
               onPressed: (context) =>
-                  launchUrlString('https://neomax.az/neodesk/privacy'),
+                  launchUrlString('https://desk.neomax.az/privacy'),
               leading: Icon(Icons.privacy_tip),
             ),
             SettingsTile(

@@ -94,7 +94,7 @@ class ConnectStatus: Reactor.Component {
     }
 
     event click $(#setup-server) () {
-        handler.open_url("https://neomax.az/neodesk/docs/");
+        handler.open_url("https://desk.neomax.az/docs/");
     }
 }
 
@@ -602,7 +602,7 @@ class MyIdMenu: Reactor.Component {
         msgbox("custom-nocancel-nook-hasclose", translate("About") + " " + name, "<div style='line-height: 2em'> \
             <div>Version: " + handler.get_version() + " \
             <div>Fingerprint: " + handler.get_fingerprint() + " \
-            <div .link .custom-event url='https://neomax.az/neodesk/privacy'>" + translate("Privacy Statement") + "</div> \
+            <div .link .custom-event url='https://desk.neomax.az/privacy'>" + translate("Privacy Statement") + "</div> \
             <div .link .custom-event url='https://neomax.az'>" + translate("Website") + "</div> \
 	    <div style='background: #2c8cff; color: white; padding: 1em; margin-top: 1em;'>&copy; 2026 NeomaxTech\
             <br />NeoDesk is free software under AGPL-3.0, based on RustDesk &copy; Purslane Tech Pte. Ltd.\
@@ -839,7 +839,7 @@ class UpdateMe: Reactor.Component {
     }
 
     event click $(#install-me) {
-        handler.open_url("https://neomax.az/neodesk/download");
+        handler.open_url("https://desk.neomax.az/");
         return;
         if (!is_win) {
             handler.open_url("https://neomax.az");
@@ -892,7 +892,7 @@ class TrustMe: Reactor.Component {
     }
     
     event click $(#help-me) {
-        handler.open_url("https://neomax.az/neodesk/docs/macos/#enable-permissions");
+        handler.open_url("https://desk.neomax.az/docs/macos/#enable-permissions");
     }
 }
 
@@ -912,7 +912,7 @@ class CanScreenRecording: Reactor.Component {
     }
     
     event click $(#help-me) {
-        handler.open_url("https://neomax.az/neodesk/docs/macos/#enable-permissions");
+        handler.open_url("https://desk.neomax.az/docs/macos/#enable-permissions");
     }
 }
 
@@ -944,7 +944,7 @@ class FixWayland: Reactor.Component {
     }
 
     event click $(#help-me) {
-        handler.open_url("https://neomax.az/neodesk/docs/linux/#x11-required");
+        handler.open_url("https://desk.neomax.az/docs/linux/#x11-required");
     }
 }
 
@@ -958,7 +958,7 @@ class ModifyDefaultLogin: Reactor.Component {
     }
 
     event click $(#help-me) {
-        handler.open_url("https://neomax.az/neodesk/docs/linux/#x11-required");
+        handler.open_url("https://desk.neomax.az/docs/linux/#x11-required");
     }
 }
 

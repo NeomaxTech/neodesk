@@ -17,10 +17,10 @@
 		-->
 		<!--<Property Id="ARPCOMMENTS" Value="!(loc.AR_Comment)" />
 		<Property Id="ARPCONTACT" Value="https://neomax.az" />
-		<Property Id="ARPHELPLINK" Value="https://neomax.az/neodesk" />
-		<Property Id="ARPREADME" Value="https://neomax.az/neodesk" />
+		<Property Id="ARPHELPLINK" Value="https://desk.neomax.az" />
+		<Property Id="ARPREADME" Value="https://desk.neomax.az" />
 		<Property Id="ARPURLINFOABOUT" Value="https://neomax.az" />
-		<Property Id="ARPURLUPDATEINFO" Value="https://neomax.az/neodesk" />-->
+		<Property Id="ARPURLUPDATEINFO" Value="https://desk.neomax.az" />-->
 
 		<Property Id="ARPPRODUCTICON" Value="AppIcon" />
 

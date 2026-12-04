@@ -5,8 +5,8 @@ use hbb_common::{
 use std::{io::Read, path::Path};
 
 const UPDATE_SIDECAR_MAX_BYTES: u64 = 1024 * 1024;
-const PUBLIC_MACOS_BUNDLE_ID: &str = "com.carriez.rustdesk";
-const MACOS_UPDATE_USAGE: &str = "Usage: --update [update.dmg --metadata rustdesk-update.json --signature rustdesk-update.json.sig]";
+const PUBLIC_MACOS_BUNDLE_ID: &str = "az.neomax.neodesk";
+const MACOS_UPDATE_USAGE: &str = "Usage: --update [update.dmg --metadata neodesk-update.json --signature neodesk-update.json.sig]";
 const LEGACY_UPDATE_WARNING: &str =
     "legacy offline update: signed metadata not found; release hash was not verified";
 
@@ -168,16 +168,16 @@ mod tests {
         assert_eq!(
             MacosUpdateArguments::VerifiedDmg {
                 dmg_path: "update.dmg",
-                metadata_path: "rustdesk-update.json",
-                signature_path: "rustdesk-update.json.sig",
+                metadata_path: "neodesk-update.json",
+                signature_path: "neodesk-update.json.sig",
             },
             parse_macos_update_args(&args(&[
                 "--update",
                 "update.dmg",
                 "--metadata",
-                "rustdesk-update.json",
+                "neodesk-update.json",
                 "--signature",
-                "rustdesk-update.json.sig",
+                "neodesk-update.json.sig",
             ]))
             .unwrap()
         );
@@ -186,12 +186,12 @@ mod tests {
     #[test]
     fn resolves_public_and_custom_update_package_identity() {
         assert_eq!(
-            "rustdesk",
-            expected_update_package_id(false, Some("com.carriez.rustdesk".to_owned())).unwrap()
+            "neodesk",
+            expected_update_package_id(false, Some("az.neomax.neodesk".to_owned())).unwrap()
         );
         assert_eq!(
-            "com.example.rustdesk-custom",
-            expected_update_package_id(true, Some("com.example.rustdesk-custom".to_owned()))
+            "com.example.neodesk-custom",
+            expected_update_package_id(true, Some("com.example.neodesk-custom".to_owned()))
                 .unwrap()
         );
         assert_eq!(
@@ -200,8 +200,13 @@ mod tests {
                 .unwrap()
         );
         assert_eq!(
+            "az.neomax.neodesk",
+            expected_update_package_id(true, Some("az.neomax.neodesk".to_owned())).unwrap()
+        );
+        // The upstream RustDesk bundle no longer maps to the public package id.
+        assert_eq!(
             "com.carriez.rustdesk",
-            expected_update_package_id(true, Some("com.carriez.rustdesk".to_owned())).unwrap()
+            expected_update_package_id(false, Some("com.carriez.rustdesk".to_owned())).unwrap()
         );
         assert!(expected_update_package_id(false, None).is_err());
         assert!(expected_update_package_id(true, None).is_err());
