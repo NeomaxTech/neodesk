@@ -1,5 +1,5 @@
 Name:       neodesk
-Version:    1.5.3
+Version:    1.5.4
 Release:    0
 Summary:    NeoDesk remote desktop
 License:    GPL-3.0

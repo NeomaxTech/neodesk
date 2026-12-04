@@ -18,7 +18,7 @@ AppDir:
     id: neodesk
     name: neodesk
     icon: neodesk
-    version: 1.5.3
+    version: 1.5.4
     exec: usr/share/neodesk/neodesk
     exec_args: $@
   apt:
