@@ -78,7 +78,10 @@ class _NdHomeLiveState extends State<NdHomeLive> {
   Widget build(BuildContext context) {
     final sections = _sections;
     final selected = sections.indexOf(_section).clamp(0, sections.length - 1);
+    // Upstream's remote-block wrapper is a loose Stack: without expand this
+    // Stack would size to the offstage widget (0×0) and draw nothing.
     return Stack(
+      fit: StackFit.expand,
       children: [
         // Keeps stateGlobal.svcStatus fresh; we draw the status ourselves.
         const Offstage(child: OnlineStatusWidget()),
