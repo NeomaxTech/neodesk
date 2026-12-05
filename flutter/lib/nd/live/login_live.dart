@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_hbb/common.dart' show CustomAlertDialog;
 
 import '../l10n.dart';
 import '../pages/login_screen.dart';
@@ -80,6 +81,18 @@ Widget ndSignInDialog({
       }),
     ),
   );
+}
+
+/// Upstream's dialog manager only takes a CustomAlertDialog; this one draws
+/// [child] instead of upstream's frame.
+CustomAlertDialog ndAsUpstreamDialog(Widget child) => _NdUpstreamDialog(child: child);
+
+class _NdUpstreamDialog extends CustomAlertDialog {
+  const _NdUpstreamDialog({required this.child}) : super(content: const SizedBox.shrink());
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => child;
 }
 
 /// Our message for upstream's "field is empty" errors; server errors pass

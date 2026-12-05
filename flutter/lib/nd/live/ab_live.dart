@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/common.dart' hide Dialog;
 import 'package:flutter_hbb/common/widgets/peer_card.dart' show connectInPeerTab;
 import 'package:flutter_hbb/models/ab_model.dart' show ForcePullAb;
 import 'package:flutter_hbb/models/model.dart';

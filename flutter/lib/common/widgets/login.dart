@@ -965,7 +965,7 @@ Future<bool?> _openLoginDialog() async {
         }
       }
 
-      return Obx(() {
+      return ndAsUpstreamDialog(Obx(() {
         final options = loginOptions.toList();
         final optionsLoading = loginOptionsInProgress.value;
         final optionsError = loginOptionsError.value;
@@ -1002,7 +1002,7 @@ Future<bool?> _openLoginDialog() async {
                 ]),
           loginFocus: userFocusNode,
         );
-      });
+      }));
     }
 
     final title = Row(
@@ -1136,7 +1136,7 @@ Future<bool?> verificationCodeDialog(
     getOnSubmit() => codeField.isReady ? onVerify : null;
 
     if (NdFeatures.screens && isDesktop) {
-      return ndSignInDialog(
+      return ndAsUpstreamDialog(ndSignInDialog(
         step: NdSignInStep.code,
         onSkip: () {
           close(false);
@@ -1154,7 +1154,7 @@ Future<bool?> verificationCodeDialog(
           onVerify();
         },
         onOtherAccount: () => close(false),
-      );
+      ));
     }
 
 
