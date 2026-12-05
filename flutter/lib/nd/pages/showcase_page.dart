@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../widgets/widgets.dart';
+import 'screens_showcase.dart';
 
 /// All NeoDesk components side by side in the light and dark theme, for
 /// checking against the design canvases. Opened with NEODESK_SHOWCASE=1.
@@ -16,19 +17,110 @@ class NdShowcaseApp extends StatelessWidget {
       title: 'NeoDesk — компоненты',
       debugShowCheckedModeBanner: false,
       theme: light,
-      home: Scaffold(
-        body: LayoutBuilder(builder: (context, box) {
-          final wide = box.maxWidth >= 1200;
-          final lightPane = Theme(data: light, child: const _Pane(title: 'Светлая тема'));
-          final darkPane = Theme(data: dark, child: const _Pane(title: 'Тёмная тема'));
-          if (wide) {
-            return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: lightPane),
-              Expanded(child: darkPane),
+      home: _ShowcaseHome(light: light, dark: dark),
+    );
+  }
+}
+
+class _ShowcaseHome extends StatefulWidget {
+  const _ShowcaseHome({required this.light, required this.dark});
+  final ThemeData light;
+  final ThemeData dark;
+
+  @override
+  State<_ShowcaseHome> createState() => _ShowcaseHomeState();
+}
+
+class _ShowcaseHomeState extends State<_ShowcaseHome> {
+  /// null: components; otherwise one of the screens.
+  NdScreenSample? _screen;
+
+  @override
+  Widget build(BuildContext context) {
+    final light = widget.light;
+    final dark = widget.dark;
+    return Scaffold(
+      body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Theme(
+          data: light,
+          child: Builder(builder: (context) {
+            final c = NdColors.of(context);
+            return Container(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+              decoration: BoxDecoration(
+                color: c.surfaceRaised,
+                border: Border(bottom: BorderSide(color: c.line)),
+              ),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: NdSegmented<int>(
+                  segments: [
+                    const NdSegment(-1, 'Компоненты'),
+                    for (final s in NdScreenSample.values) NdSegment(s.index, ndScreenSampleTitle(s)),
+                  ],
+                  value: _screen?.index ?? -1,
+                  onChanged: (v) => setState(() => _screen = v < 0 ? null : NdScreenSample.values[v]),
+                ),
+              ),
+            );
+          }),
+        ),
+        Expanded(
+          child: LayoutBuilder(builder: (context, box) {
+            final wide = box.maxWidth >= 1200;
+            final Widget lightPane;
+            final Widget darkPane;
+            if (_screen == null) {
+              lightPane = Theme(data: light, child: const _Pane(title: 'Светлая тема'));
+              darkPane = Theme(data: dark, child: const _Pane(title: 'Тёмная тема'));
+            } else {
+              lightPane = Theme(data: light, child: _ScreenPane(sample: _screen!));
+              darkPane = Theme(data: dark, child: _ScreenPane(sample: _screen!));
+            }
+            if (wide) {
+              return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Expanded(child: lightPane),
+                Expanded(child: darkPane),
+              ]);
+            }
+            return ListView(children: [
+              SizedBox(height: box.maxHeight, child: lightPane),
+              SizedBox(height: box.maxHeight, child: darkPane),
             ]);
-          }
-          return ListView(children: [lightPane, darkPane]);
-        }),
+          }),
+        ),
+      ]),
+    );
+  }
+}
+
+/// One screen in its design frame, scaled down to fit the pane.
+class _ScreenPane extends StatelessWidget {
+  const _ScreenPane({required this.sample});
+  final NdScreenSample sample;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NdColors.of(context);
+    final size = ndScreenSampleSize(sample);
+    return Container(
+      color: c.lineSoft,
+      padding: const EdgeInsets.all(16),
+      alignment: Alignment.topCenter,
+      child: FittedBox(
+        fit: BoxFit.contain,
+        alignment: Alignment.topCenter,
+        child: Container(
+          width: size.width,
+          height: size.height,
+          decoration: BoxDecoration(border: Border.all(color: c.line)),
+          child: ClipRect(
+            child: DefaultTextStyle(
+              style: NdText.body.copyWith(color: c.ink),
+              child: NdScreenSampleView(key: ValueKey(sample), sample: sample),
+            ),
+          ),
+        ),
       ),
     );
   }

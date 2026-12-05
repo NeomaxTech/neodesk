@@ -1,5 +1,6 @@
 export '../theme/theme.dart';
 export 'basics.dart';
+export 'brand.dart';
 export 'button.dart';
 export 'device_row.dart';
 export 'id.dart';

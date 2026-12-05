@@ -25,6 +25,8 @@ import './popup_menu.dart';
 import './kb_layout_type_chooser.dart';
 import 'package:flutter_hbb/utils/scale.dart';
 import 'package:flutter_hbb/common/widgets/custom_scale_base.dart';
+import 'package:flutter_hbb/nd/features.dart';
+import 'package:flutter_hbb/nd/live/session_live.dart';
 
 enum _ToolbarEdge { top, right, bottom, left }
 
@@ -857,6 +859,32 @@ class _RemoteToolbarState extends State<RemoteToolbar> {
     }
     if (!isWeb) toolbarItems.add(_RecordMenu());
     toolbarItems.add(_CloseMenu(id: widget.id, ffi: widget.ffi));
+    if (NdFeatures.screens && isHorizontal) {
+      // NeoDesk: our session bar; chat and close are its own buttons, the
+      // other menus go under "More".
+      final more = toolbarItems
+          .where((w) => w is! _ChatMenu && w is! _CloseMenu)
+          .toList();
+      final bar = Padding(
+        padding: edge == _ToolbarEdge.top
+            ? const EdgeInsets.fromLTRB(8, 8, 8, 0)
+            : const EdgeInsets.fromLTRB(8, 0, 8, 8),
+        child: NdSessionBarLive(
+          id: widget.id,
+          ffi: widget.ffi,
+          more: Theme(
+            data: themeData(),
+            child: Row(mainAxisSize: MainAxisSize.min, children: more),
+          ),
+        ),
+      );
+      final handle = _buildDraggableCollapse(context, edge, isHorizontal);
+      return Flex(
+        direction: Axis.vertical,
+        mainAxisSize: MainAxisSize.min,
+        children: edge == _ToolbarEdge.top ? [bar, handle] : [handle, bar],
+      );
+    }
     final toolbarBorderRadius = BorderRadius.all(Radius.circular(4.0));
     // innerAxis: how the toolbar icons themselves flow.
     // outerAxis: how the toolbar block and the handle stack against each other

@@ -27,6 +27,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 import '../../common/widgets/dialog.dart';
 import '../../common/widgets/login.dart';
+import '../../nd/features.dart';
+import '../../nd/live/settings_live.dart';
 
 const double _kTabWidth = 200;
 const double _kTabHeight = 42;
@@ -276,6 +278,19 @@ class _DesktopSettingPageState extends State<DesktopSettingPage>
   @override
   Widget build(BuildContext context) {
     super.build(context);
+    if (NdFeatures.screens) {
+      return Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.background,
+        body: _buildBlock(children: <Widget>[
+          Expanded(
+            child: NdSettingsLive(
+              initialTab: ndSettingsTabFor(selectedTab.value),
+              externalTab: selectedTab,
+            ),
+          ),
+        ]),
+      );
+    }
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       body: _buildBlock(
