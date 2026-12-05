@@ -86,7 +86,7 @@ class NdTheme {
     final rustdesk = base.extension<ColorThemeExtension>();
     final extensions = <ThemeExtension<dynamic>>[
       for (final e in base.extensions.values)
-        if (e is! ColorThemeExtension) e,
+        if (e is! ColorThemeExtension) e as dynamic,
       if (rustdesk != null)
         rustdesk.copyWith(
           border: c.line,
