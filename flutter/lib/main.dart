@@ -29,6 +29,7 @@ import 'mobile/pages/home_page.dart';
 import 'mobile/pages/server_page.dart';
 import 'mobile/widgets/deploy_dialog.dart';
 import 'models/platform_model.dart';
+import 'nd/showcase.dart';
 
 /// Basic window and launch properties.
 int? kWindowId;
@@ -41,6 +42,11 @@ Future<void> main(List<String> args) async {
 
   debugPrint("launch args: $args");
   kBootArgs = List.from(args);
+
+  if (ndShowcaseRequested()) {
+    await runNdShowcase(MyTheme.lightTheme, MyTheme.darkTheme);
+    return;
+  }
 
   if (!isDesktop) {
     runMobileApp();
