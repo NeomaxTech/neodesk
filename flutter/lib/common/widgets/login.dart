@@ -14,6 +14,10 @@ import '../../common.dart';
 import '../../consts.dart';
 import './dialog.dart';
 import './oidc_auth_status.dart';
+import '../../nd/features.dart';
+import '../../nd/l10n.dart';
+import '../../nd/live/login_live.dart';
+import '../../nd/pages/login_screen.dart' show NdSignInStep, NdCodeKind;
 
 const kOpSvgList = [
   'github',
@@ -947,6 +951,60 @@ Future<bool?> _openLoginDialog() async {
           );
         });
 
+    if (NdFeatures.screens && isDesktop) {
+      ndCbLogin(Map<String, dynamic> authBody) async {
+        LoginResponse? resp;
+        try {
+          resp = gFFI.userModel.getLoginResponseFromAuthBody(authBody);
+        } catch (e) {
+          debugPrint('Failed to parse oidc login body: "$authBody"');
+        }
+        close(true);
+        if (resp != null) {
+          handleLoginResponse(resp, false, null);
+        }
+      }
+
+      return Obx(() {
+        final options = loginOptions.toList();
+        final optionsLoading = loginOptionsInProgress.value;
+        final optionsError = loginOptionsError.value;
+        return ndSignInDialog(
+          step: NdSignInStep.credentials,
+          onSkip: onDialogCancel,
+          login: username,
+          password: password,
+          onSubmit: onLogin,
+          loginError: ndSignInFieldError(
+              usernameMsg, username, NdL.m.signInMissingLogin),
+          passwordError: ndSignInFieldError(
+              passwordMsg, password, NdL.m.signInMissingPassword),
+          busy: isInProgress,
+          showPasswordLogin: !hideAccountPasswordLogin,
+          ssoLoading: hideAccountPasswordLogin && optionsLoading,
+          ssoError: optionsError,
+          onRetrySso: optionsLoading ? null : fetchLoginOptions,
+          sso: options.isEmpty
+              ? null
+              : Wrap(spacing: 8, runSpacing: 8, children: [
+                  for (final e in options)
+                    SizedBox(
+                      width: 172,
+                      child: WidgetOP(
+                        config: ConfigOP(op: e['name'], icon: e['icon']),
+                        curOP: curOP,
+                        cbLogin: ndCbLogin,
+                        startAuth: oidcAuth.start,
+                        cancelAuth: oidcAuth.cancelCurrent,
+                        canStartAuth: oidcAuth.canStart,
+                      ),
+                    ),
+                ]),
+          loginFocus: userFocusNode,
+        );
+      });
+    }
+
     final title = Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1076,6 +1134,29 @@ Future<bool?> verificationCodeDialog(
           );
 
     getOnSubmit() => codeField.isReady ? onVerify : null;
+
+    if (NdFeatures.screens && isDesktop) {
+      return ndSignInDialog(
+        step: NdSignInStep.code,
+        onSkip: () {
+          close(false);
+          gFFI.dialogManager.dismissAll();
+        },
+        code: code,
+        codeKind:
+            isEmailVerification ? NdCodeKind.email : NdCodeKind.authenticator,
+        email: user?.email,
+        codeError: errorText,
+        busy: isInProgress,
+        onConfirm: (raw) {
+          code.value = TextEditingValue(text: raw);
+          errorText = null;
+          onVerify();
+        },
+        onOtherAccount: () => close(false),
+      );
+    }
+
 
     return CustomAlertDialog(
         title: Text(translate("Verification code")),

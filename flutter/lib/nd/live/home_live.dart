@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';
-import 'package:flutter_hbb/common/widgets/peer_tab_page.dart';
+import 'package:flutter_hbb/common/widgets/login.dart' show loginDialog;
 import 'package:flutter_hbb/desktop/pages/connection_page.dart' show OnlineStatusWidget;
 import 'package:flutter_hbb/models/model.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
@@ -14,6 +14,8 @@ import 'package:get/get.dart';
 import '../l10n.dart';
 import '../pages/main_screen.dart';
 import '../widgets/widgets.dart';
+import 'ab_live.dart';
+import 'first_run_live.dart';
 import 'live_common.dart';
 import 'settings_live.dart';
 
@@ -41,6 +43,9 @@ class _NdHomeLiveState extends State<NdHomeLive> {
     ndInitLocale();
     // connect() and the address book fill the ID field through GetX.
     Get.put<IDTextEditingController>(_idController);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ndShowFirstRunDoneOnce(context);
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (_idController.text.isEmpty) {
         final last = await bind.mainGetLastRemoteId();
@@ -112,10 +117,7 @@ class _NdHomeLiveState extends State<NdHomeLive> {
                           ? () => setState(() => _section = _Section.addressBook)
                           : null,
                     ),
-                    _Section.addressBook => NdSectionPage(
-                      title: NdL.s.navAddressBook,
-                      child: const PeerTabPage(),
-                    ),
+                    _Section.addressBook => const NdAddressBookLive(onSignIn: loginDialog),
                     _Section.settings => const NdSettingsLive(),
                   },
               ],

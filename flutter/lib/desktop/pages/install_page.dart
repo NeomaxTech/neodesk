@@ -7,6 +7,8 @@ import 'package:flutter_hbb/desktop/widgets/install_directory_confirmation.dart'
 import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/models/state_model.dart';
+import 'package:flutter_hbb/nd/features.dart';
+import 'package:flutter_hbb/nd/live/first_run_live.dart';
 import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -155,6 +157,29 @@ class _InstallPageBodyState extends State<_InstallPageBody>
 
   @override
   Widget build(BuildContext context) {
+    if (NdFeatures.screens) {
+      return Scaffold(
+        backgroundColor: null,
+        body: NdFirstRunLive(
+          startMenu: startmenu,
+          desktopIcon: desktopicon,
+          printer: printer,
+          enabled: btnEnabled,
+          installing: showProgress,
+          path: controller,
+          onChangePath: selectInstallPath,
+          onInstall: install,
+          onRunWithout: bind.installShowRunWithoutInstall()
+              ? null
+              : () => bind.installRunWithoutInstall(),
+          pathNote: ValueListenableBuilder<TextEditingValue>(
+            valueListenable: controller,
+            builder: (context, value, child) =>
+                InstallDirectoryWarning(directoryPath: value.text),
+          ),
+        ),
+      );
+    }
     final double em = 13;
     final isDarkTheme = MyTheme.currentThemeMode() == ThemeMode.dark;
     return Scaffold(

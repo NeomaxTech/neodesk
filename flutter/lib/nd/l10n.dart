@@ -2,6 +2,10 @@ import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
+import 'l10n_more.dart';
+
+export 'l10n_more.dart';
+
 /// NeoDesk interface strings in Russian, Azerbaijani and English.
 ///
 /// Every window of the desktop client runs its own Flutter engine, so the
@@ -22,6 +26,13 @@ class NdL {
     if (code.startsWith('ru')) return NdStrings.ru;
     return _systemFallback();
   }
+
+  /// Sign-in, address book and first-run strings, same language as [s].
+  static NdMoreStrings get m => switch (s.code) {
+        'az' => NdMoreStrings.az,
+        'en' => NdMoreStrings.en,
+        _ => NdMoreStrings.ru,
+      };
 
   static String _code() {
     final r = resolver?.call() ?? '';
