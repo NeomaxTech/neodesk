@@ -4,6 +4,7 @@ import 'package:dash_chat_2/dash_chat_2.dart' show ChatMessage;
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/shared_state.dart';
+import 'package:flutter_hbb/common/widgets/dialog.dart' show clientClose;
 import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/models/chat_model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
@@ -13,6 +14,7 @@ import '../features.dart';
 import '../l10n.dart';
 import '../pages/mobile_active_screen.dart' show NdChatLine;
 import '../pages/mobile_session_screen.dart';
+import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
 
 String _deviceName(String id) {
