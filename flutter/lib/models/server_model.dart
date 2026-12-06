@@ -1,3 +1,5 @@
+import '../nd/features.dart';
+import '../nd/live/mobile_client_live.dart' show ndShowMobileConsent;
 import 'dart:async';
 import 'dart:convert';
 
@@ -600,6 +602,10 @@ class ServerModel with ChangeNotifier {
   }
 
   void showLoginDialog(Client client) {
+    if (NdFeatures.screens && isAndroid) {
+      ndShowMobileConsent(client);
+      return;
+    }
     showClientDialog(
       client,
       client.isFileTransfer

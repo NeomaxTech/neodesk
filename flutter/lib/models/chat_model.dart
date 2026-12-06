@@ -21,6 +21,7 @@ import '../common.dart';
 import '../common/widgets/overlay.dart';
 import '../desktop/pages/server_page.dart' show checkClickTime;
 import '../main.dart';
+import '../nd/features.dart';
 import 'model.dart';
 
 class MessageKey {
@@ -406,7 +407,9 @@ class ChatModel with ChangeNotifier {
     final messagekey = MessageKey(peerId, id);
 
     // mobile: first message show overlay icon
-    if (!isDesktop && chatIconOverlayEntry == null) {
+    // NeoDesk: on the phone being helped, chat lives on "My screen".
+    if (!isDesktop && chatIconOverlayEntry == null &&
+        !(NdFeatures.screens && isAndroid && id != clientModeID)) {
       showChatIconOverlay();
     }
     // show chat page

@@ -8,9 +8,12 @@ import 'first_run_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
 import 'main_screen.dart';
+import 'mobile_active_screen.dart';
 import 'mobile_address_book_screen.dart';
+import 'mobile_consent_screen.dart';
 import 'mobile_history_screen.dart';
 import 'mobile_main_screen.dart';
+import 'mobile_share_screen.dart';
 import 'mobile_shell.dart';
 import 'session_bar.dart';
 import 'settings_screen.dart';
@@ -36,6 +39,12 @@ enum NdScreenSample {
   phoneAddressBook,
   phoneAddDevice,
   phoneHistory,
+  phoneShareOff,
+  phoneShareOn,
+  phoneConsent,
+  phoneActive,
+  phoneActiveLog,
+  phoneEnded,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -57,6 +66,12 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneAddressBook => 'Телефон: книга',
       NdScreenSample.phoneAddDevice => 'Телефон: новое устройство',
       NdScreenSample.phoneHistory => 'Телефон: история',
+      NdScreenSample.phoneShareOff => 'Телефон: доступ выключен',
+      NdScreenSample.phoneShareOn => 'Телефон: ждём подключения',
+      NdScreenSample.phoneConsent => 'Телефон: запрос',
+      NdScreenSample.phoneActive => 'Телефон: идёт сессия',
+      NdScreenSample.phoneActiveLog => 'Телефон: что происходит',
+      NdScreenSample.phoneEnded => 'Телефон: сессия закончена',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -65,7 +80,13 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneMain ||
       NdScreenSample.phoneAddressBook ||
       NdScreenSample.phoneAddDevice ||
-      NdScreenSample.phoneHistory =>
+      NdScreenSample.phoneHistory ||
+      NdScreenSample.phoneShareOff ||
+      NdScreenSample.phoneShareOn ||
+      NdScreenSample.phoneConsent ||
+      NdScreenSample.phoneActive ||
+      NdScreenSample.phoneActiveLog ||
+      NdScreenSample.phoneEnded =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -120,6 +141,16 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   final _abNewId = TextEditingController(text: '557 302 841');
   final _abNewName = TextEditingController(text: 'Склад-ПК');
   String? _abNewClient = 'Альфа-Строй';
+  bool _shareOn = true;
+  bool _cControl = true;
+  bool _cFiles = false;
+  bool _aControl = true;
+  final _aSince = DateTime.now().subtract(const Duration(minutes: 4, seconds: 12));
+  final _aInput = TextEditingController();
+  List<NdChatLine> _aChat = const [
+    NdChatLine(mine: false, text: 'Здравствуйте! Вижу ваш экран. Откройте, пожалуйста, настройки почты.', time: '14:29'),
+    NdChatLine(mine: true, text: 'Открыла', time: '14:30'),
+  ];
   NdHistDir _phoneHistDir = NdHistDir.outgoing;
   String? _phoneHistOpen = 's1';
 
@@ -148,6 +179,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     _query.dispose();
     _histQuery.dispose();
     _phoneId.dispose();
+    _aInput.dispose();
     _abQuery.dispose();
     _abNewId.dispose();
     _abNewName.dispose();
@@ -195,6 +227,44 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
           ),
         ])),
       NdScreenSample.phoneHistory => _phone(_phoneHistory()),
+      NdScreenSample.phoneShareOff => _phone(_phoneShare(false), nav: 1),
+      NdScreenSample.phoneShareOn => _phone(_phoneShare(true), nav: 1),
+      NdScreenSample.phoneConsent => _phone(NdMobileConsentView(
+          name: 'Эльчин Мамедов',
+          org: 'техник ТехСервис',
+          peerId: '615204398',
+          control: _cControl,
+          files: _cFiles,
+          onControl: (v) => setState(() => _cControl = v),
+          onFiles: (v) => setState(() => _cFiles = v),
+          onAllow: () {},
+          onDecline: () {},
+          secondsLeft: 47,
+          onClose: () {},
+        )),
+      NdScreenSample.phoneActive || NdScreenSample.phoneActiveLog => _phone(NdMobileActiveView(
+          name: 'Эльчин Мамедов',
+          control: _aControl,
+          since: _aSince,
+          tab: widget.sample == NdScreenSample.phoneActiveLog ? NdActiveTab.log : NdActiveTab.chat,
+          onTab: (_) {},
+          messages: _aChat,
+          chatController: _aInput,
+          onSend: () => setState(() {
+            if (_aInput.text.trim().isEmpty) return;
+            _aChat = [..._aChat, NdChatLine(mine: true, text: _aInput.text.trim(), time: '14:32')];
+            _aInput.clear();
+          }),
+          events: const [
+            NdEvent(time: '14:28', text: 'Эльчин Мамедов подключился. Разрешено: экран, касания'),
+            NdEvent(time: '14:30', text: 'Вы забрали управление. Эльчин Мамедов только смотрит'),
+            NdEvent(time: '14:31', text: 'Вы вернули управление'),
+          ],
+          onToggleControl: () => setState(() => _aControl = !_aControl),
+          onStop: () {},
+        )),
+      NdScreenSample.phoneEnded =>
+        _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
     };
   }
 
@@ -365,6 +435,32 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
             onSelected: (_) {},
           ),
       ]),
+    );
+  }
+
+  Widget _phoneShare(bool initialOn) {
+    final on = widget.sample == NdScreenSample.phoneShareOn ? _shareOn : !_shareOn;
+    final mo = NdL.mo;
+    return NdMobileShareView(
+      on: on,
+      id: '742318590',
+      password: 'k7m4p2',
+      onNewPassword: () {},
+      onTurnOn: () => setState(() => _shareOn = !_shareOn),
+      onTurnOff: () => setState(() => _shareOn = !_shareOn),
+      org: 'ТехСервис',
+      onShowRequest: on ? () {} : null,
+      perms: [
+        NdAndroidPerm(icon: Icons.screen_share_outlined, title: mo.permScreen, why: mo.permScreenWhy, granted: on),
+        NdAndroidPerm(
+            icon: Icons.touch_app_outlined,
+            title: mo.permInput,
+            why: mo.permInputWhy,
+            granted: false,
+            onFix: () {},
+            fixLabel: mo.permOpen),
+        NdAndroidPerm(icon: Icons.folder_outlined, title: mo.permFiles, why: mo.permFilesWhy, granted: true),
+      ],
     );
   }
 

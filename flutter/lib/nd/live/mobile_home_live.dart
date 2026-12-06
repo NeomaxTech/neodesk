@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/mobile/pages/home_page.dart' show PageShape;
-import 'package:flutter_hbb/mobile/pages/server_page.dart';
 import 'package:flutter_hbb/mobile/pages/settings_page.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 
 import '../l10n.dart';
 import '../pages/mobile_shell.dart';
 import 'live_common.dart';
+import 'mobile_client_live.dart';
 import 'mobile_live.dart';
 
 /// Tabs of the phone app: Connect, My screen, Settings. Upstream's chat tab
 /// goes away; chat lives in the session screens.
 List<PageShape> ndMobilePages() {
   ndInitLocale();
+  NdMobileClients.I;
   return [
     if (!bind.isIncomingOnly()) NdMobileConnectPage(),
-    if (!bind.isOutgoingOnly()) ServerPage(),
+    if (!bind.isOutgoingOnly()) NdMobileSharePage(),
     SettingsPage(),
   ];
 }
@@ -23,7 +24,7 @@ List<PageShape> ndMobilePages() {
 NdBottomItem _item(PageShape p) {
   final mo = NdL.mo;
   if (p is NdMobileConnectPage) return NdBottomItem(icon: Icons.desktop_windows_outlined, label: mo.navConnect);
-  if (p is ServerPage) return NdBottomItem(icon: Icons.smartphone, label: mo.navMyScreen);
+  if (p is NdMobileSharePage) return NdBottomItem(icon: Icons.smartphone, label: mo.navMyScreen);
   return NdBottomItem(icon: Icons.tune, label: mo.navSettings);
 }
 
@@ -36,7 +37,7 @@ Widget ndMobileHome({
 }) {
   final index = selected.clamp(0, pages.length - 1);
   final page = pages[index];
-  final ours = page is NdMobileConnectPage;
+  final ours = page is NdMobileConnectPage || page is NdMobileSharePage;
   return PopScope(
     canPop: index == 0,
     onPopInvokedWithResult: (didPop, _) {

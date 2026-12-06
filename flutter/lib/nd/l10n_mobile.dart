@@ -62,6 +62,68 @@ class NdMobileStrings {
     required this.histFooterMe,
     required this.histEmptyMine,
     required this.histEmptyMe,
+    required this.shareTitle,
+    required this.shareOff,
+    required this.shareOffHint,
+    required this.shareTurnOn,
+    required this.shareWaiting,
+    required this.shareYourId,
+    required this.sharePassword,
+    required this.shareNewPassword,
+    required this.shareHint,
+    required this.shareHintNoPassword,
+    required this.shareTurnOff,
+    required this.shareShowRequest,
+    required this.sharePerms,
+    required this.permScreen,
+    required this.permScreenWhy,
+    required this.permInput,
+    required this.permInputWhy,
+    required this.permFiles,
+    required this.permFilesWhy,
+    required this.permOk,
+    required this.permOpen,
+    required this.permAllow,
+    required this.shareScam,
+    required this.consentTitle,
+    required this.consentFilesTitle,
+    required this.consentFrom,
+    required this.consentUnverified,
+    required this.consentUnverifiedText,
+    required this.consentWhat,
+    required this.consentScreen,
+    required this.consentScreenHint,
+    required this.consentControl,
+    required this.consentControlHint,
+    required this.consentFiles,
+    required this.consentFilesHint,
+    required this.consentScam,
+    required this.consentAllow,
+    required this.consentDecline,
+    required this.consentDeclineIn,
+    required this.consentPasswordOnly,
+    required this.activeControls,
+    required this.activeViews,
+    required this.activeFiles,
+    required this.activeHint,
+    required this.activeTake,
+    required this.activeGive,
+    required this.activeStop,
+    required this.activeTabChat,
+    required this.activeTabLog,
+    required this.chatLabel,
+    required this.chatPlaceholder,
+    required this.chatSend,
+    required this.chatEmpty,
+    required this.chatYou,
+    required this.activeEnded,
+    required this.activeEndedText,
+    required this.evConnected,
+    required this.evTook,
+    required this.evGave,
+    required this.permShortScreen,
+    required this.permShortControl,
+    required this.permShortFiles,
   });
 
   final String navConnect;
@@ -124,6 +186,68 @@ class NdMobileStrings {
   final String histFooterMe;
   final String histEmptyMine;
   final String histEmptyMe;
+  final String shareTitle;
+  final String shareOff;
+  final String shareOffHint;
+  final String shareTurnOn;
+  final String shareWaiting;
+  final String shareYourId;
+  final String sharePassword;
+  final String shareNewPassword;
+  final String shareHint;
+  final String shareHintNoPassword;
+  final String shareTurnOff;
+  final String shareShowRequest;
+  final String sharePerms;
+  final String permScreen;
+  final String permScreenWhy;
+  final String permInput;
+  final String permInputWhy;
+  final String permFiles;
+  final String permFilesWhy;
+  final String permOk;
+  final String permOpen;
+  final String permAllow;
+  final String shareScam;
+  final String consentTitle;
+  final String consentFilesTitle;
+  final String consentFrom;
+  final String consentUnverified;
+  final String consentUnverifiedText;
+  final String consentWhat;
+  final String consentScreen;
+  final String consentScreenHint;
+  final String consentControl;
+  final String consentControlHint;
+  final String consentFiles;
+  final String consentFilesHint;
+  final String consentScam;
+  final String consentAllow;
+  final String consentDecline;
+  final String consentDeclineIn;
+  final String consentPasswordOnly;
+  final String activeControls;
+  final String activeViews;
+  final String activeFiles;
+  final String activeHint;
+  final String activeTake;
+  final String activeGive;
+  final String activeStop;
+  final String activeTabChat;
+  final String activeTabLog;
+  final String chatLabel;
+  final String chatPlaceholder;
+  final String chatSend;
+  final String chatEmpty;
+  final String chatYou;
+  final String activeEnded;
+  final String activeEndedText;
+  final String evConnected;
+  final String evTook;
+  final String evGave;
+  final String permShortScreen;
+  final String permShortControl;
+  final String permShortFiles;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -186,6 +310,68 @@ class NdMobileStrings {
     histFooterMe: 'Здесь все, кто подключался или пытался подключиться к телефону, за 90 дней.',
     histEmptyMine: 'Здесь появятся ваши подключения с этого телефона.',
     histEmptyMe: 'К этому телефону ещё никто не подключался.',
+    shareTitle: 'Доступ к телефону',
+    shareOff: 'Выключен, к телефону никто не подключится',
+    shareOffHint: 'Включайте, только когда сами обратились в поддержку и знаете, кто будет подключаться.',
+    shareTurnOn: 'Включить доступ',
+    shareWaiting: 'Ждём подключения',
+    shareYourId: 'Ваш ID',
+    sharePassword: 'Одноразовый пароль',
+    shareNewPassword: 'Новый пароль',
+    shareHint: 'Продиктуйте ID и пароль технику. Перед подключением телефон спросит вашего разрешения.',
+    shareHintNoPassword: 'Продиктуйте ID технику. Перед подключением телефон спросит вашего разрешения.',
+    shareTurnOff: 'Выключить',
+    shareShowRequest: 'Показать запрос',
+    sharePerms: 'Разрешения Android',
+    permScreen: 'Показ экрана',
+    permScreenWhy: 'Android спросит при каждом включении',
+    permInput: 'Управление касаниями',
+    permInputWhy: 'Включается в «Специальных возможностях». Без него техник только смотрит',
+    permFiles: 'Файлы',
+    permFilesWhy: 'Чтобы техник мог передать вам файл',
+    permOk: 'Есть',
+    permOpen: 'Открыть настройки',
+    permAllow: 'Разрешить',
+    shareScam: 'Банк, полиция и госорганы никогда не просят включить удалённый доступ. Если вам позвонили и торопят — положите трубку.',
+    consentTitle: 'Хотят подключиться к телефону',
+    consentFilesTitle: 'Хотят передать файлы',
+    consentFrom: 'С устройства {id}',
+    consentUnverified: 'Компания не проверена Neo Desk',
+    consentUnverifiedText: 'Neo Desk не знает, кто подключается. Разрешайте, только если сами звонили в поддержку.',
+    consentWhat: 'Что разрешить',
+    consentScreen: 'Видеть экран',
+    consentScreenHint: 'Без этого подключиться нельзя',
+    consentControl: 'Управлять касаниями',
+    consentControlHint: 'Нажимать и печатать вместо вас',
+    consentFiles: 'Передавать файлы',
+    consentFilesHint: 'Каждый файл вы увидите в журнале',
+    consentScam: 'Разрешайте, только если сами просили помощи. Вас просят открыть банк или назвать код из СМС — сразу нажмите «Отклонить».',
+    consentAllow: 'Разрешить',
+    consentDecline: 'Отклонить',
+    consentDeclineIn: 'Отклонить · {s} с',
+    consentPasswordOnly: 'На этом телефоне подключаются только по паролю.',
+    activeControls: '{name} управляет телефоном',
+    activeViews: '{name} только смотрит',
+    activeFiles: '{name} передаёт файлы',
+    activeHint: 'Пока идёт сессия, вокруг Neo Desk жёлтая рамка, а в шторке уведомлений висит уведомление о сессии.',
+    activeTake: 'Забрать управление',
+    activeGive: 'Вернуть управление',
+    activeStop: 'Остановить',
+    activeTabChat: 'Чат с техником',
+    activeTabLog: 'Что происходит',
+    chatLabel: 'Сообщение технику',
+    chatPlaceholder: 'Сообщение',
+    chatSend: 'Отправить',
+    chatEmpty: 'Здесь будет переписка с техником.',
+    chatYou: 'Вы',
+    activeEnded: 'Сессия закончена',
+    activeEndedText: 'Техник отключён и больше не видит экран.',
+    evConnected: '{name} подключился. Разрешено: {perms}',
+    evTook: 'Вы забрали управление. {name} только смотрит',
+    evGave: 'Вы вернули управление',
+    permShortScreen: 'экран',
+    permShortControl: 'касания',
+    permShortFiles: 'файлы',
   );
 
   static const en = NdMobileStrings(
@@ -249,6 +435,68 @@ class NdMobileStrings {
     histFooterMe: 'Everyone who connected or tried to connect to this phone in the last 90 days.',
     histEmptyMine: 'Your connections from this phone appear here.',
     histEmptyMe: 'Nobody has connected to this phone yet.',
+    shareTitle: 'Access to this phone',
+    shareOff: 'Off: nobody can connect to this phone',
+    shareOffHint: 'Turn it on only when you contacted support yourself and know who will connect.',
+    shareTurnOn: 'Turn on access',
+    shareWaiting: 'Waiting for a connection',
+    shareYourId: 'Your ID',
+    sharePassword: 'One-time password',
+    shareNewPassword: 'New password',
+    shareHint: 'Read the ID and password to the technician. The phone asks for your permission before anyone connects.',
+    shareHintNoPassword: 'Read the ID to the technician. The phone asks for your permission before anyone connects.',
+    shareTurnOff: 'Turn off',
+    shareShowRequest: 'Show the request',
+    sharePerms: 'Android permissions',
+    permScreen: 'Screen sharing',
+    permScreenWhy: 'Android asks every time you turn it on',
+    permInput: 'Touch control',
+    permInputWhy: 'Turned on in Accessibility. Without it the technician can only watch',
+    permFiles: 'Files',
+    permFilesWhy: 'So the technician can send you a file',
+    permOk: 'Granted',
+    permOpen: 'Open settings',
+    permAllow: 'Allow',
+    shareScam: 'Banks, police and government agencies never ask you to turn on remote access. If someone calls and rushes you, hang up.',
+    consentTitle: 'Someone wants to connect to this phone',
+    consentFilesTitle: 'Someone wants to transfer files',
+    consentFrom: 'From device {id}',
+    consentUnverified: 'The company isn\'t verified by Neo Desk',
+    consentUnverifiedText: 'Neo Desk doesn\'t know who is connecting. Allow it only if you called support yourself.',
+    consentWhat: 'What to allow',
+    consentScreen: 'See the screen',
+    consentScreenHint: 'Required to connect',
+    consentControl: 'Control by touch',
+    consentControlHint: 'Tap and type for you',
+    consentFiles: 'Transfer files',
+    consentFilesHint: 'You see every file in the log',
+    consentScam: 'Allow only if you asked for help yourself. If you are asked to open your bank or read out a text message code, tap Decline at once.',
+    consentAllow: 'Allow',
+    consentDecline: 'Decline',
+    consentDeclineIn: 'Decline · {s} s',
+    consentPasswordOnly: 'This phone accepts connections by password only.',
+    activeControls: '{name} is controlling this phone',
+    activeViews: '{name} can only watch',
+    activeFiles: '{name} is transferring files',
+    activeHint: 'While the session runs, Neo Desk has a yellow frame and a session notification stays in the notification shade.',
+    activeTake: 'Take back control',
+    activeGive: 'Give back control',
+    activeStop: 'Stop',
+    activeTabChat: 'Chat with the technician',
+    activeTabLog: 'What is happening',
+    chatLabel: 'Message to the technician',
+    chatPlaceholder: 'Message',
+    chatSend: 'Send',
+    chatEmpty: 'Your chat with the technician appears here.',
+    chatYou: 'You',
+    activeEnded: 'The session is over',
+    activeEndedText: 'The technician is disconnected and no longer sees the screen.',
+    evConnected: '{name} connected. Allowed: {perms}',
+    evTook: 'You took back control. {name} can only watch',
+    evGave: 'You gave back control',
+    permShortScreen: 'screen',
+    permShortControl: 'touch',
+    permShortFiles: 'files',
   );
 
   static const az = NdMobileStrings(
@@ -312,5 +560,67 @@ class NdMobileStrings {
     histFooterMe: 'Son 90 gündə bu telefona qoşulan və ya qoşulmağa çalışan hər kəs.',
     histEmptyMine: 'Bu telefondan qoşulmalarınız burada görünəcək.',
     histEmptyMe: 'Bu telefona hələ heç kim qoşulmayıb.',
+    shareTitle: 'Telefona giriş',
+    shareOff: 'Söndürülüb, telefona heç kim qoşula bilməz',
+    shareOffHint: 'Yalnız özünüz dəstəyə müraciət etdikdə və kimin qoşulacağını bildikdə açın.',
+    shareTurnOn: 'Girişi aç',
+    shareWaiting: 'Qoşulma gözlənilir',
+    shareYourId: 'Sizin ID',
+    sharePassword: 'Birdəfəlik parol',
+    shareNewPassword: 'Yeni parol',
+    shareHint: 'ID və parolu texnikə deyin. Qoşulmadan əvvəl telefon icazənizi soruşacaq.',
+    shareHintNoPassword: 'ID-ni texnikə deyin. Qoşulmadan əvvəl telefon icazənizi soruşacaq.',
+    shareTurnOff: 'Söndür',
+    shareShowRequest: 'Sorğunu göstər',
+    sharePerms: 'Android icazələri',
+    permScreen: 'Ekran paylaşımı',
+    permScreenWhy: 'Android hər dəfə açanda soruşacaq',
+    permInput: 'Toxunuşla idarəetmə',
+    permInputWhy: '«Xüsusi imkanlar»da açılır. Onsuz texnik yalnız baxır',
+    permFiles: 'Fayllar',
+    permFilesWhy: 'Texnik sizə fayl göndərə bilsin deyə',
+    permOk: 'Var',
+    permOpen: 'Ayarları aç',
+    permAllow: 'İcazə ver',
+    shareScam: 'Bank, polis və dövlət qurumları heç vaxt uzaqdan girişi açmağı xahiş etmir. Zəng edib tələsdirirlərsə, dəstəyi qoyun.',
+    consentTitle: 'Telefona qoşulmaq istəyirlər',
+    consentFilesTitle: 'Fayl ötürmək istəyirlər',
+    consentFrom: '{id} cihazından',
+    consentUnverified: 'Şirkət Neo Desk tərəfindən yoxlanılmayıb',
+    consentUnverifiedText: 'Neo Desk kimin qoşulduğunu bilmir. Yalnız özünüz dəstəyə zəng etmisinizsə icazə verin.',
+    consentWhat: 'Nəyə icazə vermək',
+    consentScreen: 'Ekranı görmək',
+    consentScreenHint: 'Bunsuz qoşulmaq olmaz',
+    consentControl: 'Toxunuşla idarə etmək',
+    consentControlHint: 'Sizin yerinizə toxunmaq və yazmaq',
+    consentFiles: 'Fayl ötürmək',
+    consentFilesHint: 'Hər faylı jurnalda görəcəksiniz',
+    consentScam: 'Yalnız özünüz kömək istəmisinizsə icazə verin. Bankı açmağı və ya SMS kodunu deməyi xahiş edirlərsə, dərhal «Rədd et» düyməsinə basın.',
+    consentAllow: 'İcazə ver',
+    consentDecline: 'Rədd et',
+    consentDeclineIn: 'Rədd et · {s} san',
+    consentPasswordOnly: 'Bu telefona yalnız parolla qoşulurlar.',
+    activeControls: '{name} telefonu idarə edir',
+    activeViews: '{name} yalnız baxır',
+    activeFiles: '{name} fayl ötürür',
+    activeHint: 'Sessiya gedərkən Neo Desk sarı çərçivədə olur, bildiriş pərdəsində isə sessiya bildirişi qalır.',
+    activeTake: 'İdarəni geri al',
+    activeGive: 'İdarəni qaytar',
+    activeStop: 'Dayandır',
+    activeTabChat: 'Texniklə çat',
+    activeTabLog: 'Nə baş verir',
+    chatLabel: 'Texnikə mesaj',
+    chatPlaceholder: 'Mesaj',
+    chatSend: 'Göndər',
+    chatEmpty: 'Texniklə yazışma burada olacaq.',
+    chatYou: 'Siz',
+    activeEnded: 'Sessiya bitdi',
+    activeEndedText: 'Texnik ayrılıb və artıq ekranı görmür.',
+    evConnected: '{name} qoşuldu. İcazə verilib: {perms}',
+    evTook: 'İdarəni geri aldınız. {name} yalnız baxır',
+    evGave: 'İdarəni qaytardınız',
+    permShortScreen: 'ekran',
+    permShortControl: 'toxunuş',
+    permShortFiles: 'fayllar',
   );
 }
