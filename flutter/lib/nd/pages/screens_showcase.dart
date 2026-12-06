@@ -8,6 +8,10 @@ import 'first_run_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
 import 'main_screen.dart';
+import 'mobile_address_book_screen.dart';
+import 'mobile_history_screen.dart';
+import 'mobile_main_screen.dart';
+import 'mobile_shell.dart';
 import 'session_bar.dart';
 import 'settings_screen.dart';
 
@@ -28,6 +32,10 @@ enum NdScreenSample {
   firstRun3,
   history,
   historyIn,
+  phoneMain,
+  phoneAddressBook,
+  phoneAddDevice,
+  phoneHistory,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -45,11 +53,20 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.firstRun3 => 'Первый запуск 3',
       NdScreenSample.history => 'История',
       NdScreenSample.historyIn => 'История: к компьютеру',
+      NdScreenSample.phoneMain => 'Телефон: главная',
+      NdScreenSample.phoneAddressBook => 'Телефон: книга',
+      NdScreenSample.phoneAddDevice => 'Телефон: новое устройство',
+      NdScreenSample.phoneHistory => 'Телефон: история',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.incoming || NdScreenSample.controlled || NdScreenSample.ended => const Size(420, 640),
       NdScreenSample.session => const Size(1200, 300),
+      NdScreenSample.phoneMain ||
+      NdScreenSample.phoneAddressBook ||
+      NdScreenSample.phoneAddDevice ||
+      NdScreenSample.phoneHistory =>
+        const Size(390, 844),
       _ => const Size(1200, 760),
     };
 
@@ -93,6 +110,18 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   final _histNote = TextEditingController();
   NdNoteState _histNoteState = NdNoteState.idle;
   final Map<String, String> _histNotes = {};
+  final _phoneId = TextEditingController(text: '615 204 39');
+  NdMobileDevicesTab _phoneTab = NdMobileDevicesTab.recent;
+  bool _phoneEditing = false;
+  List<String> _phoneFavs = ['615204398', '106932474', '742318590'];
+  final _abQuery = TextEditingController();
+  NdMobileAbFilter _abFilter = NdMobileAbFilter.all;
+  String? _abOpen = '106932474';
+  final _abNewId = TextEditingController(text: '557 302 841');
+  final _abNewName = TextEditingController(text: 'Склад-ПК');
+  String? _abNewClient = 'Альфа-Строй';
+  NdHistDir _phoneHistDir = NdHistDir.outgoing;
+  String? _phoneHistOpen = 's1';
 
   static const _org = NdOrgInfo(
     name: 'ТехСервис',
@@ -118,6 +147,10 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     _code.dispose();
     _query.dispose();
     _histQuery.dispose();
+    _phoneId.dispose();
+    _abQuery.dispose();
+    _abNewId.dispose();
+    _abNewName.dispose();
     _histNote.dispose();
     _id.dispose();
 
@@ -141,6 +174,27 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.firstRun3 => _firstRun(3),
       NdScreenSample.history => _shell(2, _history(NdHistDir.outgoing)),
       NdScreenSample.historyIn => _shell(2, _history(NdHistDir.incoming)),
+      NdScreenSample.phoneMain => _phone(_phoneMain(), nav: 0),
+      NdScreenSample.phoneAddressBook => _phone(_phoneAb()),
+      NdScreenSample.phoneAddDevice => _phone(Stack(children: [
+          _phoneAb(),
+          Positioned.fill(child: ColoredBox(color: Colors.black.withAlpha(0x66))),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: NdMobileAddDeviceSheet(
+              id: _abNewId,
+              name: _abNewName,
+              clients: const ['Альфа-Строй', 'Медцентр «Здоровье»', 'Кофейня «Зерно»'],
+              client: _abNewClient,
+              onClient: (v) => setState(() => _abNewClient = v),
+              onAdd: () {},
+              onCancel: () {},
+            ),
+          ),
+        ])),
+      NdScreenSample.phoneHistory => _phone(_phoneHistory()),
     };
   }
 
@@ -289,6 +343,106 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       }),
       onReconnect: (_) {},
       orgName: 'ТехСервис',
+    );
+  }
+
+  Widget _phone(Widget child, {int? nav}) {
+    final mo = NdL.mo;
+    final c = NdColors.of(context);
+    return ColoredBox(
+      color: c.surface,
+      child: Column(children: [
+        const SizedBox(height: 40),
+        Expanded(child: child),
+        if (nav != null)
+          NdBottomNav(
+            items: [
+              NdBottomItem(icon: Icons.desktop_windows_outlined, label: mo.navConnect),
+              NdBottomItem(icon: Icons.smartphone, label: mo.navMyScreen),
+              NdBottomItem(icon: Icons.tune, label: mo.navSettings),
+            ],
+            selected: nav,
+            onSelected: (_) {},
+          ),
+      ]),
+    );
+  }
+
+  Widget _phoneMain() {
+    final favs = _phoneFavs.toSet();
+    NdAbDevice dev(NdAbDevice d) => NdAbDevice(id: d.id, name: d.name, status: d.status, client: d.client, system: d.system, favorite: favs.contains(d.id));
+    final recent = [for (final d in _devices.take(5)) dev(d)];
+    final byId = {for (final d in _devices) d.id: dev(d)};
+    return NdMobileMainView(
+      idController: _phoneId,
+      onConnect: (_) {},
+      org: 'ТехСервис',
+      tab: _phoneTab,
+      onTab: (t) => setState(() {
+        _phoneTab = t;
+        _phoneEditing = false;
+      }),
+      recent: recent,
+      favorites: [for (final id in _phoneFavs) if (byId[id] != null) byId[id]!],
+      onOpen: (_) {},
+      onFavorite: (id, on) => setState(() {
+        if (on) {
+          _phoneFavs = [..._phoneFavs, id];
+        } else {
+          _phoneFavs = _phoneFavs.where((x) => x != id).toList();
+        }
+      }),
+      editing: _phoneEditing,
+      onEdit: () => setState(() => _phoneEditing = !_phoneEditing),
+      onMove: (id, delta) => setState(() {
+        final i = _phoneFavs.indexOf(id);
+        final j = i + delta;
+        if (i < 0 || j < 0 || j >= _phoneFavs.length) return;
+        final f = [..._phoneFavs];
+        f[i] = f[j];
+        f[j] = id;
+        _phoneFavs = f;
+      }),
+      onAddressBook: () {},
+      onHistory: () {},
+    );
+  }
+
+  Widget _phoneAb() {
+    final favs = _phoneFavs.toSet();
+    return NdMobileAddressBookView(
+      devices: [
+        for (final d in _devices)
+          NdAbDevice(id: d.id, name: d.name, status: d.id == '904551263' ? NdStatus.session : d.status, client: d.client, system: d.system, favorite: favs.contains(d.id)),
+      ],
+      query: _abQuery,
+      filter: _abFilter,
+      onFilter: (f) => setState(() => _abFilter = f),
+      onBack: () {},
+      onConnect: (_) {},
+      onFavorite: (id, on) => setState(() {
+        _phoneFavs = on ? [..._phoneFavs, id] : _phoneFavs.where((x) => x != id).toList();
+      }),
+      expanded: _abOpen,
+      onExpand: (id) => setState(() => _abOpen = id),
+      org: 'ТехСервис',
+      onAdd: () {},
+    );
+  }
+
+  Widget _phoneHistory() {
+    return NdMobileHistoryView(
+      sessions: _histSamples(),
+      dir: _phoneHistDir,
+      onDir: (d) => setState(() {
+        _phoneHistDir = d;
+        _phoneHistOpen = null;
+      }),
+      now: _histNow,
+      onBack: () {},
+      expanded: _phoneHistOpen,
+      onExpand: (k) => setState(() => _phoneHistOpen = k),
+      onReconnect: (_) {},
     );
   }
 

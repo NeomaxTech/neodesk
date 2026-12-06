@@ -10,6 +10,8 @@ import 'package:toggle_switch/toggle_switch.dart';
 import '../../common.dart';
 import '../../common/widgets/dialog.dart';
 import '../../consts.dart';
+import '../../nd/features.dart';
+import '../../nd/live/history_live.dart';
 import '../../utils/android_documents.dart';
 
 class FileManagerPage extends StatefulWidget {
@@ -67,6 +69,7 @@ extension SelectModeExt on Rx<SelectMode> {
 }
 
 class _FileManagerPageState extends State<FileManagerPage> {
+  NdOutgoingHistory? _ndHistory;
   final model = gFFI.fileModel;
   final selectMode = SelectMode.none.obs;
 
@@ -282,6 +285,7 @@ class _FileManagerPageState extends State<FileManagerPage> {
         password: widget.password,
         isSharedPassword: widget.isSharedPassword,
         forceRelay: widget.forceRelay);
+    if (NdFeatures.screens) _ndHistory = NdOutgoingHistory(gFFI, widget.id, files: true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       gFFI.dialogManager
           .showLoading(translate('Connecting...'), onCancel: closeConnection);
@@ -292,6 +296,7 @@ class _FileManagerPageState extends State<FileManagerPage> {
 
   @override
   void dispose() {
+    _ndHistory?.dispose();
     model.close().whenComplete(() {
       gFFI.close();
       gFFI.dialogManager.dismissAll();

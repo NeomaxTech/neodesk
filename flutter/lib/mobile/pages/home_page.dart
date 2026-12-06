@@ -8,6 +8,8 @@ import '../../common/widgets/chat_page.dart';
 import '../../models/platform_model.dart';
 import '../../models/state_model.dart';
 import 'connection_page.dart';
+import '../../nd/features.dart';
+import '../../nd/live/mobile_home_live.dart';
 
 abstract class PageShape extends Widget {
   final String title = "";
@@ -47,6 +49,11 @@ class HomePageState extends State<HomePage> {
 
   void initPages() {
     _pages.clear();
+    if (NdFeatures.screens && isAndroid) {
+      _chatPageTabIndex = -1;
+      _pages.addAll(ndMobilePages());
+      return;
+    }
     if (!bind.isIncomingOnly()) {
       _pages.add(ConnectionPage(
         appBarActions: [],
@@ -61,6 +68,13 @@ class HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    if (NdFeatures.screens && isAndroid) {
+      return ndMobileHome(
+        pages: _pages,
+        selected: _selectedIndex,
+        onSelected: (i) => setState(() => _selectedIndex = i),
+      );
+    }
     return WillPopScope(
         onWillPop: () async {
           if (_selectedIndex != 0) {

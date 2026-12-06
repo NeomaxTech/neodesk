@@ -22,6 +22,9 @@ String ndFormatId(String id) {
 
 String ndRawId(String id) => id.replaceAll(' ', '');
 
+/// Groups an ID in threes while typing; the caret stays put.
+TextInputFormatter ndIdInputFormatter() => _IdGroupingFormatter();
+
 class _IdGroupingFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {

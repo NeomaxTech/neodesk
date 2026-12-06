@@ -3,9 +3,11 @@ import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
 import 'l10n_hist.dart';
+import 'l10n_mobile.dart';
 import 'l10n_more.dart';
 
 export 'l10n_hist.dart';
+export 'l10n_mobile.dart';
 export 'l10n_more.dart';
 
 /// NeoDesk interface strings in Russian, Azerbaijani and English.
@@ -34,6 +36,13 @@ class NdL {
         'az' => NdHistStrings.az,
         'en' => NdHistStrings.en,
         _ => NdHistStrings.ru,
+      };
+
+  /// Phone screen strings, same language as [s].
+  static NdMobileStrings get mo => switch (s.code) {
+        'az' => NdMobileStrings.az,
+        'en' => NdMobileStrings.en,
+        _ => NdMobileStrings.ru,
       };
 
   /// Sign-in, address book and first-run strings, same language as [s].
