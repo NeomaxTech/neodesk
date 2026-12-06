@@ -23,6 +23,7 @@ import '../../models/model.dart';
 import '../../models/platform_model.dart';
 import '../../nd/features.dart';
 import '../../nd/live/history_live.dart';
+import '../../nd/live/mobile_session_live.dart';
 import '../../models/shortcut_model.dart';
 import '../../utils/image.dart';
 import '../widgets/dialog.dart';
@@ -550,7 +551,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                       : Offstage(),
                 ],
               )),
-          body: Obx(
+          body: _ndFrame(Obx(
             () => getRawPointerAndKeyBody(Overlay(
               initialEntries: [
                 OverlayEntry(builder: (context) {
@@ -584,9 +585,14 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
                 })
               ],
             )),
-          )),
+          ))),
     );
   }
+
+  /// NeoDesk: our top bar, outline and chat around the remote screen.
+  Widget _ndFrame(Widget child) => NdFeatures.screens && isAndroid
+      ? NdMobileSessionFrame(id: widget.id, child: child)
+      : child;
 
   bool _handleLocalKeyEvent(KeyEvent event) => handleMobileLocalKeyEvent(event,
       remoteFocused: _physicalFocusNode.hasPrimaryFocus, inputModel: inputModel);
@@ -609,6 +615,21 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
 
   Widget getBottomAppBar() {
     final ffiModel = Provider.of<FfiModel>(context);
+    if (NdFeatures.screens && isAndroid) {
+      return NdMobileSessionToolbarLive(
+        id: widget.id,
+        onKeyboard: openKeyboard,
+        onDisplay: () {
+          setState(() => _showEdit = false);
+          showOptions(context, widget.id, gFFI.dialogManager);
+        },
+        onMore: () {
+          setState(() => _showEdit = false);
+          showActions(widget.id);
+        },
+        onHide: () => setState(() => _showBar = false),
+      );
+    }
     return BottomAppBar(
       elevation: 10,
       color: MyTheme.accent,

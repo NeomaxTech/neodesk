@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/models/input_model.dart';
 import 'package:flutter_hbb/models/model.dart';
+import 'package:flutter_hbb/nd/features.dart';
 import 'package:flutter_hbb/utils/image.dart';
 import 'package:provider/provider.dart';
 
@@ -324,7 +325,11 @@ class _FloatingMouseState extends State<FloatingMouse> {
       final position = renderBox.localToGlobal(Offset.zero);
       return Offset(
         position.dx - mediaData.padding.left,
-        position.dy - mediaData.padding.top - _canvasModel.getAdjustY(),
+        position.dy -
+            (NdLayout.sessionTopInset > 0
+                ? NdLayout.sessionTopInset
+                : mediaData.padding.top) -
+            _canvasModel.getAdjustY(),
       );
     } else {
       return _position;

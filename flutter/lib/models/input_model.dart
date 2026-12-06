@@ -13,6 +13,7 @@ import 'package:flutter_hbb/main.dart';
 import 'package:flutter_hbb/utils/multi_window_manager.dart';
 import 'package:get/get.dart';
 
+import '../nd/features.dart';
 import '../../models/model.dart';
 import '../../models/platform_model.dart';
 import '../../models/shortcut_model.dart';
@@ -1943,7 +1944,11 @@ class InputModel {
     final adjustY = parent.target?.canvasModel.getAdjustY() ?? 0.0;
     return Offset(
       event.localPosition.dx - mediaData.padding.left,
-      event.localPosition.dy - mediaData.padding.top - adjustY,
+      // NeoDesk: under our session bar the listener already starts below
+      // the status bar.
+      event.localPosition.dy -
+          (NdLayout.sessionTopInset > 0 ? 0 : mediaData.padding.top) -
+          adjustY,
     );
   }
 

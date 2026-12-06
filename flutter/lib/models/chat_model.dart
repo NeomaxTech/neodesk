@@ -407,13 +407,13 @@ class ChatModel with ChangeNotifier {
     final messagekey = MessageKey(peerId, id);
 
     // mobile: first message show overlay icon
-    // NeoDesk: on the phone being helped, chat lives on "My screen".
-    if (!isDesktop && chatIconOverlayEntry == null &&
-        !(NdFeatures.screens && isAndroid && id != clientModeID)) {
+    // NeoDesk: on the phone, chat lives in our screens (session, "My screen").
+    final ndOwnChat = NdFeatures.screens && isAndroid;
+    if (!isDesktop && chatIconOverlayEntry == null && !ndOwnChat) {
       showChatIconOverlay();
     }
     // show chat page
-    await showChatPage(messagekey);
+    if (!ndOwnChat) await showChatPage(messagekey);
     late final ChatUser chatUser;
     if (id == clientModeID) {
       chatUser = ChatUser(

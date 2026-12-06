@@ -38,6 +38,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:vector_math/vector_math.dart' show Vector2;
 
+import '../nd/features.dart';
 import '../common.dart';
 import '../utils/image.dart' as img;
 import '../common/widgets/dialog.dart';
@@ -2365,7 +2366,10 @@ class CanvasModel with ChangeNotifier {
       //  - Portrait: additionally subtract top padding (e.g. status bar / notch)
       //  - Landscape: does not subtract mediaData.padding.top/bottom (home indicator auto-hides)
       final isPortrait = size.height > size.width;
-      if (isPortrait) {
+      if (NdLayout.sessionTopInset > 0) {
+        // NeoDesk: our session bar (status bar included) sits above the canvas.
+        h = h - NdLayout.sessionTopInset;
+      } else if (isPortrait) {
         // In portrait mode, subtract the top safe-area padding (e.g. status bar / notch)
         // so the remote image is not truncated, while keeping the bottom inset to avoid
         // introducing unnecessary blank space around the canvas.
@@ -2387,7 +2391,10 @@ class CanvasModel with ChangeNotifier {
   double getAdjustY() {
     final bottom =
         parent.target?.cursorModel.keyHelpToolsRectToAdjustCanvas?.bottom ?? 0;
-    return max(bottom - MediaQueryData.fromView(ui.window).padding.top, 0);
+    final top = NdLayout.sessionTopInset > 0
+        ? NdLayout.sessionTopInset
+        : MediaQueryData.fromView(ui.window).padding.top;
+    return max(bottom - top, 0);
   }
 
   updateSize() => _size = getSize();

@@ -168,7 +168,7 @@ class _Chat extends StatelessWidget {
                 reverse: true,
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
                 itemCount: messages.length,
-                itemBuilder: (context, i) => _Bubble(line: messages[messages.length - 1 - i]),
+                itemBuilder: (context, i) => NdChatBubble(line: messages[messages.length - 1 - i]),
               ),
       ),
       Container(
@@ -209,8 +209,8 @@ class _Chat extends StatelessWidget {
   }
 }
 
-class _Bubble extends StatelessWidget {
-  const _Bubble({required this.line});
+class NdChatBubble extends StatelessWidget {
+  const NdChatBubble({super.key, required this.line});
   final NdChatLine line;
 
   @override

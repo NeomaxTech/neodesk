@@ -13,6 +13,7 @@ import 'mobile_address_book_screen.dart';
 import 'mobile_consent_screen.dart';
 import 'mobile_history_screen.dart';
 import 'mobile_main_screen.dart';
+import 'mobile_session_screen.dart';
 import 'mobile_share_screen.dart';
 import 'mobile_shell.dart';
 import 'session_bar.dart';
@@ -45,6 +46,8 @@ enum NdScreenSample {
   phoneActive,
   phoneActiveLog,
   phoneEnded,
+  phoneSession,
+  phoneSessionChat,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -72,6 +75,8 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneActive => 'Телефон: идёт сессия',
       NdScreenSample.phoneActiveLog => 'Телефон: что происходит',
       NdScreenSample.phoneEnded => 'Телефон: сессия закончена',
+      NdScreenSample.phoneSession => 'Телефон: окно техника',
+      NdScreenSample.phoneSessionChat => 'Телефон: чат техника',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -86,7 +91,9 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneConsent ||
       NdScreenSample.phoneActive ||
       NdScreenSample.phoneActiveLog ||
-      NdScreenSample.phoneEnded =>
+      NdScreenSample.phoneEnded ||
+      NdScreenSample.phoneSession ||
+      NdScreenSample.phoneSessionChat =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -265,6 +272,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         )),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
+      NdScreenSample.phoneSession => _phoneSession(),
+      NdScreenSample.phoneSessionChat => _phoneSession(chat: true),
     };
   }
 
@@ -433,6 +442,107 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
             ],
             selected: nav,
             onSelected: (_) {},
+          ),
+      ]),
+    );
+  }
+
+  bool _sMouse = false;
+  bool _sView = false;
+  String? _sHint;
+
+  Widget _phoneSession({bool chat = false}) {
+    final c = NdColors.of(context);
+    final control = !_sView;
+    final screen = Stack(children: [
+      Positioned.fill(
+        child: Container(
+          color: const Color(0xFF1E2733),
+          alignment: Alignment.center,
+          child: AspectRatio(
+            aspectRatio: 16 / 10,
+            child: Container(
+              margin: const EdgeInsets.all(8),
+              color: const Color(0xFFE9EEF5),
+              alignment: Alignment.center,
+              child: const Text('1С:Бухгалтерия', style: TextStyle(color: Color(0xFF56657A))),
+            ),
+          ),
+        ),
+      ),
+      if (control)
+        Positioned.fill(
+          child: IgnorePointer(
+            child: DecoratedBox(decoration: BoxDecoration(border: Border.all(color: c.signal, width: 2))),
+          ),
+        ),
+      if (!chat)
+        Positioned(
+          left: 12,
+          right: 12,
+          bottom: 12,
+          child: NdMobileChatToast(name: 'Ольга', text: 'Мне можно пока работать в почте?', onTap: () {}),
+        ),
+    ]);
+    return ColoredBox(
+      color: c.surface,
+      child: Column(children: [
+        const SizedBox(height: 40),
+        NdMobileSessionTopBar(
+          name: 'Бухгалтерия · Ольга',
+          control: control,
+          latency: '18',
+          direct: true,
+          unread: chat ? 0 : 1,
+          chatOpen: chat,
+          onChat: () {},
+          onEnd: () {},
+        ),
+        Expanded(
+          child: chat
+              ? Stack(children: [
+                  Positioned.fill(child: screen),
+                  Positioned.fill(child: ColoredBox(color: c.scrim)),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 520,
+                    child: ClipRRect(
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+                      child: NdMobileTechChat(
+                        name: 'Ольга',
+                        messages: const [
+                          NdChatLine(mine: true, text: 'Здравствуйте, Ольга! Подключился, смотрю ошибку в 1С.', time: '10:46'),
+                          NdChatLine(mine: false, text: 'Здравствуйте, жду', time: '10:46'),
+                          NdChatLine(mine: false, text: 'Мне можно пока работать в почте?', time: '10:47'),
+                        ],
+                        controller: _aInput,
+                        onSend: () {},
+                        onQuick: (_) {},
+                      ),
+                    ),
+                  ),
+                ])
+              : screen,
+        ),
+        if (!chat)
+          NdMobileSessionToolbar(
+            mouse: _sMouse,
+            viewOnly: _sView,
+            hint: _sHint,
+            onMode: _sView
+                ? null
+                : () => setState(() {
+                      _sMouse = !_sMouse;
+                      _sHint = _sMouse ? NdL.mo.sessHintMouse : NdL.mo.sessHintTouch;
+                    }),
+            onKeyboard: _sView ? null : () {},
+            onViewOnly: () => setState(() => _sView = !_sView),
+            onCtrlAltDel: _sView ? null : () {},
+            onDisplay: () {},
+            onMore: () {},
+            onHide: () {},
           ),
       ]),
     );

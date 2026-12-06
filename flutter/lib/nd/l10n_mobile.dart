@@ -124,6 +124,39 @@ class NdMobileStrings {
     required this.permShortScreen,
     required this.permShortControl,
     required this.permShortFiles,
+    required this.sessYouControl,
+    required this.sessViewOnly,
+    required this.sessMs,
+    required this.sessDirect,
+    required this.sessRelay,
+    required this.sessConnecting,
+    required this.sessChat,
+    required this.sessChatLabel,
+    required this.sessChatUnread,
+    required this.sessChatSees,
+    required this.sessChatPlaceholder,
+    required this.sessChatEmpty,
+    required this.sessQuick1,
+    required this.sessQuick2,
+    required this.sessQuick3,
+    required this.sessQuick4,
+    required this.sessQuickLabel,
+    required this.sessModeTouch,
+    required this.sessModeMouse,
+    required this.sessModeTouchLabel,
+    required this.sessModeMouseLabel,
+    required this.sessHintTouch,
+    required this.sessHintMouse,
+    required this.sessKeyboard,
+    required this.sessViewToggle,
+    required this.sessCad,
+    required this.sessCadLabel,
+    required this.sessDisplay,
+    required this.sessMore,
+    required this.sessEnd,
+    required this.sessHideBar,
+    required this.sessGestures,
+    required this.sessAndroidKeys,
   });
 
   final String navConnect;
@@ -248,6 +281,39 @@ class NdMobileStrings {
   final String permShortScreen;
   final String permShortControl;
   final String permShortFiles;
+  final String sessYouControl;
+  final String sessViewOnly;
+  final String sessMs;
+  final String sessDirect;
+  final String sessRelay;
+  final String sessConnecting;
+  final String sessChat;
+  final String sessChatLabel;
+  final String sessChatUnread;
+  final String sessChatSees;
+  final String sessChatPlaceholder;
+  final String sessChatEmpty;
+  final String sessQuick1;
+  final String sessQuick2;
+  final String sessQuick3;
+  final String sessQuick4;
+  final String sessQuickLabel;
+  final String sessModeTouch;
+  final String sessModeMouse;
+  final String sessModeTouchLabel;
+  final String sessModeMouseLabel;
+  final String sessHintTouch;
+  final String sessHintMouse;
+  final String sessKeyboard;
+  final String sessViewToggle;
+  final String sessCad;
+  final String sessCadLabel;
+  final String sessDisplay;
+  final String sessMore;
+  final String sessEnd;
+  final String sessHideBar;
+  final String sessGestures;
+  final String sessAndroidKeys;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -372,6 +438,39 @@ class NdMobileStrings {
     permShortScreen: 'экран',
     permShortControl: 'касания',
     permShortFiles: 'файлы',
+    sessYouControl: 'вы управляете',
+    sessViewOnly: 'только просмотр',
+    sessMs: '{ms} мс',
+    sessDirect: 'напрямую',
+    sessRelay: 'через сервер',
+    sessConnecting: 'Подключаемся…',
+    sessChat: 'Чат',
+    sessChatLabel: 'Чат с клиентом',
+    sessChatUnread: 'Чат с клиентом, новых сообщений: {n}',
+    sessChatSees: '{name} видит переписку у себя на экране',
+    sessChatPlaceholder: 'Сообщение клиенту',
+    sessChatEmpty: 'Сообщения появятся здесь. Клиент увидит их у себя на экране.',
+    sessQuick1: 'Минуту, проверяю',
+    sessQuick2: 'Не трогайте мышь, пожалуйста',
+    sessQuick3: 'Готово, проверьте',
+    sessQuick4: 'Можно работать',
+    sessQuickLabel: 'Быстрые ответы',
+    sessModeTouch: 'Касание',
+    sessModeMouse: 'Мышь',
+    sessModeTouchLabel: 'Режим ввода: касание. Переключить на мышь',
+    sessModeMouseLabel: 'Режим ввода: мышь. Переключить на касание',
+    sessHintTouch: 'Касание — щелчок там, где палец. Два пальца — прокрутка, щипок — масштаб',
+    sessHintMouse: 'Палец двигает курсор, касание — щелчок, два пальца — правая кнопка и прокрутка',
+    sessKeyboard: 'Клавиатура',
+    sessViewToggle: 'Только смотреть',
+    sessCad: 'Ctrl Alt Del',
+    sessCadLabel: 'Отправить Ctrl+Alt+Del',
+    sessDisplay: 'Экран и качество',
+    sessMore: 'Ещё',
+    sessEnd: 'Завершить сессию',
+    sessHideBar: 'Скрыть панель',
+    sessGestures: 'Жесты',
+    sessAndroidKeys: 'Кнопки Android',
   );
 
   static const en = NdMobileStrings(
@@ -497,6 +596,39 @@ class NdMobileStrings {
     permShortScreen: 'screen',
     permShortControl: 'touch',
     permShortFiles: 'files',
+    sessYouControl: 'you are in control',
+    sessViewOnly: 'view only',
+    sessMs: '{ms} ms',
+    sessDirect: 'direct',
+    sessRelay: 'via server',
+    sessConnecting: 'Connecting…',
+    sessChat: 'Chat',
+    sessChatLabel: 'Chat with the client',
+    sessChatUnread: 'Chat with the client, new messages: {n}',
+    sessChatSees: '{name} sees the chat on their screen',
+    sessChatPlaceholder: 'Message to the client',
+    sessChatEmpty: 'Messages appear here. The client sees them on their screen.',
+    sessQuick1: 'One moment, checking',
+    sessQuick2: 'Please don\'t touch the mouse',
+    sessQuick3: 'Done, please check',
+    sessQuick4: 'You can carry on working',
+    sessQuickLabel: 'Quick replies',
+    sessModeTouch: 'Touch',
+    sessModeMouse: 'Mouse',
+    sessModeTouchLabel: 'Input mode: touch. Switch to mouse',
+    sessModeMouseLabel: 'Input mode: mouse. Switch to touch',
+    sessHintTouch: 'Tap clicks where your finger is. Two fingers scroll, pinch zooms',
+    sessHintMouse: 'Your finger moves the cursor, a tap clicks, two fingers right-click and scroll',
+    sessKeyboard: 'Keyboard',
+    sessViewToggle: 'View only',
+    sessCad: 'Ctrl Alt Del',
+    sessCadLabel: 'Send Ctrl+Alt+Del',
+    sessDisplay: 'Display and quality',
+    sessMore: 'More',
+    sessEnd: 'End session',
+    sessHideBar: 'Hide the bar',
+    sessGestures: 'Gestures',
+    sessAndroidKeys: 'Android buttons',
   );
 
   static const az = NdMobileStrings(
@@ -622,5 +754,38 @@ class NdMobileStrings {
     permShortScreen: 'ekran',
     permShortControl: 'toxunuş',
     permShortFiles: 'fayllar',
+    sessYouControl: 'siz idarə edirsiniz',
+    sessViewOnly: 'yalnız baxış',
+    sessMs: '{ms} ms',
+    sessDirect: 'birbaşa',
+    sessRelay: 'server vasitəsilə',
+    sessConnecting: 'Qoşulur…',
+    sessChat: 'Çat',
+    sessChatLabel: 'Müştəri ilə çat',
+    sessChatUnread: 'Müştəri ilə çat, yeni mesajlar: {n}',
+    sessChatSees: '{name} yazışmanı öz ekranında görür',
+    sessChatPlaceholder: 'Müştəriyə mesaj',
+    sessChatEmpty: 'Mesajlar burada görünəcək. Müştəri onları öz ekranında görür.',
+    sessQuick1: 'Bir dəqiqə, yoxlayıram',
+    sessQuick2: 'Zəhmət olmasa, siçana toxunmayın',
+    sessQuick3: 'Hazırdır, yoxlayın',
+    sessQuick4: 'İşləyə bilərsiniz',
+    sessQuickLabel: 'Tez cavablar',
+    sessModeTouch: 'Toxunuş',
+    sessModeMouse: 'Siçan',
+    sessModeTouchLabel: 'Daxiletmə rejimi: toxunuş. Siçana keç',
+    sessModeMouseLabel: 'Daxiletmə rejimi: siçan. Toxunuşa keç',
+    sessHintTouch: 'Toxunuş barmağın olduğu yerdə klikdir. İki barmaq sürüşdürür, çimdik miqyası dəyişir',
+    sessHintMouse: 'Barmaq kursoru hərəkət etdirir, toxunuş klikdir, iki barmaq sağ düymə və sürüşdürmədir',
+    sessKeyboard: 'Klaviatura',
+    sessViewToggle: 'Yalnız baxmaq',
+    sessCad: 'Ctrl Alt Del',
+    sessCadLabel: 'Ctrl+Alt+Del göndər',
+    sessDisplay: 'Ekran və keyfiyyət',
+    sessMore: 'Daha çox',
+    sessEnd: 'Sessiyanı bitir',
+    sessHideBar: 'Paneli gizlət',
+    sessGestures: 'Jestlər',
+    sessAndroidKeys: 'Android düymələri',
   );
 }
