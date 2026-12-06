@@ -12,6 +12,7 @@ import 'package:window_manager/window_manager.dart';
 import '../l10n.dart';
 import '../pages/connection_screen.dart';
 import '../widgets/widgets.dart';
+import 'history_live.dart';
 import 'live_common.dart';
 
 const _permNames = {
@@ -38,6 +39,7 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
   DateTime? _since;
   bool _paused = false;
   bool _wasAuthorized = false;
+  late final _history = NdIncomingHistory(client);
 
   @override
   void initState() {
@@ -97,7 +99,10 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
     });
   }
 
-  void _log(String text) => _events.add(NdEvent(time: ndClock(DateTime.now()), text: text));
+  void _log(String text) {
+    _events.add(NdEvent(time: ndClock(DateTime.now()), text: text));
+    _history.log(text);
+  }
 
   void _noteAuthorized() {
     if (_wasAuthorized || !client.authorized) return;
@@ -113,6 +118,7 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
         'perms': _hasPermissions ? allowed.join(', ') : (_kindLabel() ?? ''),
       }),
     );
+    _history.started(_events.last.text);
   }
 
   String? _kindLabel() {
@@ -142,8 +148,15 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
   }
 
   @override
+  void dispose() {
+    _history.ended();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     _noteAuthorized();
+    if (client.disconnected) _history.ended();
     final state = !client.authorized
         ? NdConnState.incoming
         : client.disconnected
@@ -166,7 +179,10 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
         onAllow: approvePasswordOnly
             ? null
             : () => gFFI.serverModel.sendLoginResponse(client, true),
-        onReject: () => bind.cmCloseConnection(connId: client.id),
+        onReject: () {
+          _history.declined();
+          bind.cmCloseConnection(connId: client.id);
+        },
         onChat: () {
           if (client.type_() == ClientType.file) {
             gFFI.chatModel.toggleCMFilePage();

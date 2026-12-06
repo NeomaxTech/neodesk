@@ -25,6 +25,8 @@ import '../../desktop/widgets/material_mod_popup_menu.dart' as mod_menu;
 import '../../common.dart';
 import '../../models/model.dart';
 import '../../models/platform_model.dart';
+import '../../nd/features.dart';
+import '../../nd/live/history_live.dart';
 import '../widgets/popup_menu.dart';
 
 /// status of location bar
@@ -90,6 +92,7 @@ class _FileManagerPageState extends State<FileManagerPage>
   final _uniqueKey = UniqueKey();
 
   late FFI _ffi;
+  NdOutgoingHistory? _ndHistory;
 
   FileModel get model => _ffi.fileModel;
   JobController get jobController => model.jobController;
@@ -105,6 +108,7 @@ class _FileManagerPageState extends State<FileManagerPage>
         isSharedPassword: widget.isSharedPassword,
         connToken: widget.connToken,
         forceRelay: widget.forceRelay);
+    if (NdFeatures.screens) _ndHistory = NdOutgoingHistory(_ffi, widget.id, files: true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _ffi.dialogManager
           .showLoading(translate('Connecting...'), onCancel: closeConnection);
@@ -125,6 +129,7 @@ class _FileManagerPageState extends State<FileManagerPage>
 
   @override
   void dispose() {
+    _ndHistory?.dispose();
     model.close().whenComplete(() {
       _ffi.close();
       _ffi.dialogManager.dismissAll();

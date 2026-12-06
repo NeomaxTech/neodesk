@@ -5,6 +5,7 @@ import '../widgets/widgets.dart';
 import 'address_book_screen.dart';
 import 'connection_screen.dart';
 import 'first_run_screen.dart';
+import 'history_screen.dart';
 import 'login_screen.dart';
 import 'main_screen.dart';
 import 'session_bar.dart';
@@ -25,6 +26,8 @@ enum NdScreenSample {
   firstRun1,
   firstRun2,
   firstRun3,
+  history,
+  historyIn,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -40,6 +43,8 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.firstRun1 => 'Первый запуск 1',
       NdScreenSample.firstRun2 => 'Первый запуск 2',
       NdScreenSample.firstRun3 => 'Первый запуск 3',
+      NdScreenSample.history => 'История',
+      NdScreenSample.historyIn => 'История: к компьютеру',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -81,6 +86,13 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   bool _startMenu = true;
   bool _desktopIcon = true;
   bool _printer = false;
+  NdHistDir? _histDir;
+  NdHistPeriod _histPeriod = NdHistPeriod.last7;
+  String? _histPick;
+  final _histQuery = TextEditingController();
+  final _histNote = TextEditingController();
+  NdNoteState _histNoteState = NdNoteState.idle;
+  final Map<String, String> _histNotes = {};
 
   static const _org = NdOrgInfo(
     name: 'ТехСервис',
@@ -105,6 +117,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     _password.dispose();
     _code.dispose();
     _query.dispose();
+    _histQuery.dispose();
+    _histNote.dispose();
     _id.dispose();
 
     super.dispose();
@@ -118,13 +132,15 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.controlled => _connection(NdConnState.active),
       NdScreenSample.ended => _connection(NdConnState.ended),
       NdScreenSample.session => _session(),
-      NdScreenSample.settings => _shell(2, _settings()),
+      NdScreenSample.settings => _shell(3, _settings()),
       NdScreenSample.signIn => _signIn(NdSignInStep.credentials),
       NdScreenSample.signInCode => _signIn(NdSignInStep.code),
       NdScreenSample.addressBook => _shell(1, _addressBook()),
       NdScreenSample.firstRun1 => _firstRun(1),
       NdScreenSample.firstRun2 => _firstRun(2),
       NdScreenSample.firstRun3 => _firstRun(3),
+      NdScreenSample.history => _shell(2, _history(NdHistDir.outgoing)),
+      NdScreenSample.historyIn => _shell(2, _history(NdHistDir.incoming)),
     };
   }
 
@@ -196,6 +212,86 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   }
 
 
+  static final _histNow = DateTime(2026, 12, 2, 11, 5);
+
+  static List<NdHistSession> _histSamples() {
+    final n = _histNow;
+    DateTime at(int daysAgo, int h, int m) => DateTime(n.year, n.month, n.day - daysAgo, h, m);
+    NdHistEvent ev(DateTime t, String text) => NdHistEvent(t, text);
+    final s1 = at(0, 10, 12), s2 = at(0, 9, 5), s3 = at(1, 16, 40), s4 = at(3, 14, 2), s5 = at(4, 11, 30);
+    final i1 = at(5, 18, 10), i2 = at(18, 9, 44);
+    return [
+      NdHistSession(key: 's0', dir: NdHistDir.outgoing, start: at(0, 10, 58), live: true, peerId: '106932474', device: 'Сервер 1С', who: 'Альфа-Строй', direct: true,
+          events: [ev(at(0, 10, 58), 'Подключение установлено')]),
+      NdHistSession(key: 's1', dir: NdHistDir.outgoing, start: s1, end: s1.add(const Duration(minutes: 35)), peerId: '615204398', device: 'Бухгалтерия · Ольга', who: 'Альфа-Строй', direct: true,
+          note: 'Настроила рабочую почту в Outlook, перенесла подпись.',
+          events: [ev(s1, 'Подключение установлено'), ev(s1.add(const Duration(minutes: 19)), 'Перезапуск Outlook'), ev(s1.add(const Duration(minutes: 35)), 'Сессия завершена')]),
+      NdHistSession(key: 's2', dir: NdHistDir.outgoing, start: s2, end: s2.add(const Duration(minutes: 72)), peerId: '482913077', device: 'Сервер 1С · Альфа-Строй', who: 'Альфа-Строй', direct: false,
+          events: [ev(s2, 'Подключение установлено'), ev(s2.add(const Duration(minutes: 72)), 'Сессия завершена')]),
+      NdHistSession(key: 's3', dir: NdHistDir.outgoing, start: s3, end: s3.add(const Duration(minutes: 12)), peerId: '730118562', device: 'Регистратура, ПК 2', who: 'Медцентр «Здоровье»', kind: NdHistKind.viewOnly, direct: true,
+          note: 'Показала, как сменить принтер по умолчанию.',
+          events: [ev(s3, 'Подключение установлено'), ev(s3, 'Включён режим «только просмотр»'), ev(s3.add(const Duration(minutes: 12)), 'Сессия завершена')]),
+      NdHistSession(key: 's4', dir: NdHistDir.outgoing, start: s4, end: s4.add(const Duration(minutes: 48)), peerId: '209774315', device: 'Касса · Кофейня «Зерно»', who: 'Кофейня «Зерно»', kind: NdHistKind.files,
+          note: 'Переустановила драйвер чекового принтера.',
+          events: [ev(s4, 'Подключение установлено'), ev(s4.add(const Duration(minutes: 48)), 'Сессия завершена')]),
+      NdHistSession(key: 's5', dir: NdHistDir.outgoing, start: s5, end: s5.add(const Duration(minutes: 6)), peerId: '391640228', device: 'Ноутбук директора', who: 'Альфа-Строй', declined: true,
+          events: [ev(s5, 'Запрос на подключение'), ev(s5.add(const Duration(minutes: 6)), 'Пользователь отклонил запрос')]),
+      NdHistSession(key: 'i1', dir: NdHistDir.incoming, start: i1, end: i1.add(const Duration(minutes: 20)), peerId: '120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор',
+          events: [ev(i1, 'Руслан Алиев подключился: экран, управление'), ev(i1.add(const Duration(minutes: 20)), 'Сессия завершена')]),
+      NdHistSession(key: 'i2', dir: NdHistDir.incoming, start: i2, end: i2.add(const Duration(minutes: 8)), peerId: '120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор', kind: NdHistKind.viewOnly,
+          events: [ev(i2, 'Руслан Алиев подключился: экран'), ev(i2.add(const Duration(minutes: 8)), 'Сессия завершена')]),
+      NdHistSession(key: 'i3', dir: NdHistDir.incoming, start: at(2, 20, 41), peerId: '993104227', device: 'Неизвестный', declined: true,
+          events: [ev(at(2, 20, 41), 'Запрос на подключение от Неизвестный'), ev(at(2, 20, 41), 'Вы отклонили запрос')]),
+    ];
+  }
+
+  Widget _history(NdHistDir initial) {
+    final dir = _histDir ?? initial;
+    final all = [
+      for (final s in _histSamples())
+        _histNotes.containsKey(s.key)
+            ? NdHistSession(key: s.key, dir: s.dir, start: s.start, end: s.end, live: s.live, peerId: s.peerId, device: s.device, who: s.who, kind: s.kind, direct: s.direct, declined: s.declined, note: _histNotes[s.key]!, events: s.events)
+            : s,
+    ];
+    final rows = ndFilterHistory(all, dir: dir, period: _histPeriod, now: _histNow, query: _histQuery.text);
+    final pick = rows.where((r) => r.key == _histPick).firstOrNull ?? rows.firstOrNull;
+    void select(String key) {
+      final s = all.firstWhere((x) => x.key == key);
+      setState(() {
+        _histPick = key;
+        _histNote.text = s.note;
+        _histNoteState = NdNoteState.idle;
+      });
+    }
+
+    if (pick != null && _histPick == null) {
+      _histPick = pick.key;
+      _histNote.text = pick.note;
+    }
+    return NdHistoryView(
+      sessions: all,
+      dir: dir,
+      onDir: (d) => setState(() {
+        _histDir = d;
+        _histPick = null;
+      }),
+      period: _histPeriod,
+      onPeriod: (p) => setState(() => _histPeriod = p),
+      query: _histQuery,
+      now: _histNow,
+      selected: _histPick,
+      onSelect: select,
+      note: _histNote,
+      noteState: _histNoteState,
+      onSaveNote: () => setState(() {
+        if (_histPick != null) _histNotes[_histPick!] = _histNote.text.trim();
+        _histNoteState = NdNoteState.saved;
+      }),
+      onReconnect: (_) {},
+      orgName: 'ТехСервис',
+    );
+  }
+
   Widget _shell(int selected, Widget child) {
     final s = NdL.s;
     return NdShell(
@@ -204,6 +300,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       items: [
         NdNavItem(icon: Icons.desktop_windows_outlined, label: s.navConnect),
         NdNavItem(icon: Icons.menu_book_outlined, label: s.navAddressBook),
+        NdNavItem(icon: Icons.history, label: s.navHistory),
         NdNavItem(icon: Icons.tune, label: s.navSettings),
       ],
       profile: NdShellProfile(name: 'Анна Котова', role: 'ТехСервис · техник', server: NdServerState.online),

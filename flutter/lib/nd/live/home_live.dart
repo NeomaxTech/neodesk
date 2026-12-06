@@ -16,6 +16,7 @@ import '../pages/main_screen.dart';
 import '../widgets/widgets.dart';
 import 'ab_live.dart';
 import 'first_run_live.dart';
+import 'history_live.dart';
 import 'live_common.dart';
 import 'settings_live.dart';
 
@@ -31,7 +32,7 @@ class NdHomeLive extends StatefulWidget {
   State<NdHomeLive> createState() => _NdHomeLiveState();
 }
 
-enum _Section { connect, addressBook, settings }
+enum _Section { connect, addressBook, history, settings }
 
 class _NdHomeLiveState extends State<NdHomeLive> {
   final _idController = IDTextEditingController();
@@ -67,6 +68,7 @@ class _NdHomeLiveState extends State<NdHomeLive> {
   List<_Section> get _sections => [
     _Section.connect,
     if (!bind.isIncomingOnly()) _Section.addressBook,
+    _Section.history,
     if (!bind.isDisableSettings()) _Section.settings,
   ];
 
@@ -75,6 +77,7 @@ class _NdHomeLiveState extends State<NdHomeLive> {
     return switch (s) {
       _Section.connect => NdNavItem(icon: Icons.desktop_windows_outlined, label: t.navConnect),
       _Section.addressBook => NdNavItem(icon: Icons.menu_book_outlined, label: t.navAddressBook),
+      _Section.history => NdNavItem(icon: Icons.history, label: t.navHistory),
       _Section.settings => NdNavItem(icon: Icons.tune, label: t.navSettings),
     };
   }
@@ -118,6 +121,7 @@ class _NdHomeLiveState extends State<NdHomeLive> {
                           : null,
                     ),
                     _Section.addressBook => const NdAddressBookLive(onSignIn: loginDialog),
+                    _Section.history => const NdHistoryLive(),
                     _Section.settings => const NdSettingsLive(),
                   },
               ],
