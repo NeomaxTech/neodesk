@@ -2264,6 +2264,11 @@ pub fn cm_send_chat(conn_id: i32, msg: String) {
     crate::ui_cm_interface::send_chat(conn_id, msg);
 }
 
+pub fn cm_nd_offer_file(conn_id: i32, path: String) {
+    #[cfg(not(any(target_os = "ios")))]
+    crate::ui_cm_interface::nd_offer_file(conn_id, path);
+}
+
 pub fn cm_login_res(conn_id: i32, res: bool) {
     #[cfg(not(any(target_os = "ios")))]
     if res {

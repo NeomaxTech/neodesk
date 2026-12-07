@@ -403,6 +403,16 @@ pub fn send_chat(id: i32, text: String) {
     }
 }
 
+// Neo Desk: offer a file to the controller of this connection.
+#[inline]
+#[cfg(not(any(target_os = "ios")))]
+pub fn nd_offer_file(id: i32, path: String) {
+    let clients = CLIENTS.read().unwrap();
+    if let Some(client) = clients.get(&id) {
+        allow_err!(client.tx.send(Data::NdFileOffer { path }));
+    }
+}
+
 #[inline]
 #[cfg(not(any(target_os = "ios")))]
 pub fn switch_permission(id: i32, name: String, enabled: bool) {

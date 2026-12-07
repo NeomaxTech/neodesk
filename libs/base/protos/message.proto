@@ -872,7 +872,18 @@ message Misc {
     // is rebuilt, and held again, the next time it is shown, before any connection names it
     // by id again, so the shape just selected is always there to give.
     uint64 request_cursor_data = 39;
+    // Neo Desk: the controlled side offers one of its files to the controller. The
+    // controller fetches it with a FileAction Send for `path`, or declines with a
+    // FileAction Cancel for `id`.
+    NdFileOffer nd_file_offer = 100;
   }
+}
+
+message NdFileOffer {
+  int32 id = 1;
+  string name = 2;
+  string path = 3;
+  uint64 size = 4;
 }
 
 message VoiceCallRequest {

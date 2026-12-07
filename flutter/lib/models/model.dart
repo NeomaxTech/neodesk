@@ -372,6 +372,8 @@ class FfiModel with ChangeNotifier {
         parent.target?.fileModel.receiveFileDir(evt);
       } else if (name == 'empty_dirs') {
         parent.target?.fileModel.receiveEmptyDirs(evt);
+      } else if (name == 'nd_file_offer') {
+        NdHooks.fileOffer[peerId]?.call(evt);
       } else if (name == 'job_progress') {
         parent.target?.fileModel.jobController.tryUpdateJobProgress(evt);
       } else if (name == 'job_done') {
@@ -441,6 +443,7 @@ class FfiModel with ChangeNotifier {
           }
         }
       } else if (name == "cm_file_transfer_log") {
+        NdHooks.cmFileLog?.call(evt);
         if (isDesktop) {
           gFFI.cmFileModel.onFileTransferLog(evt);
         }

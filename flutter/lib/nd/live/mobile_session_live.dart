@@ -16,6 +16,7 @@ import '../pages/mobile_active_screen.dart' show NdChatLine;
 import '../pages/mobile_files_screen.dart' show NdMobileChoiceSheet;
 import '../pages/mobile_session_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
+import 'file_offer_live.dart';
 import 'live_common.dart';
 
 String _deviceName(String id) {
@@ -219,7 +220,7 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
     final top = Get.isRegistered<ConnectionType>(tag: ConnectionTypeState.tag(id))
         ? Obx(() => bar(_direct()))
         : bar(null);
-    return Column(children: [
+    return NdFileOfferListener(id: id, ffi: gFFI, child: Column(children: [
       top,
       Expanded(
         child: Stack(children: [
@@ -243,7 +244,7 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
             ),
         ]),
       ),
-    ]);
+    ]));
   }
 }
 

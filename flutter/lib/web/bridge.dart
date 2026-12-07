@@ -1469,6 +1469,11 @@ class RustdeskImpl {
     throw UnimplementedError("cmSendChat");
   }
 
+  Future<void> cmNdOfferFile(
+      {required int connId, required String path, dynamic hint}) {
+    throw UnimplementedError("cmNdOfferFile");
+  }
+
   Future<void> cmLoginRes(
       {required int connId, required bool res, dynamic hint}) {
     throw UnimplementedError("cmLoginRes");

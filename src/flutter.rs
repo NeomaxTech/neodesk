@@ -850,6 +850,19 @@ impl InvokeUiSession for FlutterHandler {
         );
     }
 
+    fn nd_file_offer(&self, id: i32, name: &str, path: &str, size: u64) {
+        self.push_event(
+            "nd_file_offer",
+            &[
+                ("id", id.to_string().as_str()),
+                ("name", name),
+                ("path", path),
+                ("size", size.to_string().as_str()),
+            ],
+            &[],
+        );
+    }
+
     fn job_progress(&self, id: i32, file_num: i32, speed: f64, finished_size: f64) {
         self.push_event(
             "job_progress",

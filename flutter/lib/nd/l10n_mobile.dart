@@ -243,6 +243,25 @@ class NdMobileStrings {
     required this.setBuild,
     required this.setMore,
     required this.setMoreWhy,
+    required this.offerTitle,
+    required this.offerLoading,
+    required this.offerDone,
+    required this.offerFailed,
+    required this.offerFrom,
+    required this.offerAskHint,
+    required this.offerSavedTo,
+    required this.offerAccept,
+    required this.offerDecline,
+    required this.offerCancel,
+    required this.offerBack,
+    required this.offerOpenFolder,
+    required this.sendFile,
+    required this.sendWaiting,
+    required this.sendRunning,
+    required this.sendDone,
+    required this.sendDeclined,
+    required this.sendFailed,
+    required this.sendHide,
   });
 
   final String navConnect;
@@ -486,6 +505,25 @@ class NdMobileStrings {
   final String setBuild;
   final String setMore;
   final String setMoreWhy;
+  final String offerTitle;
+  final String offerLoading;
+  final String offerDone;
+  final String offerFailed;
+  final String offerFrom;
+  final String offerAskHint;
+  final String offerSavedTo;
+  final String offerAccept;
+  final String offerDecline;
+  final String offerCancel;
+  final String offerBack;
+  final String offerOpenFolder;
+  final String sendFile;
+  final String sendWaiting;
+  final String sendRunning;
+  final String sendDone;
+  final String sendDeclined;
+  final String sendFailed;
+  final String sendHide;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -729,6 +767,25 @@ class NdMobileStrings {
     setBuild: 'Сборка {date} · Android',
     setMore: 'Дополнительные настройки',
     setMoreWhy: 'Запуск при включении телефона, запись сессий, кодеки, сеть',
+    offerTitle: '{name} отправляет вам файл',
+    offerLoading: 'Получаем файл',
+    offerDone: 'Файл сохранён',
+    offerFailed: 'Не удалось получить файл',
+    offerFrom: '{size} · с устройства «{device}»',
+    offerAskHint: 'Файл придёт, только если вы его примете.',
+    offerSavedTo: 'Сохранён в папку «{folder}»',
+    offerAccept: 'Принять',
+    offerDecline: 'Отклонить',
+    offerCancel: 'Отменить',
+    offerBack: 'К экрану',
+    offerOpenFolder: 'Открыть папку',
+    sendFile: 'Отправить файл технику',
+    sendWaiting: 'Ждём, когда техник примет',
+    sendRunning: 'Техник получает файл · {percent}',
+    sendDone: 'Файл у техника',
+    sendDeclined: 'Техник отклонил файл',
+    sendFailed: 'Не удалось отправить файл',
+    sendHide: 'Скрыть',
   );
 
   static const en = NdMobileStrings(
@@ -973,6 +1030,25 @@ class NdMobileStrings {
     setBuild: 'Build {date} · Android',
     setMore: 'More settings',
     setMoreWhy: 'Start on boot, session recording, codecs, network',
+    offerTitle: '{name} is sending you a file',
+    offerLoading: 'Receiving the file',
+    offerDone: 'File saved',
+    offerFailed: 'Couldn\'t receive the file',
+    offerFrom: '{size} · from “{device}”',
+    offerAskHint: 'The file arrives only if you accept it.',
+    offerSavedTo: 'Saved to the “{folder}” folder',
+    offerAccept: 'Accept',
+    offerDecline: 'Decline',
+    offerCancel: 'Cancel',
+    offerBack: 'Back to the screen',
+    offerOpenFolder: 'Open folder',
+    sendFile: 'Send a file to the technician',
+    sendWaiting: 'Waiting for the technician to accept',
+    sendRunning: 'The technician is receiving it · {percent}',
+    sendDone: 'The technician has the file',
+    sendDeclined: 'The technician declined the file',
+    sendFailed: 'Couldn\'t send the file',
+    sendHide: 'Hide',
   );
 
   static const az = NdMobileStrings(
@@ -1217,5 +1293,24 @@ class NdMobileStrings {
     setBuild: 'Yığım {date} · Android',
     setMore: 'Əlavə ayarlar',
     setMoreWhy: 'Telefon açılanda işə düşmə, sessiya yazısı, kodeklər, şəbəkə',
+    offerTitle: '{name} sizə fayl göndərir',
+    offerLoading: 'Fayl qəbul edilir',
+    offerDone: 'Fayl saxlanıldı',
+    offerFailed: 'Faylı qəbul etmək alınmadı',
+    offerFrom: '{size} · «{device}» cihazından',
+    offerAskHint: 'Fayl yalnız siz qəbul etsəniz gələcək.',
+    offerSavedTo: '«{folder}» qovluğunda saxlanıldı',
+    offerAccept: 'Qəbul et',
+    offerDecline: 'İmtina et',
+    offerCancel: 'Ləğv et',
+    offerBack: 'Ekrana qayıt',
+    offerOpenFolder: 'Qovluğu aç',
+    sendFile: 'Texnikə fayl göndər',
+    sendWaiting: 'Texnikin qəbul etməsi gözlənilir',
+    sendRunning: 'Texnik faylı qəbul edir · {percent}',
+    sendDone: 'Fayl texnikdədir',
+    sendDeclined: 'Texnik faylı rədd etdi',
+    sendFailed: 'Faylı göndərmək alınmadı',
+    sendHide: 'Gizlət',
   );
 }

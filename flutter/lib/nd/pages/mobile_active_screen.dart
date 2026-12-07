@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n.dart';
 import '../widgets/widgets.dart';
+import 'file_offer.dart';
 import 'mobile_consent_screen.dart' show NdAvatar;
 
 enum NdActiveTab { chat, log }
@@ -32,6 +33,9 @@ class NdMobileActiveView extends StatelessWidget {
     this.onToggleControl,
     this.unread = 0,
     this.chatFocus,
+    this.onSendFile,
+    this.outgoing,
+    this.onHideOutgoing,
   });
 
   final String name;
@@ -54,6 +58,11 @@ class NdMobileActiveView extends StatelessWidget {
   final VoidCallback? onToggleControl;
   final int unread;
   final FocusNode? chatFocus;
+
+  /// Null when files can't be sent in this session.
+  final VoidCallback? onSendFile;
+  final NdOutgoingFile? outgoing;
+  final VoidCallback? onHideOutgoing;
 
   @override
   Widget build(BuildContext context) {
@@ -112,6 +121,22 @@ class NdMobileActiveView extends StatelessWidget {
                 ),
               ]),
             ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              curve: NdMotion.enter,
+              alignment: Alignment.topCenter,
+              child: outgoing == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                      child: NdOutgoingFileCard(
+                        name: outgoing!.name,
+                        stage: outgoing!.stage,
+                        progress: outgoing!.progress,
+                        onHide: onHideOutgoing,
+                      ),
+                    ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
               child: NdSegmented<NdActiveTab>(
@@ -130,6 +155,7 @@ class NdMobileActiveView extends StatelessWidget {
                       controller: chatController,
                       onSend: onSend,
                       focus: chatFocus,
+                      onSendFile: onSendFile,
                     )
                   : ListView(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -144,11 +170,12 @@ class NdMobileActiveView extends StatelessWidget {
 }
 
 class _Chat extends StatelessWidget {
-  const _Chat({required this.messages, required this.controller, required this.onSend, this.focus});
+  const _Chat({required this.messages, required this.controller, required this.onSend, this.focus, this.onSendFile});
   final List<NdChatLine> messages;
   final TextEditingController controller;
   final VoidCallback? onSend;
   final FocusNode? focus;
+  final VoidCallback? onSendFile;
 
   @override
   Widget build(BuildContext context) {
@@ -173,8 +200,14 @@ class _Chat extends StatelessWidget {
       ),
       Container(
         decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line))),
-        padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
+        padding: EdgeInsets.fromLTRB(onSendFile == null ? 12 : 4, 8, 12, 8),
         child: Row(children: [
+          if (onSendFile != null)
+            IconButton(
+              onPressed: onSendFile,
+              tooltip: mo.sendFile,
+              icon: Icon(Icons.attach_file_rounded, color: c.muted),
+            ),
           Expanded(
             child: Semantics(
               label: mo.chatLabel,

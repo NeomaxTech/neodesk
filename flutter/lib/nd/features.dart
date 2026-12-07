@@ -13,3 +13,12 @@ class NdLayout {
   /// included; 0 when upstream's layout is in use. The canvas starts below it.
   static double sessionTopInset = 0;
 }
+
+/// Where upstream's event loop hands our screens what they listen for.
+class NdHooks {
+  /// The peer of a session offers a file, by peer id: {id, name, path, size}.
+  static final Map<String, void Function(Map<String, dynamic> evt)> fileOffer = {};
+
+  /// On the shared side: our file offers' states and transfer progress.
+  static void Function(Map<String, dynamic> evt)? cmFileLog;
+}

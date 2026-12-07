@@ -461,6 +461,11 @@ pub struct Connection {
     // Used to filter stale responses (FileBlockFromCM, FileReadDone, etc.) for
     // cancelled or unknown jobs.
     cm_read_job_ids: HashSet<i32>,
+    // Neo Desk: files the user offered to the controller (offer id -> path), the jobs
+    // reading them, and the next offer id. Offer ids stay clear of controller job ids.
+    nd_offers: HashMap<i32, String>,
+    nd_offer_jobs: HashSet<i32>,
+    nd_offer_next: i32,
     terminal_service_id: String,
     terminal_persistent: bool,
     // Used to avoid too many repeated scope violation warnings.
@@ -662,6 +667,9 @@ impl Connection {
             printer_data: Vec::new(),
             tx_post_seq,
             cm_read_job_ids: HashSet::new(),
+            nd_offers: HashMap::new(),
+            nd_offer_jobs: HashSet::new(),
+            nd_offer_next: 1_000_000,
             terminal_service_id: "".to_owned(),
             terminal_persistent: false,
             scope_violation_messages: HashSet::new(),
@@ -807,6 +815,9 @@ impl Connection {
                             msg_out.set_misc(misc);
                             conn.send(msg_out).await;
                             conn.chat_unanswered = false;
+                        }
+                        ipc::Data::NdFileOffer{path} => {
+                            conn.nd_offer_file(path).await;
                         }
                         ipc::Data::SwitchPermission{name, enabled} => {
                             log::info!("Change permission {} -> {}", name, enabled);
@@ -3590,7 +3601,9 @@ impl Connection {
                     }
                 }
                 Some(message::Union::FileAction(fa)) => {
-                    let mut handle_fa = self.file_transfer.is_some();
+                    // Neo Desk: a control session may only fetch what the user offered.
+                    let nd_offer = self.file_transfer.is_none() && self.nd_offer_action(&fa);
+                    let mut handle_fa = self.file_transfer.is_some() || nd_offer;
                     if !handle_fa {
                         if let Some(file_action::Union::Send(s)) = fa.union.as_ref() {
                             if JobType::from_proto(s.file_type) == JobType::Printer {
@@ -3605,7 +3618,9 @@ impl Connection {
                             }
                             return true;
                         }
-                        if crate::get_builtin_option(keys::OPTION_ONE_WAY_FILE_TRANSFER) == "Y" {
+                        if !nd_offer
+                            && crate::get_builtin_option(keys::OPTION_ONE_WAY_FILE_TRANSFER) == "Y"
+                        {
                             let mut job_id = None;
                             match &fa.union {
                                 Some(file_action::Union::Send(s)) => {
@@ -5589,6 +5604,76 @@ impl Connection {
         fr.set_block(block);
         msg.set_file_response(fr);
         self.send(msg).await;
+    }
+
+    // Neo Desk: offer a file the user picked to the controller.
+    async fn nd_offer_file(&mut self, path: String) {
+        let meta = std::fs::metadata(&path);
+        let size = match &meta {
+            Ok(m) if m.is_file() => m.len(),
+            _ => {
+                self.nd_offer_log(0, &path, "error", 0);
+                return;
+            }
+        };
+        let id = self.nd_offer_next;
+        self.nd_offer_next += 1;
+        self.nd_offers.insert(id, path.clone());
+        let name = std::path::Path::new(&path)
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
+        let mut misc = Misc::new();
+        misc.set_nd_file_offer(NdFileOffer {
+            id,
+            name,
+            path: path.clone(),
+            size,
+            ..Default::default()
+        });
+        let mut msg = Message::new();
+        msg.set_misc(misc);
+        self.send(msg).await;
+        self.nd_offer_log(id, &path, "offered", 0);
+    }
+
+    // Neo Desk: whether this file action of a control session belongs to an offer.
+    fn nd_offer_action(&mut self, fa: &FileAction) -> bool {
+        match fa.union.as_ref() {
+            Some(file_action::Union::Send(s)) => {
+                if JobType::from_proto(s.file_type) != JobType::Generic {
+                    return false;
+                }
+                let Some(offer) = self
+                    .nd_offers
+                    .iter()
+                    .find(|(_, p)| **p == s.path)
+                    .map(|(id, _)| *id)
+                else {
+                    return false;
+                };
+                self.nd_offers.remove(&offer);
+                self.nd_offer_jobs.insert(s.id);
+                self.nd_offer_log(offer, &s.path, "accepted", s.id);
+                true
+            }
+            Some(file_action::Union::Cancel(c)) => {
+                if let Some(path) = self.nd_offers.remove(&c.id) {
+                    self.nd_offer_log(c.id, &path, "declined", 0);
+                    return false;
+                }
+                self.nd_offer_jobs.remove(&c.id)
+            }
+            Some(file_action::Union::SendConfirm(r)) => self.nd_offer_jobs.contains(&r.id),
+            _ => false,
+        }
+    }
+
+    fn nd_offer_log(&mut self, id: i32, path: &str, state: &str, job: i32) {
+        self.send_to_cm(ipc::Data::FileTransferLog((
+            "nd_offer".to_string(),
+            json!({ "id": id, "conn": self.inner.id(), "path": path, "state": state, "job": job }).to_string(),
+        )));
     }
 
     async fn handle_file_read_done(&mut self, id: i32, file_num: i32) {

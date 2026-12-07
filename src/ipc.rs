@@ -370,6 +370,10 @@ pub enum Data {
     ChatMessage {
         text: String,
     },
+    // Neo Desk: the user on the controlled side offers this file to the controller.
+    NdFileOffer {
+        path: String,
+    },
     SwitchPermission {
         name: String,
         enabled: bool,

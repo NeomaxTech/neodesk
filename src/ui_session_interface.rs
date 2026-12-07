@@ -1702,6 +1702,8 @@ impl<T: InvokeUiSession> Session<T> {
 }
 
 pub trait InvokeUiSession: Send + Sync + Clone + 'static + Sized + Default {
+    // Neo Desk: the peer offers one of its files.
+    fn nd_file_offer(&self, _id: i32, _name: &str, _path: &str, _size: u64) {}
     fn set_cursor_data(&self, cd: CursorData);
     fn set_cursor_id(&self, id: String);
     fn set_cursor_position(&self, cp: CursorPosition);

@@ -17,8 +17,8 @@ import '../pages/mobile_files_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
 
-const _kDir = 'nd-files-download-dir';
-const _kDirName = 'nd-files-download-dir-name';
+const ndFilesDirKey = 'nd-files-download-dir';
+const ndFilesDirNameKey = 'nd-files-download-dir-name';
 
 String ndFileSize(num bytes) {
   final units = NdL.mo.filesUnits.split('|');
@@ -66,10 +66,10 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
   void initState() {
     super.initState();
     ndInitLocale();
-    final dir = isIOS ? '' : bind.mainGetLocalOption(key: _kDir);
+    final dir = isIOS ? '' : bind.mainGetLocalOption(key: ndFilesDirKey);
     if (dir.isNotEmpty) {
       _dir = dir;
-      final name = bind.mainGetLocalOption(key: _kDirName);
+      final name = bind.mainGetLocalOption(key: ndFilesDirNameKey);
       _dirName = name.isNotEmpty ? name : dir.split('/').last;
     }
     gFFI.ffiModel.addListener(_changed);
@@ -164,8 +164,8 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
       final path = picked?['path'] as String?;
       if (path == null || path.isEmpty) return false;
       final name = (picked?['name'] as String?) ?? path.split('/').last;
-      await bind.mainSetLocalOption(key: _kDir, value: path);
-      await bind.mainSetLocalOption(key: _kDirName, value: name);
+      await bind.mainSetLocalOption(key: ndFilesDirKey, value: path);
+      await bind.mainSetLocalOption(key: ndFilesDirNameKey, value: name);
       if (mounted) {
         setState(() {
           _dir = path;

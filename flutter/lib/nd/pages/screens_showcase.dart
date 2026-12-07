@@ -4,6 +4,7 @@ import '../l10n.dart';
 import '../widgets/widgets.dart';
 import 'address_book_screen.dart';
 import 'connection_screen.dart';
+import 'file_offer.dart';
 import 'first_run_screen.dart';
 import 'history_screen.dart';
 import 'login_screen.dart';
@@ -54,6 +55,10 @@ enum NdScreenSample {
   phoneFilesQueue,
   phoneSettings,
   phoneSettingsOut,
+  phoneActiveFile,
+  phoneOfferAsk,
+  phoneOfferLoad,
+  phoneOfferDone,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -87,6 +92,10 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneFilesQueue => 'Телефон: передачи',
       NdScreenSample.phoneSettings => 'Телефон: настройки',
       NdScreenSample.phoneSettingsOut => 'Телефон: настройки без входа',
+      NdScreenSample.phoneActiveFile => 'Телефон: файл технику',
+      NdScreenSample.phoneOfferAsk => 'Техник: клиент отправляет файл',
+      NdScreenSample.phoneOfferLoad => 'Техник: получаем файл',
+      NdScreenSample.phoneOfferDone => 'Техник: файл сохранён',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -107,7 +116,11 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneFiles ||
       NdScreenSample.phoneFilesQueue ||
       NdScreenSample.phoneSettings ||
-      NdScreenSample.phoneSettingsOut =>
+      NdScreenSample.phoneSettingsOut ||
+      NdScreenSample.phoneActiveFile ||
+      NdScreenSample.phoneOfferAsk ||
+      NdScreenSample.phoneOfferLoad ||
+      NdScreenSample.phoneOfferDone =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -263,7 +276,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
           secondsLeft: 47,
           onClose: () {},
         )),
-      NdScreenSample.phoneActive || NdScreenSample.phoneActiveLog => _phone(NdMobileActiveView(
+      NdScreenSample.phoneActive || NdScreenSample.phoneActiveLog || NdScreenSample.phoneActiveFile =>
+        _phone(NdMobileActiveView(
           name: 'Эльчин Мамедов',
           control: _aControl,
           since: _aSince,
@@ -283,7 +297,15 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
           ],
           onToggleControl: () => setState(() => _aControl = !_aControl),
           onStop: () {},
+          onSendFile: () {},
+          outgoing: widget.sample == NdScreenSample.phoneActiveFile
+              ? const NdOutgoingFile(name: 'Акт сверки ноябрь.xlsx', stage: NdSendStage.running, progress: 0.58)
+              : null,
+          onHideOutgoing: () {},
         )),
+      NdScreenSample.phoneOfferAsk => _offer(NdOfferStage.ask),
+      NdScreenSample.phoneOfferLoad => _offer(NdOfferStage.loading),
+      NdScreenSample.phoneOfferDone => _offer(NdOfferStage.done),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -440,6 +462,32 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       }),
       onReconnect: (_) {},
       orgName: 'ТехСервис',
+    );
+  }
+
+  Widget _offer(NdOfferStage stage) {
+    final c = NdColors.of(context);
+    return ColoredBox(
+      color: c.scrim,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: NdFileOfferCard(
+            person: 'Ольга',
+            fileName: 'Акт сверки ноябрь.xlsx',
+            size: '86 КБ',
+            device: 'Бухгалтерия · Ольга',
+            stage: stage,
+            progress: 0.58,
+            savedTo: 'Сохранён в папку «Download»',
+            onAccept: () {},
+            onDecline: () {},
+            onCancel: () {},
+            onClose: () {},
+            onOpenFolder: () {},
+          ),
+        ),
+      ),
     );
   }
 

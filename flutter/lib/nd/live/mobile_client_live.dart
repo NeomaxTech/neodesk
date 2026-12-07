@@ -16,6 +16,7 @@ import '../pages/mobile_active_screen.dart';
 import '../pages/mobile_consent_screen.dart';
 import '../pages/mobile_share_screen.dart';
 import '../widgets/widgets.dart';
+import 'file_send_live.dart';
 import 'history_live.dart';
 import 'live_common.dart';
 
@@ -302,6 +303,7 @@ class _NdMobileSharePageState extends State<NdMobileSharePage> {
     NdMobileClients.I.addListener(_changed);
     gFFI.chatModel.addListener(_changed);
     sm.addListener(_changed);
+    NdFileSend.I.addListener(_changed);
     _idTimer = periodic_immediate(const Duration(seconds: 3), () async {
       await sm.fetchID();
     });
@@ -314,6 +316,7 @@ class _NdMobileSharePageState extends State<NdMobileSharePage> {
     NdMobileClients.I.removeListener(_changed);
     gFFI.chatModel.removeListener(_changed);
     sm.removeListener(_changed);
+    NdFileSend.I.removeListener(_changed);
     _chat.dispose();
     super.dispose();
   }
@@ -422,6 +425,9 @@ class _NdMobileSharePageState extends State<NdMobileSharePage> {
               )
           : null,
       onStop: () => m.stop(c),
+      onSendFile: remote && isAndroid ? () => NdFileSend.I.pick(c.id) : null,
+      outgoing: NdFileSend.I.of(c.id),
+      onHideOutgoing: () => NdFileSend.I.hide(c.id),
     );
   }
 

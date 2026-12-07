@@ -20,6 +20,7 @@ import '../../models/platform_model.dart';
 import '../../models/shortcut_model.dart';
 import '../../common/shared_state.dart';
 import '../../nd/features.dart';
+import '../../nd/live/file_offer_live.dart';
 import '../../nd/live/history_live.dart';
 import '../../utils/image.dart';
 import '../widgets/remote_toolbar.dart';
@@ -849,7 +850,10 @@ class _RemotePageState extends State<RemotePage>
           ChangeNotifierProvider.value(value: _ffi.cursorModel),
           ChangeNotifierProvider.value(value: _ffi.canvasModel),
           ChangeNotifierProvider.value(value: _ffi.recordingModel),
-        ], child: buildBody(context)));
+        ],
+            child: NdFeatures.screens
+                ? NdFileOfferListener(id: widget.id, ffi: _ffi, child: buildBody(context))
+                : buildBody(context)));
   }
 
   void enterView(PointerEnterEvent evt) {
