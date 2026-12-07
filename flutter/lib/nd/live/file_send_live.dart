@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
+import 'package:flutter_hbb/models/file_model.dart' show PathUtil;
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/utils/android_documents.dart';
 
