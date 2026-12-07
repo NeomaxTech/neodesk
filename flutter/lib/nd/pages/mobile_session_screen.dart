@@ -18,6 +18,7 @@ class NdMobileSessionTopBar extends StatelessWidget {
     this.connecting = false,
     this.unread = 0,
     this.chatOpen = false,
+    this.onFiles,
   });
 
   /// Below the status bar.
@@ -32,6 +33,9 @@ class NdMobileSessionTopBar extends StatelessWidget {
   final VoidCallback? onChat;
   final int unread;
   final bool chatOpen;
+
+  /// Leaves the screen for file transfer; null hides it.
+  final VoidCallback? onFiles;
 
   @override
   Widget build(BuildContext context) {
@@ -84,9 +88,13 @@ class NdMobileSessionTopBar extends StatelessWidget {
                 ],
               ),
             ),
+            if (onFiles != null) ...[
+              const SizedBox(width: 4),
+              NdIconButton(icon: Icons.folder_outlined, semanticLabel: mo.sessFiles, onPressed: onFiles, bordered: false),
+            ],
             if (onChat != null)
               Padding(
-                padding: const EdgeInsets.only(left: 8, right: 8),
+                padding: EdgeInsets.only(left: onFiles != null ? 0 : 8, right: 8),
                 child: _ChatPill(unread: unread, open: chatOpen, onTap: onChat!),
               ),
           ]),

@@ -13,6 +13,7 @@ import 'package:get/get.dart';
 import '../features.dart';
 import '../l10n.dart';
 import '../pages/mobile_active_screen.dart' show NdChatLine;
+import '../pages/mobile_files_screen.dart' show NdMobileChoiceSheet;
 import '../pages/mobile_session_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
@@ -148,6 +149,37 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
     }
   }
 
+  /// File transfer is its own connection on the phone: close this one, then
+  /// open files once upstream has let go of the session.
+  Future<void> _toFiles() async {
+    final mo = NdL.mo;
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) => ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        child: NdMobileChoiceSheet(
+          icon: Icons.folder_outlined,
+          title: mo.sessFilesTitle,
+          text: NdStrings.fill(mo.sessFilesText, {'name': _personName(id)}),
+          okLabel: mo.sessFilesGo,
+          cancelLabel: mo.sessFilesStay,
+          onOk: () => Navigator.of(context).pop(true),
+          onCancel: () => Navigator.of(context).pop(false),
+        ),
+      ),
+    );
+    if (go != true) return;
+    final peer = id;
+    closeConnection();
+    for (var i = 0; i < 50 && gFFI.id.isNotEmpty; i++) {
+      await Future.delayed(const Duration(milliseconds: 100));
+    }
+    await Future.delayed(const Duration(milliseconds: 200));
+    final ctx = globalKey.currentContext;
+    if (ctx != null && ctx.mounted) connect(ctx, peer, isFileTransfer: true);
+  }
+
   /// Our bar's height for upstream's canvas maths; refit when it changes
   /// (rotation, status bar).
   void _syncInset() {
@@ -181,6 +213,7 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
           unread: unread,
           chatOpen: _chatOpen,
           onChat: connecting ? null : _openChat,
+          onFiles: connecting || model.permissions['file'] == false ? null : _toFiles,
           onEnd: () => clientClose(gFFI.sessionId, gFFI),
         );
     final top = Get.isRegistered<ConnectionType>(tag: ConnectionTypeState.tag(id))

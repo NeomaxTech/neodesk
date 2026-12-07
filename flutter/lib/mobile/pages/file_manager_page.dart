@@ -12,6 +12,7 @@ import '../../common/widgets/dialog.dart';
 import '../../consts.dart';
 import '../../nd/features.dart';
 import '../../nd/live/history_live.dart';
+import '../../nd/live/mobile_files_live.dart';
 import '../../utils/android_documents.dart';
 
 class FileManagerPage extends StatefulWidget {
@@ -307,7 +308,9 @@ class _FileManagerPageState extends State<FileManagerPage> {
   }
 
   @override
-  Widget build(BuildContext context) => WillPopScope(
+  Widget build(BuildContext context) => NdFeatures.screens && isAndroid
+      ? NdMobileFilesPage(id: widget.id)
+      : WillPopScope(
       onWillPop: () async {
         if (selectMode.value != SelectMode.none) {
           selectMode.value = SelectMode.none;

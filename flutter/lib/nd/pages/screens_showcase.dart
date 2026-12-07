@@ -11,6 +11,7 @@ import 'main_screen.dart';
 import 'mobile_active_screen.dart';
 import 'mobile_address_book_screen.dart';
 import 'mobile_consent_screen.dart';
+import 'mobile_files_screen.dart';
 import 'mobile_history_screen.dart';
 import 'mobile_main_screen.dart';
 import 'mobile_session_screen.dart';
@@ -48,6 +49,8 @@ enum NdScreenSample {
   phoneEnded,
   phoneSession,
   phoneSessionChat,
+  phoneFiles,
+  phoneFilesQueue,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -77,6 +80,8 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneEnded => 'Телефон: сессия закончена',
       NdScreenSample.phoneSession => 'Телефон: окно техника',
       NdScreenSample.phoneSessionChat => 'Телефон: чат техника',
+      NdScreenSample.phoneFiles => 'Телефон: файлы',
+      NdScreenSample.phoneFilesQueue => 'Телефон: передачи',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -93,7 +98,9 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneActiveLog ||
       NdScreenSample.phoneEnded ||
       NdScreenSample.phoneSession ||
-      NdScreenSample.phoneSessionChat =>
+      NdScreenSample.phoneSessionChat ||
+      NdScreenSample.phoneFiles ||
+      NdScreenSample.phoneFilesQueue =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -274,6 +281,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
       NdScreenSample.phoneSessionChat => _phoneSession(chat: true),
+      NdScreenSample.phoneFiles => _phoneFiles(NdFilesTab.pc),
+      NdScreenSample.phoneFilesQueue => _phoneFiles(NdFilesTab.queue),
     };
   }
 
@@ -447,6 +456,81 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     );
   }
 
+
+  NdFilesTab? _fTab;
+  String _fDir = 'Документы';
+  final Set<String> _fSel = {'Подпись_2026.htm'};
+  String? _fFolder = 'Neo Desk';
+
+  static const _fTree = {
+    'Документы': [
+      NdFileRow(name: 'Outlook', meta: 'сегодня, 14:09', folder: true),
+      NdFileRow(name: 'Отчёты', meta: '30.11.2026', folder: true),
+      NdFileRow(name: 'Подпись_2026.htm', meta: '4 КБ · сегодня, 14:08', folder: false),
+      NdFileRow(name: 'Акт сверки ноябрь.xlsx', meta: '86 КБ · вчера', folder: false),
+      NdFileRow(name: 'Ошибка 1С.png', meta: '1,2 МБ · сегодня, 13:55', folder: false),
+      NdFileRow(name: 'Договор_АльфаСтрой_подписанный_окончательный.pdf', meta: '640 КБ · 20.11.2026', folder: false),
+    ],
+    'Outlook': [
+      NdFileRow(name: 'outlook.log', meta: '2,4 МБ · сегодня, 14:09', folder: false),
+      NdFileRow(name: 'Настройки профиля.txt', meta: '2 КБ · сегодня, 14:05', folder: false),
+      NdFileRow(name: 'backup.pst', meta: '1,8 ГБ · 01.11.2026', folder: false),
+    ],
+    'Отчёты': <NdFileRow>[],
+  };
+
+  Widget _phoneFiles(NdFilesTab initial) {
+    final tab = _fTab ?? initial;
+    final rows = [
+      for (final r in _fTree[_fDir]!)
+        NdFileRow(name: r.name, meta: r.meta, folder: r.folder, selected: _fSel.contains(r.name)),
+    ];
+    final path = ['C:', 'Пользователи', 'Ольга', 'Документы', if (_fDir != 'Документы') _fDir];
+    final view = NdMobileFilesView(
+      peer: 'Бухгалтерия · Ольга',
+      tab: tab,
+      onTab: (t) => setState(() => _fTab = t),
+      crumbs: [
+        for (var i = 0; i < path.length; i++)
+          NdCrumb(path[i],
+              onTap: i == path.length - 1 ? null : () => setState(() => _fDir = 'Документы')),
+      ],
+      entries: rows,
+      onEntry: (i) => setState(() {
+        final r = rows[i];
+        if (r.folder) {
+          _fDir = r.name;
+        } else if (!_fSel.remove(r.name)) {
+          _fSel.add(r.name);
+        }
+      }),
+      onRefresh: () {},
+      selected: _fSel.length,
+      onDownload: () => setState(() {
+        _fSel.clear();
+        _fTab = NdFilesTab.queue;
+      }),
+      onClearSelection: () => setState(_fSel.clear),
+      onUpload: () {},
+      queue: const [
+        NdTransferRow(name: 'printer-driver.exe', toPhone: false, meta: 'С телефона · 7 из 18 МБ · 2,1 МБ/с', state: NdTransferState.running, progress: 0.38),
+        NdTransferRow(name: 'Инструкция.pdf', toPhone: false, meta: 'С телефона · 340 КБ · в очереди', state: NdTransferState.queued),
+        NdTransferRow(name: 'Ошибка 1С.png', toPhone: true, meta: 'С компьютера · 1,2 МБ · готово', state: NdTransferState.done),
+        NdTransferRow(name: 'backup.pst', toPhone: true, meta: 'С компьютера · не удалось: нет места', state: NdTransferState.failed),
+      ],
+      onCancel: (_) {},
+      onClearDone: () {},
+      saveFolder: _fFolder,
+      onChangeFolder: () => setState(() => _fFolder = _fFolder == null ? 'Neo Desk' : null),
+      onToScreen: () {},
+      onClose: () {},
+    );
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(padding: const EdgeInsets.only(top: 40, bottom: 16)),
+      child: view,
+    );
+  }
+
   bool _sMouse = false;
   bool _sView = false;
   String? _sHint;
@@ -496,6 +580,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
           unread: chat ? 0 : 1,
           chatOpen: chat,
           onChat: () {},
+          onFiles: () {},
           onEnd: () {},
         ),
         Expanded(

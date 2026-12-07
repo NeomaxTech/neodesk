@@ -157,6 +157,53 @@ class NdMobileStrings {
     required this.sessHideBar,
     required this.sessGestures,
     required this.sessAndroidKeys,
+    required this.filesTitle,
+    required this.filesToScreen,
+    required this.filesClose,
+    required this.filesTabPc,
+    required this.filesTabQueue,
+    required this.filesSection,
+    required this.filesCrumbs,
+    required this.filesRoot,
+    required this.filesRefresh,
+    required this.filesLoading,
+    required this.filesEmpty,
+    required this.filesToday,
+    required this.filesYesterday,
+    required this.filesUnits,
+    required this.filesDownload,
+    required this.filesDownloadN,
+    required this.filesClearSel,
+    required this.filesUpload,
+    required this.filesUploading,
+    required this.filesFromPc,
+    required this.filesFromPhone,
+    required this.filesOf,
+    required this.filesDone,
+    required this.filesFailed,
+    required this.filesCanceled,
+    required this.filesQueued,
+    required this.filesCancel,
+    required this.filesCancelLabel,
+    required this.filesClearDone,
+    required this.filesQueueEmpty,
+    required this.filesSaveNote,
+    required this.filesSaveNoteNone,
+    required this.filesChangeFolder,
+    required this.filesFolderTitle,
+    required this.filesFolderText,
+    required this.filesFolderPick,
+    required this.filesNotNow,
+    required this.filesFailedToast,
+    required this.filesSpeed,
+    required this.filesSkipped,
+    required this.sessFiles,
+    required this.sessFilesTitle,
+    required this.sessFilesText,
+    required this.sessFilesGo,
+    required this.sessFilesStay,
+    required this.filesSelectFile,
+    required this.filesOpenFolder,
   });
 
   final String navConnect;
@@ -314,6 +361,53 @@ class NdMobileStrings {
   final String sessHideBar;
   final String sessGestures;
   final String sessAndroidKeys;
+  final String filesTitle;
+  final String filesToScreen;
+  final String filesClose;
+  final String filesTabPc;
+  final String filesTabQueue;
+  final String filesSection;
+  final String filesCrumbs;
+  final String filesRoot;
+  final String filesRefresh;
+  final String filesLoading;
+  final String filesEmpty;
+  final String filesToday;
+  final String filesYesterday;
+  final String filesUnits;
+  final String filesDownload;
+  final String filesDownloadN;
+  final String filesClearSel;
+  final String filesUpload;
+  final String filesUploading;
+  final String filesFromPc;
+  final String filesFromPhone;
+  final String filesOf;
+  final String filesDone;
+  final String filesFailed;
+  final String filesCanceled;
+  final String filesQueued;
+  final String filesCancel;
+  final String filesCancelLabel;
+  final String filesClearDone;
+  final String filesQueueEmpty;
+  final String filesSaveNote;
+  final String filesSaveNoteNone;
+  final String filesChangeFolder;
+  final String filesFolderTitle;
+  final String filesFolderText;
+  final String filesFolderPick;
+  final String filesNotNow;
+  final String filesFailedToast;
+  final String filesSpeed;
+  final String filesSkipped;
+  final String sessFiles;
+  final String sessFilesTitle;
+  final String sessFilesText;
+  final String sessFilesGo;
+  final String sessFilesStay;
+  final String filesSelectFile;
+  final String filesOpenFolder;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -471,6 +565,53 @@ class NdMobileStrings {
     sessHideBar: 'Скрыть панель',
     sessGestures: 'Жесты',
     sessAndroidKeys: 'Кнопки Android',
+    filesTitle: 'Файлы',
+    filesToScreen: 'К экрану',
+    filesClose: 'Закрыть файлы',
+    filesTabPc: 'На компьютере',
+    filesTabQueue: 'Передачи',
+    filesSection: 'Раздел',
+    filesCrumbs: 'Папка на компьютере',
+    filesRoot: 'Компьютер',
+    filesRefresh: 'Обновить папку',
+    filesLoading: 'Открываем папку…',
+    filesEmpty: 'Папка пустая',
+    filesToday: 'сегодня, {time}',
+    filesYesterday: 'вчера',
+    filesUnits: 'Б|КБ|МБ|ГБ|ТБ',
+    filesDownload: 'Скачать на телефон',
+    filesDownloadN: 'Скачать на телефон · {n}',
+    filesClearSel: 'Снять выбор',
+    filesUpload: 'Отправить с телефона в эту папку',
+    filesUploading: 'Готовим файлы…',
+    filesFromPc: 'С компьютера',
+    filesFromPhone: 'С телефона',
+    filesOf: '{done} из {total}',
+    filesDone: 'готово',
+    filesFailed: 'не удалось',
+    filesCanceled: 'отменено',
+    filesQueued: 'в очереди',
+    filesCancel: 'Отменить',
+    filesCancelLabel: 'Отменить передачу {name}',
+    filesClearDone: 'Убрать завершённые',
+    filesQueueEmpty: 'Передач пока нет. Отметьте файлы на компьютере и нажмите «Скачать на телефон».',
+    filesSaveNote: 'Скачанное с компьютера сохраняется в папку «{folder}» на телефоне.',
+    filesSaveNoteNone: 'Папку на телефоне для скачанного вы выберете при первом скачивании.',
+    filesChangeFolder: 'Сменить папку',
+    filesFolderTitle: 'Куда сохранять файлы',
+    filesFolderText: 'Android попросит выбрать папку на телефоне. Удобно создать папку «Neo Desk» в «Download» — тогда файлы будут видны в «Загрузках».',
+    filesFolderPick: 'Выбрать папку',
+    filesNotNow: 'Не сейчас',
+    filesFailedToast: 'Не удалось',
+    filesSpeed: '{size}/с',
+    filesSkipped: 'пропущено',
+    sessFiles: 'Файлы',
+    sessFilesTitle: 'Перейти к файлам?',
+    sessFilesText: 'Экран закроется, а {name} получит новый запрос — на передачу файлов. Вернуться к экрану можно кнопкой «К экрану».',
+    sessFilesGo: 'К файлам',
+    sessFilesStay: 'Остаться',
+    filesSelectFile: 'Выбрать {name}',
+    filesOpenFolder: 'Открыть папку {name}',
   );
 
   static const en = NdMobileStrings(
@@ -629,6 +770,53 @@ class NdMobileStrings {
     sessHideBar: 'Hide the bar',
     sessGestures: 'Gestures',
     sessAndroidKeys: 'Android buttons',
+    filesTitle: 'Files',
+    filesToScreen: 'To the screen',
+    filesClose: 'Close files',
+    filesTabPc: 'On the computer',
+    filesTabQueue: 'Transfers',
+    filesSection: 'Section',
+    filesCrumbs: 'Folder on the computer',
+    filesRoot: 'Computer',
+    filesRefresh: 'Refresh the folder',
+    filesLoading: 'Opening the folder…',
+    filesEmpty: 'The folder is empty',
+    filesToday: 'today, {time}',
+    filesYesterday: 'yesterday',
+    filesUnits: 'B|KB|MB|GB|TB',
+    filesDownload: 'Download to the phone',
+    filesDownloadN: 'Download to the phone · {n}',
+    filesClearSel: 'Clear selection',
+    filesUpload: 'Send from the phone to this folder',
+    filesUploading: 'Preparing the files…',
+    filesFromPc: 'From the computer',
+    filesFromPhone: 'From the phone',
+    filesOf: '{done} of {total}',
+    filesDone: 'done',
+    filesFailed: 'failed',
+    filesCanceled: 'cancelled',
+    filesQueued: 'queued',
+    filesCancel: 'Cancel',
+    filesCancelLabel: 'Cancel the transfer of {name}',
+    filesClearDone: 'Clear finished',
+    filesQueueEmpty: 'No transfers yet. Tick files on the computer and tap Download to the phone.',
+    filesSaveNote: 'Downloads from the computer are saved to the “{folder}” folder on the phone.',
+    filesSaveNoteNone: 'You will choose a folder on the phone for downloads the first time you download.',
+    filesChangeFolder: 'Change folder',
+    filesFolderTitle: 'Where to save files',
+    filesFolderText: 'Android will ask you to choose a folder on the phone. Creating a “Neo Desk” folder in Download is handy: the files then show up in Downloads.',
+    filesFolderPick: 'Choose a folder',
+    filesNotNow: 'Not now',
+    filesFailedToast: 'Failed',
+    filesSpeed: '{size}/s',
+    filesSkipped: 'skipped',
+    sessFiles: 'Files',
+    sessFilesTitle: 'Go to files?',
+    sessFilesText: 'The screen closes and {name} gets a new request, for file transfer. To come back, tap To the screen.',
+    sessFilesGo: 'To files',
+    sessFilesStay: 'Stay',
+    filesSelectFile: 'Select {name}',
+    filesOpenFolder: 'Open the {name} folder',
   );
 
   static const az = NdMobileStrings(
@@ -787,5 +975,52 @@ class NdMobileStrings {
     sessHideBar: 'Paneli gizlət',
     sessGestures: 'Jestlər',
     sessAndroidKeys: 'Android düymələri',
+    filesTitle: 'Fayllar',
+    filesToScreen: 'Ekrana',
+    filesClose: 'Faylları bağla',
+    filesTabPc: 'Kompüterdə',
+    filesTabQueue: 'Ötürmələr',
+    filesSection: 'Bölmə',
+    filesCrumbs: 'Kompüterdəki qovluq',
+    filesRoot: 'Kompüter',
+    filesRefresh: 'Qovluğu yenilə',
+    filesLoading: 'Qovluq açılır…',
+    filesEmpty: 'Qovluq boşdur',
+    filesToday: 'bu gün, {time}',
+    filesYesterday: 'dünən',
+    filesUnits: 'B|KB|MB|GB|TB',
+    filesDownload: 'Telefona yüklə',
+    filesDownloadN: 'Telefona yüklə · {n}',
+    filesClearSel: 'Seçimi ləğv et',
+    filesUpload: 'Telefondan bu qovluğa göndər',
+    filesUploading: 'Fayllar hazırlanır…',
+    filesFromPc: 'Kompüterdən',
+    filesFromPhone: 'Telefondan',
+    filesOf: '{done} / {total}',
+    filesDone: 'hazırdır',
+    filesFailed: 'alınmadı',
+    filesCanceled: 'ləğv edildi',
+    filesQueued: 'növbədə',
+    filesCancel: 'Ləğv et',
+    filesCancelLabel: '{name} ötürməsini ləğv et',
+    filesClearDone: 'Bitənləri təmizlə',
+    filesQueueEmpty: 'Hələ ötürmə yoxdur. Kompüterdə faylları seçin və «Telefona yüklə» düyməsinə toxunun.',
+    filesSaveNote: 'Kompüterdən yüklənənlər telefonda «{folder}» qovluğunda saxlanılır.',
+    filesSaveNoteNone: 'Yüklənənlər üçün telefonda qovluğu ilk yükləmədə seçəcəksiniz.',
+    filesChangeFolder: 'Qovluğu dəyiş',
+    filesFolderTitle: 'Faylları harada saxlamaq',
+    filesFolderText: 'Android telefonda qovluq seçməyi xahiş edəcək. «Download» içində «Neo Desk» qovluğu yaratmaq rahatdır — fayllar «Yükləmələr»də görünəcək.',
+    filesFolderPick: 'Qovluq seç',
+    filesNotNow: 'İndi yox',
+    filesFailedToast: 'Alınmadı',
+    filesSpeed: '{size}/san',
+    filesSkipped: 'buraxıldı',
+    sessFiles: 'Fayllar',
+    sessFilesTitle: 'Fayllara keçək?',
+    sessFilesText: 'Ekran bağlanacaq, {name} isə yeni sorğu alacaq — fayl ötürmə üçün. Geri qayıtmaq üçün «Ekrana» düyməsinə toxunun.',
+    sessFilesGo: 'Fayllara',
+    sessFilesStay: 'Qal',
+    filesSelectFile: '{name} seç',
+    filesOpenFolder: '{name} qovluğunu aç',
   );
 }
