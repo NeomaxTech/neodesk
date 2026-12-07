@@ -15,6 +15,7 @@ import 'mobile_files_screen.dart';
 import 'mobile_history_screen.dart';
 import 'mobile_main_screen.dart';
 import 'mobile_session_screen.dart';
+import 'mobile_settings_screen.dart';
 import 'mobile_share_screen.dart';
 import 'mobile_shell.dart';
 import 'session_bar.dart';
@@ -51,6 +52,8 @@ enum NdScreenSample {
   phoneSessionChat,
   phoneFiles,
   phoneFilesQueue,
+  phoneSettings,
+  phoneSettingsOut,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -82,6 +85,8 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneSessionChat => 'Телефон: чат техника',
       NdScreenSample.phoneFiles => 'Телефон: файлы',
       NdScreenSample.phoneFilesQueue => 'Телефон: передачи',
+      NdScreenSample.phoneSettings => 'Телефон: настройки',
+      NdScreenSample.phoneSettingsOut => 'Телефон: настройки без входа',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -100,7 +105,9 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneSession ||
       NdScreenSample.phoneSessionChat ||
       NdScreenSample.phoneFiles ||
-      NdScreenSample.phoneFilesQueue =>
+      NdScreenSample.phoneFilesQueue ||
+      NdScreenSample.phoneSettings ||
+      NdScreenSample.phoneSettingsOut =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -283,6 +290,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneSessionChat => _phoneSession(chat: true),
       NdScreenSample.phoneFiles => _phoneFiles(NdFilesTab.pc),
       NdScreenSample.phoneFilesQueue => _phoneFiles(NdFilesTab.queue),
+      NdScreenSample.phoneSettings => _phoneSettings(true),
+      NdScreenSample.phoneSettingsOut => _phoneSettings(false),
     };
   }
 
@@ -528,6 +537,47 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(padding: const EdgeInsets.only(top: 40, bottom: 16)),
       child: view,
+    );
+  }
+
+
+  NdQuality? _pQuality = NdQuality.normal;
+  bool _pAwake = true;
+  bool _pBg = false;
+  ThemeMode _pTheme = ThemeMode.system;
+
+  Widget _phoneSettings(bool signedIn) {
+    return _phone(
+      NdMobileSettingsView(
+        accountName: signedIn ? 'Анна Котова' : null,
+        accountSub: signedIn ? 'anna@techservice.pro' : null,
+        onSignIn: () {},
+        onSignOut: signedIn ? () {} : null,
+        quality: _pQuality,
+        onQuality: (q) => setState(() => _pQuality = q),
+        awake: _pAwake,
+        onAwake: (v) => setState(() => _pAwake = v),
+        permsGranted: 1,
+        onPerms: () {},
+        background: _pBg,
+        onBackgroundFix: () => setState(() => _pBg = true),
+        who: 'Только с вашего разрешения: каждый раз спросим вас.',
+        whoLocked: signedIn,
+        theme: _pTheme,
+        onTheme: (t) => setState(() => _pTheme = t),
+        language: 'Русский',
+        onLanguage: () {},
+        server: NdServerState.online,
+        serverHost: 'rs.neomax.az',
+        onServerChange: signedIn ? null : () {},
+        version: '1.5.4',
+        buildDate: '07.12.2026',
+        onPrivacy: () {},
+        onSource: () {},
+        onLicenses: () {},
+        onMore: () {},
+      ),
+      nav: 2,
     );
   }
 

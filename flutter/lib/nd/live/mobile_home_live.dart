@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/mobile/pages/home_page.dart' show PageShape;
-import 'package:flutter_hbb/mobile/pages/settings_page.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 
 import '../l10n.dart';
@@ -8,6 +7,7 @@ import '../pages/mobile_shell.dart';
 import 'live_common.dart';
 import 'mobile_client_live.dart';
 import 'mobile_live.dart';
+import 'mobile_settings_live.dart';
 
 /// Tabs of the phone app: Connect, My screen, Settings. Upstream's chat tab
 /// goes away; chat lives in the session screens.
@@ -17,7 +17,7 @@ List<PageShape> ndMobilePages() {
   return [
     if (!bind.isIncomingOnly()) NdMobileConnectPage(),
     if (!bind.isOutgoingOnly()) NdMobileSharePage(),
-    SettingsPage(),
+    NdMobileSettingsPage(),
   ];
 }
 
@@ -37,7 +37,9 @@ Widget ndMobileHome({
 }) {
   final index = selected.clamp(0, pages.length - 1);
   final page = pages[index];
-  final ours = page is NdMobileConnectPage || page is NdMobileSharePage;
+  final ours = page is NdMobileConnectPage || page is NdMobileSharePage || page is NdMobileSettingsPage;
+  final share = pages.indexWhere((p) => p is NdMobileSharePage);
+  ndMobileShowShare = share < 0 ? null : () => onSelected(share);
   return PopScope(
     canPop: index == 0,
     onPopInvokedWithResult: (didPop, _) {

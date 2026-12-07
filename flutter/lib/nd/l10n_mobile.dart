@@ -204,6 +204,44 @@ class NdMobileStrings {
     required this.sessFilesStay,
     required this.filesSelectFile,
     required this.filesOpenFolder,
+    required this.setTitle,
+    required this.setSignedOut,
+    required this.setSignedIn,
+    required this.setConnTitle,
+    required this.setQuality,
+    required this.setQualitySharp,
+    required this.setQualityNormal,
+    required this.setQualityFast,
+    required this.setQualitySharpHint,
+    required this.setQualityNormalHint,
+    required this.setQualityFastHint,
+    required this.setQualityCustomHint,
+    required this.setAwake,
+    required this.setAwakeWhy,
+    required this.setShareTitle,
+    required this.setPerms,
+    required this.setPermsCount,
+    required this.setBg,
+    required this.setBgLimited,
+    required this.setBgFree,
+    required this.setBgLimitedWhy,
+    required this.setBgFreeWhy,
+    required this.setBgFix,
+    required this.setNotif,
+    required this.setNotifWhy,
+    required this.setWho,
+    required this.setWhoClick,
+    required this.setWhoPassword,
+    required this.setWhoBoth,
+    required this.setWhoChange,
+    required this.setLocked,
+    required this.setTheme,
+    required this.setServer,
+    required this.setServerChange,
+    required this.setAbout,
+    required this.setBuild,
+    required this.setMore,
+    required this.setMoreWhy,
   });
 
   final String navConnect;
@@ -408,6 +446,44 @@ class NdMobileStrings {
   final String sessFilesStay;
   final String filesSelectFile;
   final String filesOpenFolder;
+  final String setTitle;
+  final String setSignedOut;
+  final String setSignedIn;
+  final String setConnTitle;
+  final String setQuality;
+  final String setQualitySharp;
+  final String setQualityNormal;
+  final String setQualityFast;
+  final String setQualitySharpHint;
+  final String setQualityNormalHint;
+  final String setQualityFastHint;
+  final String setQualityCustomHint;
+  final String setAwake;
+  final String setAwakeWhy;
+  final String setShareTitle;
+  final String setPerms;
+  final String setPermsCount;
+  final String setBg;
+  final String setBgLimited;
+  final String setBgFree;
+  final String setBgLimitedWhy;
+  final String setBgFreeWhy;
+  final String setBgFix;
+  final String setNotif;
+  final String setNotifWhy;
+  final String setWho;
+  final String setWhoClick;
+  final String setWhoPassword;
+  final String setWhoBoth;
+  final String setWhoChange;
+  final String setLocked;
+  final String setTheme;
+  final String setServer;
+  final String setServerChange;
+  final String setAbout;
+  final String setBuild;
+  final String setMore;
+  final String setMoreWhy;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -612,6 +688,44 @@ class NdMobileStrings {
     sessFilesStay: 'Остаться',
     filesSelectFile: 'Выбрать {name}',
     filesOpenFolder: 'Открыть папку {name}',
+    setTitle: 'Настройки',
+    setSignedOut: 'Вы не вошли',
+    setSignedIn: 'Вход выполнен',
+    setConnTitle: 'Подключение к компьютерам',
+    setQuality: 'Изображение',
+    setQualitySharp: 'Чётче',
+    setQualityNormal: 'Обычное',
+    setQualityFast: 'Быстрее',
+    setQualitySharpHint: 'Мелкий текст читается лучше, но нужна хорошая связь.',
+    setQualityNormalHint: 'Баланс между чёткостью и скоростью.',
+    setQualityFastHint: 'Меньше задержка и трафик, картинка мягче.',
+    setQualityCustomHint: 'Сейчас задано своё качество. Выберите вариант, чтобы заменить его.',
+    setAwake: 'Не гасить экран в сессии',
+    setAwakeWhy: 'Телефон не заблокируется, пока вы подключены к компьютеру',
+    setShareTitle: 'Доступ к этому телефону',
+    setPerms: 'Разрешения Android',
+    setPermsCount: '{n} из {total}',
+    setBg: 'Работа в фоне',
+    setBgLimited: 'Ограничена',
+    setBgFree: 'Без ограничений',
+    setBgLimitedWhy: 'Экономия батареи может закрыть Neo Desk в свёрнутом виде, и техник не подключится. Android спросит подтверждение.',
+    setBgFreeWhy: 'Система не закроет Neo Desk, пока доступ включён. Пока никто не подключён, заряд почти не тратится.',
+    setBgFix: 'Снять ограничение',
+    setNotif: 'Уведомление о сессии',
+    setNotifWhy: 'Пока доступ включён, в шторке висит уведомление Neo Desk. Так видно, что к телефону могут подключиться или уже подключены.',
+    setWho: 'Кто может подключаться',
+    setWhoClick: 'Только с вашего разрешения: каждый раз спросим вас.',
+    setWhoPassword: 'Любой, у кого есть ID и пароль. Подтверждение на телефоне не спрашиваем.',
+    setWhoBoth: 'По паролю или с вашего разрешения на экране телефона.',
+    setWhoChange: 'Изменить можно в меню на вкладке «Мой экран».',
+    setLocked: 'Задано в сборке',
+    setTheme: 'Тема',
+    setServer: 'Сервер',
+    setServerChange: 'Изменить сервер',
+    setAbout: 'О приложении',
+    setBuild: 'Сборка {date} · Android',
+    setMore: 'Дополнительные настройки',
+    setMoreWhy: 'Запуск при включении телефона, запись сессий, кодеки, сеть',
   );
 
   static const en = NdMobileStrings(
@@ -817,6 +931,44 @@ class NdMobileStrings {
     sessFilesStay: 'Stay',
     filesSelectFile: 'Select {name}',
     filesOpenFolder: 'Open the {name} folder',
+    setTitle: 'Settings',
+    setSignedOut: 'You are not signed in',
+    setSignedIn: 'Signed in',
+    setConnTitle: 'Connecting to computers',
+    setQuality: 'Image',
+    setQualitySharp: 'Sharper',
+    setQualityNormal: 'Balanced',
+    setQualityFast: 'Faster',
+    setQualitySharpHint: 'Small text reads better, but you need a good connection.',
+    setQualityNormalHint: 'A balance of sharpness and speed.',
+    setQualityFastHint: 'Less delay and traffic, a softer picture.',
+    setQualityCustomHint: 'A custom quality is set now. Pick an option to replace it.',
+    setAwake: 'Keep the screen on in a session',
+    setAwakeWhy: 'The phone won\'t lock while you are connected to a computer',
+    setShareTitle: 'Access to this phone',
+    setPerms: 'Android permissions',
+    setPermsCount: '{n} of {total}',
+    setBg: 'Running in the background',
+    setBgLimited: 'Limited',
+    setBgFree: 'Unrestricted',
+    setBgLimitedWhy: 'Battery saving may close Neo Desk in the background, and the technician won\'t connect. Android will ask you to confirm.',
+    setBgFreeWhy: 'The system won\'t close Neo Desk while access is on. Almost no battery is used while nobody is connected.',
+    setBgFix: 'Remove the limit',
+    setNotif: 'Session notification',
+    setNotifWhy: 'While access is on, a Neo Desk notification stays in the shade, so you can see that the phone may be or is being accessed.',
+    setWho: 'Who can connect',
+    setWhoClick: 'Only with your permission: we ask you every time.',
+    setWhoPassword: 'Anyone with the ID and password. We don\'t ask for confirmation on the phone.',
+    setWhoBoth: 'With the password, or with your permission on the phone screen.',
+    setWhoChange: 'You can change it in the menu on the My screen tab.',
+    setLocked: 'Set in the build',
+    setTheme: 'Theme',
+    setServer: 'Server',
+    setServerChange: 'Change server',
+    setAbout: 'About the app',
+    setBuild: 'Build {date} · Android',
+    setMore: 'More settings',
+    setMoreWhy: 'Start on boot, session recording, codecs, network',
   );
 
   static const az = NdMobileStrings(
@@ -1022,5 +1174,43 @@ class NdMobileStrings {
     sessFilesStay: 'Qal',
     filesSelectFile: '{name} seç',
     filesOpenFolder: '{name} qovluğunu aç',
+    setTitle: 'Ayarlar',
+    setSignedOut: 'Daxil olmamısınız',
+    setSignedIn: 'Daxil olunub',
+    setConnTitle: 'Kompüterlərə qoşulma',
+    setQuality: 'Təsvir',
+    setQualitySharp: 'Daha aydın',
+    setQualityNormal: 'Balanslı',
+    setQualityFast: 'Daha sürətli',
+    setQualitySharpHint: 'Kiçik mətn daha yaxşı oxunur, amma yaxşı bağlantı lazımdır.',
+    setQualityNormalHint: 'Aydınlıq və sürət arasında balans.',
+    setQualityFastHint: 'Daha az gecikmə və trafik, təsvir daha yumşaq.',
+    setQualityCustomHint: 'İndi xüsusi keyfiyyət qurulub. Onu əvəz etmək üçün variant seçin.',
+    setAwake: 'Sessiyada ekranı söndürmə',
+    setAwakeWhy: 'Kompüterə qoşulu olduğunuz müddətdə telefon kilidlənməyəcək',
+    setShareTitle: 'Bu telefona giriş',
+    setPerms: 'Android icazələri',
+    setPermsCount: '{n} / {total}',
+    setBg: 'Fonda işləmə',
+    setBgLimited: 'Məhduddur',
+    setBgFree: 'Məhdudiyyətsiz',
+    setBgLimitedWhy: 'Batareyaya qənaət Neo Desk-i arxa planda bağlaya bilər və texnik qoşula bilməz. Android təsdiq istəyəcək.',
+    setBgFreeWhy: 'Giriş açıq olduqca sistem Neo Desk-i bağlamayacaq. Heç kim qoşulmayanda batareya demək olar sərf olunmur.',
+    setBgFix: 'Məhdudiyyəti götür',
+    setNotif: 'Sessiya bildirişi',
+    setNotifWhy: 'Giriş açıq olduqca bildiriş panelində Neo Desk bildirişi qalır — telefona qoşula biləcəklərini və ya artıq qoşulduqlarını görürsünüz.',
+    setWho: 'Kim qoşula bilər',
+    setWhoClick: 'Yalnız sizin icazənizlə: hər dəfə sizdən soruşacağıq.',
+    setWhoPassword: 'ID və parolu olan hər kəs. Telefonda təsdiq soruşmuruq.',
+    setWhoBoth: 'Parolla və ya telefon ekranında sizin icazənizlə.',
+    setWhoChange: 'Bunu «Mənim ekranım» bölməsindəki menyuda dəyişə bilərsiniz.',
+    setLocked: 'Yığımda təyin olunub',
+    setTheme: 'Mövzu',
+    setServer: 'Server',
+    setServerChange: 'Serveri dəyiş',
+    setAbout: 'Tətbiq haqqında',
+    setBuild: 'Yığım {date} · Android',
+    setMore: 'Əlavə ayarlar',
+    setMoreWhy: 'Telefon açılanda işə düşmə, sessiya yazısı, kodeklər, şəbəkə',
   );
 }
