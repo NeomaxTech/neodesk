@@ -65,6 +65,7 @@ enum NdScreenSample {
   phoneInLoad,
   phoneInDone,
   phoneInDeclined,
+  phoneInAppDone,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -107,6 +108,7 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneInLoad => 'Телефон: получаем файл',
       NdScreenSample.phoneInDone => 'Телефон: файл получен',
       NdScreenSample.phoneInDeclined => 'Телефон: файл не принят',
+      NdScreenSample.phoneInAppDone => 'Телефон: приложение получено',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -136,7 +138,8 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneInApp ||
       NdScreenSample.phoneInLoad ||
       NdScreenSample.phoneInDone ||
-      NdScreenSample.phoneInDeclined =>
+      NdScreenSample.phoneInDeclined ||
+      NdScreenSample.phoneInAppDone =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -327,6 +330,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneInLoad => _incoming(NdIncomingStage.loading),
       NdScreenSample.phoneInDone => _incoming(NdIncomingStage.done),
       NdScreenSample.phoneInDeclined => _incoming(NdIncomingStage.declined),
+      NdScreenSample.phoneInAppDone => _incoming(NdIncomingStage.done, app: true),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -498,6 +502,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onDecline: () {},
         onCancel: () {},
         onClose: () {},
+        onOpen: app ? null : () {},
       ));
 
   Widget _offer(NdOfferStage stage) {

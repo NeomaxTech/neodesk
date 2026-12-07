@@ -10,10 +10,19 @@ import '../pages/file_incoming.dart';
 import 'mobile_files_live.dart' show ndFileSize;
 
 class _In {
-  _In({required this.conn, required this.id, required this.name, required this.count, required this.size, required this.path});
+  _In({
+    required this.conn,
+    required this.id,
+    required this.name,
+    required this.first,
+    required this.count,
+    required this.size,
+    required this.path,
+  });
   final int conn;
   final int id;
   final String name;
+  final String first;
   final int count;
   final int size;
   final String path;
@@ -67,6 +76,7 @@ class NdFileIncoming extends ChangeNotifier {
         conn: conn,
         id: id,
         name: (o['name'] as String?) ?? '',
+        first: (o['first'] as String?) ?? '',
         count: (o['count'] as num?)?.toInt() ?? 1,
         size: (o['size'] as num?)?.toInt() ?? 0,
         path: (o['path'] as String?) ?? '',
@@ -134,6 +144,24 @@ class NdFileIncoming extends ChangeNotifier {
     _answer(one, false);
     notifyListeners();
   }
+
+  /// The received file in an app the user has for it. Apps are not
+  /// installed from here: the user does that in Files.
+  Future<void> open() async {
+    final one = _current;
+    if (one == null || !_canOpen(one)) return;
+    final path = '${one.path.replaceAll(RegExp(r'/+$'), '')}/${one.first.replaceAll('\\', '/')}';
+    try {
+      final ok = await gFFI.invokeMethodWithResult<bool>('nd_open_file', {'path': path});
+      if (ok == false) showToast(NdL.mo.inOpenNone);
+    } catch (e) {
+      debugPrint('nd open file: $e');
+      showToast(NdL.mo.inOpenFailed);
+    }
+  }
+
+  static bool _canOpen(_In one) =>
+      isAndroid && one.stage == NdIncomingStage.done && one.count == 1 && one.first.isNotEmpty && !ndIsAppFile(one.name);
 
   /// Leaves the result screen; the next file waiting, if any, comes up.
   void close() {
@@ -226,6 +254,7 @@ class _IncomingPageState extends State<_IncomingPage> {
         onDecline: m.decline,
         onCancel: m.cancel,
         onClose: m.close,
+        onOpen: NdFileIncoming._canOpen(one) ? m.open : null,
       ),
     );
   }

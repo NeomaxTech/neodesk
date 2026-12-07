@@ -23,6 +23,7 @@ internal class DocumentPicker(private val activity: Activity) {
                 result.success((activity.getExternalFilesDir(null) ?: activity.filesDir).path)
             }
             "document_folder" -> pick(result, call.argument<Boolean>("share") == true)
+            "nd_open_file" -> ndOpenFile(result, call.argument<String>("path") ?: "")
             else -> return false
         }
         return true
@@ -82,6 +83,33 @@ internal class DocumentPicker(private val activity: Activity) {
             try {
                 val value = action()
                 activity.runOnUiThread { result.success(value) }
+            } catch (error: Exception) {
+                activity.runOnUiThread { result.error("document_failed", error.message, null) }
+            }
+        }
+    }
+
+    // Neo Desk: show a file the technician sent in an app the user has for it.
+    private fun ndOpenFile(result: MethodChannel.Result, path: String) {
+        thread {
+            try {
+                val uri = if (path.startsWith("/@rustdesk/tree/")) {
+                    storage.backend(path).uri(path)
+                } else {
+                    androidx.core.content.FileProvider.getUriForFile(
+                        activity, "${activity.packageName}.nd.files", java.io.File(path))
+                }
+                val intent = Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(uri, DocumentTree.mime(path.substringAfterLast('/')))
+                    .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                activity.runOnUiThread {
+                    try {
+                        activity.startActivity(intent)
+                        result.success(true)
+                    } catch (error: android.content.ActivityNotFoundException) {
+                        result.success(false)
+                    }
+                }
             } catch (error: Exception) {
                 activity.runOnUiThread { result.error("document_failed", error.message, null) }
             }

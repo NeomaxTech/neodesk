@@ -30,6 +30,7 @@ class NdIncomingFileView extends StatelessWidget {
     this.onDecline,
     this.onCancel,
     this.onClose,
+    this.onOpen,
   });
 
   final String person;
@@ -44,6 +45,9 @@ class NdIncomingFileView extends StatelessWidget {
   final VoidCallback? onDecline;
   final VoidCallback? onCancel;
   final VoidCallback? onClose;
+
+  /// Opens the received file in another app; null hides the button.
+  final VoidCallback? onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -226,9 +230,33 @@ class NdIncomingFileView extends StatelessWidget {
       const SizedBox(height: 14),
       Text('$name · $folder', style: NdText.body.copyWith(color: c.ink)),
       const SizedBox(height: 14),
-      Text(ndIsAppFile(name) ? mo.inDoneApp : mo.inDoneHint, style: NdText.caption.copyWith(color: c.muted)),
+      Text(ndIsAppFile(name) ? NdStrings.fill(mo.inDoneApp, {'folder': folder}) : mo.inDoneHint,
+          style: NdText.caption.copyWith(color: c.muted)),
       const SizedBox(height: 18),
-      NdButton(label: mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose),
+      if (onOpen == null)
+        NdButton(label: mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose)
+      else
+        Row(children: [
+          Expanded(
+            child: NdButton(
+              label: mo.inBack,
+              variant: NdButtonVariant.secondary,
+              size: NdButtonSize.large,
+              expand: true,
+              onPressed: onClose,
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: NdButton(
+              label: mo.inOpen,
+              icon: Icons.open_in_new_rounded,
+              size: NdButtonSize.large,
+              expand: true,
+              onPressed: onOpen,
+            ),
+          ),
+        ]),
     ]);
   }
 

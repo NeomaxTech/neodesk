@@ -276,6 +276,9 @@ class NdMobileStrings {
     required this.inDone,
     required this.inDoneHint,
     required this.inDoneApp,
+    required this.inOpen,
+    required this.inOpenNone,
+    required this.inOpenFailed,
     required this.inBack,
     required this.inDeclined,
     required this.inDeclinedText,
@@ -561,6 +564,9 @@ class NdMobileStrings {
   final String inDone;
   final String inDoneHint;
   final String inDoneApp;
+  final String inOpen;
+  final String inOpenNone;
+  final String inOpenFailed;
   final String inBack;
   final String inDeclined;
   final String inDeclinedText;
@@ -845,7 +851,10 @@ class NdMobileStrings {
     inCancel: 'Отменить',
     inDone: 'Файл получен',
     inDoneHint: 'Файл останется на телефоне и после конца сессии.',
-    inDoneApp: 'Android ещё раз спросит, разрешить ли установку. Neo Desk ничего не устанавливает сам.',
+    inDoneApp: 'Файл лежит в папке «{folder}». Установить его можно из приложения «Файлы», Android спросит разрешение. Neo Desk ничего не устанавливает сам.',
+    inOpen: 'Открыть',
+    inOpenNone: 'На телефоне нет приложения, которое открывает такие файлы',
+    inOpenFailed: 'Не удалось открыть файл',
     inBack: 'К сессии',
     inDeclined: 'Файл не принят',
     inDeclinedText: 'Техник увидит, что вы отказались. Сессия продолжается.',
@@ -1131,7 +1140,10 @@ class NdMobileStrings {
     inCancel: 'Cancel',
     inDone: 'File received',
     inDoneHint: 'The file stays on the phone after the session ends.',
-    inDoneApp: 'Android will ask again before installing. Neo Desk never installs anything by itself.',
+    inDoneApp: 'The file is in the “{folder}” folder. You can install it from the Files app; Android will ask for permission. Neo Desk never installs anything by itself.',
+    inOpen: 'Open',
+    inOpenNone: 'No app on the phone opens this kind of file',
+    inOpenFailed: 'Couldn\'t open the file',
     inBack: 'Back to the session',
     inDeclined: 'File declined',
     inDeclinedText: 'The technician will see that you declined. The session goes on.',
@@ -1417,7 +1429,10 @@ class NdMobileStrings {
     inCancel: 'Ləğv et',
     inDone: 'Fayl qəbul edildi',
     inDoneHint: 'Fayl sessiya bitdikdən sonra da telefonda qalacaq.',
-    inDoneApp: 'Android quraşdırmağa icazə verib-verməməyi yenidən soruşacaq. Neo Desk özü heç nə quraşdırmır.',
+    inDoneApp: 'Fayl «{folder}» qovluğundadır. Onu «Fayllar» tətbiqindən quraşdıra bilərsiniz, Android icazə soruşacaq. Neo Desk özü heç nə quraşdırmır.',
+    inOpen: 'Aç',
+    inOpenNone: 'Telefonda bu cür faylları açan tətbiq yoxdur',
+    inOpenFailed: 'Faylı açmaq alınmadı',
     inBack: 'Sessiyaya qayıt',
     inDeclined: 'Fayl qəbul edilmədi',
     inDeclinedText: 'Texnik imtina etdiyinizi görəcək. Sessiya davam edir.',

@@ -5734,6 +5734,7 @@ impl Connection {
                             "conn": self.inner.id(),
                             "state": "asked",
                             "name": name,
+                            "first": r.files.first().map(|f| f.name.as_str()).unwrap_or(""),
                             "count": r.files.len(),
                             "size": r.total_size,
                             "path": r.path,
