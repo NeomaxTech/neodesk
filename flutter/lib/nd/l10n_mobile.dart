@@ -189,6 +189,7 @@ class NdMobileStrings {
     required this.filesQueueEmpty,
     required this.filesSaveNote,
     required this.filesSaveNoteNone,
+    required this.filesSaveNoteIos,
     required this.filesChangeFolder,
     required this.filesFolderTitle,
     required this.filesFolderText,
@@ -431,6 +432,7 @@ class NdMobileStrings {
   final String filesQueueEmpty;
   final String filesSaveNote;
   final String filesSaveNoteNone;
+  final String filesSaveNoteIos;
   final String filesChangeFolder;
   final String filesFolderTitle;
   final String filesFolderText;
@@ -673,6 +675,7 @@ class NdMobileStrings {
     filesQueueEmpty: 'Передач пока нет. Отметьте файлы на компьютере и нажмите «Скачать на телефон».',
     filesSaveNote: 'Скачанное с компьютера сохраняется в папку «{folder}» на телефоне.',
     filesSaveNoteNone: 'Папку на телефоне для скачанного вы выберете при первом скачивании.',
+    filesSaveNoteIos: 'Скачанное с компьютера сохраняется в приложение «Файлы» → «На iPhone» → NeoDesk.',
     filesChangeFolder: 'Сменить папку',
     filesFolderTitle: 'Куда сохранять файлы',
     filesFolderText: 'Android попросит выбрать папку на телефоне. Удобно создать папку «Neo Desk» в «Download» — тогда файлы будут видны в «Загрузках».',
@@ -916,6 +919,7 @@ class NdMobileStrings {
     filesQueueEmpty: 'No transfers yet. Tick files on the computer and tap Download to the phone.',
     filesSaveNote: 'Downloads from the computer are saved to the “{folder}” folder on the phone.',
     filesSaveNoteNone: 'You will choose a folder on the phone for downloads the first time you download.',
+    filesSaveNoteIos: 'Downloads from the computer are saved in the Files app → On My iPhone → NeoDesk.',
     filesChangeFolder: 'Change folder',
     filesFolderTitle: 'Where to save files',
     filesFolderText: 'Android will ask you to choose a folder on the phone. Creating a “Neo Desk” folder in Download is handy: the files then show up in Downloads.',
@@ -1159,6 +1163,7 @@ class NdMobileStrings {
     filesQueueEmpty: 'Hələ ötürmə yoxdur. Kompüterdə faylları seçin və «Telefona yüklə» düyməsinə toxunun.',
     filesSaveNote: 'Kompüterdən yüklənənlər telefonda «{folder}» qovluğunda saxlanılır.',
     filesSaveNoteNone: 'Yüklənənlər üçün telefonda qovluğu ilk yükləmədə seçəcəksiniz.',
+    filesSaveNoteIos: 'Kompüterdən yüklənənlər «Fayllar» tətbiqində → «iPhone-da» → NeoDesk qovluğunda saxlanılır.',
     filesChangeFolder: 'Qovluğu dəyiş',
     filesFolderTitle: 'Faylları harada saxlamaq',
     filesFolderText: 'Android telefonda qovluq seçməyi xahiş edəcək. «Download» içində «Neo Desk» qovluğu yaratmaq rahatdır — fayllar «Yükləmələr»də görünəcək.',

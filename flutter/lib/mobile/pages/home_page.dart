@@ -49,7 +49,7 @@ class HomePageState extends State<HomePage> {
 
   void initPages() {
     _pages.clear();
-    if (NdFeatures.screens && isAndroid) {
+    if (NdFeatures.screens && (isAndroid || isIOS)) {
       _chatPageTabIndex = -1;
       _pages.addAll(ndMobilePages());
       return;
@@ -68,7 +68,7 @@ class HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    if (NdFeatures.screens && isAndroid) {
+    if (NdFeatures.screens && (isAndroid || isIOS)) {
       return ndMobileHome(
         pages: _pages,
         selected: _selectedIndex,

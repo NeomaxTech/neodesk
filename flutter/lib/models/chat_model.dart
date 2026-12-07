@@ -408,7 +408,7 @@ class ChatModel with ChangeNotifier {
 
     // mobile: first message show overlay icon
     // NeoDesk: on the phone, chat lives in our screens (session, "My screen").
-    final ndOwnChat = NdFeatures.screens && isAndroid;
+    final ndOwnChat = NdFeatures.screens && (isAndroid || isIOS);
     if (!isDesktop && chatIconOverlayEntry == null && !ndOwnChat) {
       showChatIconOverlay();
     }

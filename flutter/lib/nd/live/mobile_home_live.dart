@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hbb/common.dart' show isAndroid;
 import 'package:flutter_hbb/mobile/pages/home_page.dart' show PageShape;
 import 'package:flutter_hbb/models/platform_model.dart';
 
@@ -13,10 +14,12 @@ import 'mobile_settings_live.dart';
 /// goes away; chat lives in the session screens.
 List<PageShape> ndMobilePages() {
   ndInitLocale();
-  NdMobileClients.I;
+  // The phone shares its own screen on Android only; on the iPhone that comes
+  // later with ReplayKit.
+  if (isAndroid) NdMobileClients.I;
   return [
     if (!bind.isIncomingOnly()) NdMobileConnectPage(),
-    if (!bind.isOutgoingOnly()) NdMobileSharePage(),
+    if (isAndroid && !bind.isOutgoingOnly()) NdMobileSharePage(),
     NdMobileSettingsPage(),
   ];
 }

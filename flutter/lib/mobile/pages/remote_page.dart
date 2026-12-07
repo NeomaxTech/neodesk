@@ -590,7 +590,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
   }
 
   /// NeoDesk: our top bar, outline and chat around the remote screen.
-  Widget _ndFrame(Widget child) => NdFeatures.screens && isAndroid
+  Widget _ndFrame(Widget child) => NdFeatures.screens && (isAndroid || isIOS)
       ? NdMobileSessionFrame(id: widget.id, child: child)
       : child;
 
@@ -615,7 +615,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
 
   Widget getBottomAppBar() {
     final ffiModel = Provider.of<FfiModel>(context);
-    if (NdFeatures.screens && isAndroid) {
+    if (NdFeatures.screens && (isAndroid || isIOS)) {
       return NdMobileSessionToolbarLive(
         id: widget.id,
         onKeyboard: openKeyboard,

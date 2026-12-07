@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/widgets/dialog.dart' show clientClose;
@@ -9,6 +10,7 @@ import 'package:flutter_hbb/models/file_model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:flutter_hbb/utils/android_documents.dart';
 import 'package:get/get.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../l10n.dart';
 import '../pages/mobile_files_screen.dart';
@@ -64,14 +66,28 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
   void initState() {
     super.initState();
     ndInitLocale();
-    final dir = bind.mainGetLocalOption(key: _kDir);
+    final dir = isIOS ? '' : bind.mainGetLocalOption(key: _kDir);
     if (dir.isNotEmpty) {
       _dir = dir;
       final name = bind.mainGetLocalOption(key: _kDirName);
       _dirName = name.isNotEmpty ? name : dir.split('/').last;
     }
     gFFI.ffiModel.addListener(_changed);
-    unawaited(_clearStaging());
+    if (isAndroid) unawaited(_clearStaging());
+  }
+
+  /// On the iPhone downloads go to the app's Documents, which the Files app
+  /// shows under On My iPhone.
+  Future<bool> _iosFolder() async {
+    try {
+      final docs = await getApplicationDocumentsDirectory();
+      _dir = docs.path;
+      return true;
+    } catch (e) {
+      debugPrint('nd files: no documents folder: $e');
+      showToast(NdL.mo.filesFailedToast);
+      return false;
+    }
   }
 
   @override
@@ -167,7 +183,7 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
   Future<void> _download() async {
     final items = _remote.selectedItems;
     if (items.items.isEmpty) return;
-    if (_dir == null && !await _chooseFolder()) return;
+    if (_dir == null && !await (isIOS ? _iosFolder() : _chooseFolder())) return;
     final target = DirectoryData(
       FileDirectory()..path = _dir!,
       DirectoryOptions(home: _dir!, isWindows: false),
@@ -195,6 +211,37 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
     var failed = false;
     final entries = <Entry>[];
     setState(() => _uploading = true);
+    if (isIOS) {
+      try {
+        final result = await FilePicker.platform.pickFiles(allowMultiple: true);
+        for (final f in result?.files ?? const <PlatformFile>[]) {
+          final path = f.path;
+          if (path == null || !PathUtil.validName(f.name, remoteWindows)) {
+            failed = true;
+            continue;
+          }
+          final file = File(path);
+          entries.add(Entry()
+            ..entryType = 4
+            ..name = f.name
+            ..path = path
+            ..size = f.size
+            ..modifiedTime = (await file.lastModified()).millisecondsSinceEpoch ~/ 1000);
+        }
+        if (entries.isNotEmpty) {
+          final items = SelectedItems(isLocal: true)..items.addAll(entries);
+          await _model.localController.sendFiles(items, destination);
+          if (mounted) setState(() => _tab = NdFilesTab.queue);
+        }
+      } catch (e) {
+        debugPrint('nd files: upload failed: $e');
+        failed = true;
+      } finally {
+        if (mounted) setState(() => _uploading = false);
+      }
+      if (failed) showToast(NdL.mo.filesFailedToast);
+      return;
+    }
     try {
       final picked = await _picker(
           () => gFFI.invokeMethodWithResult<List<dynamic>>(AndroidChannel.kPickImportFiles));
@@ -331,13 +378,7 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
   @override
   Widget build(BuildContext context) {
     final c = NdColors.of(context);
-    // ignore: deprecated_member_use
-    return WillPopScope(
-      onWillPop: () async {
-        _back();
-        return false;
-      },
-      child: Scaffold(
+    return Scaffold(
         backgroundColor: c.surface,
         resizeToAvoidBottomInset: false,
         body: Obx(() {
@@ -359,7 +400,15 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
               ),
           ];
           final connected = gFFI.ffiModel.pi.isSet.value;
-          return NdMobileFilesView(
+          // The iPhone's back swipe leaves when there is nothing to step back
+          // from; Android's back button walks back first.
+          final atRest = selected.isEmpty && _tab == NdFilesTab.pc && _remote.history.isEmpty;
+          return PopScope(
+            canPop: isIOS && atRest,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) _back();
+            },
+            child: NdMobileFilesView(
             peer: connected ? _peer() : widget.id,
             tab: _tab,
             onTab: (t) => setState(() => _tab = t),
@@ -393,12 +442,12 @@ class _NdMobileFilesPageState extends State<NdMobileFilesPage> {
             onClearDone: () => _model.jobController.jobTable
                 .removeWhere((j) => j.type == JobType.transfer && (j.state == JobState.done || j.state == JobState.error)),
             saveFolder: _dirName,
-            onChangeFolder: () => _chooseFolder(ask: false),
+            saveNote: isIOS ? NdL.mo.filesSaveNoteIos : null,
+            onChangeFolder: isIOS ? null : () => _chooseFolder(ask: false),
             onToScreen: connected ? _toScreen : null,
             onClose: () => clientClose(gFFI.sessionId, gFFI),
-          );
+          ));
         }),
-      ),
     );
   }
 }

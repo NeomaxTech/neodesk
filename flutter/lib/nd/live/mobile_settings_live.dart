@@ -200,7 +200,7 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
                 await mainSetLocalBoolOption(kOptionKeepAwakeDuringOutgoingSessions, v);
                 if (mounted) setState(() {});
               },
-              showShare: !bind.isOutgoingOnly(),
+              showShare: isAndroid && !bind.isOutgoingOnly(),
               permsGranted: perms.where((p) => p).length,
               permsTotal: perms.length,
               onPerms: () => ndMobileShowShare?.call(),

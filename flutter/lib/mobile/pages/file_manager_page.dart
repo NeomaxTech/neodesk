@@ -308,7 +308,7 @@ class _FileManagerPageState extends State<FileManagerPage> {
   }
 
   @override
-  Widget build(BuildContext context) => NdFeatures.screens && isAndroid
+  Widget build(BuildContext context) => NdFeatures.screens && (isAndroid || isIOS)
       ? NdMobileFilesPage(id: widget.id)
       : WillPopScope(
       onWillPop: () async {

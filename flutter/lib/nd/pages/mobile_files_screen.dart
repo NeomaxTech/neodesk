@@ -76,6 +76,7 @@ class NdMobileFilesView extends StatelessWidget {
     this.uploading = false,
     this.onClearDone,
     this.saveFolder,
+    this.saveNote,
     this.onChangeFolder,
   });
 
@@ -101,6 +102,9 @@ class NdMobileFilesView extends StatelessWidget {
 
   /// Folder name on the phone downloads go to; null until chosen.
   final String? saveFolder;
+
+  /// Where downloads go, when the platform fixes it (the iPhone).
+  final String? saveNote;
   final VoidCallback? onChangeFolder;
   final VoidCallback? onToScreen;
   final VoidCallback onClose;
@@ -286,7 +290,8 @@ class NdMobileFilesView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Text(
-            saveFolder == null ? mo.filesSaveNoteNone : NdStrings.fill(mo.filesSaveNote, {'folder': saveFolder!}),
+            saveNote ??
+                (saveFolder == null ? mo.filesSaveNoteNone : NdStrings.fill(mo.filesSaveNote, {'folder': saveFolder!})),
             style: NdText.caption.copyWith(color: c.muted),
           ),
         ),
