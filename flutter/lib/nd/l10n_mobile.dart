@@ -262,6 +262,29 @@ class NdMobileStrings {
     required this.sendDeclined,
     required this.sendFailed,
     required this.sendHide,
+    required this.inTitle,
+    required this.inBanner,
+    required this.inMany,
+    required this.inAskHint,
+    required this.inWarnApp,
+    required this.inSaveNote,
+    required this.inAccept,
+    required this.inDecline,
+    required this.inLoading,
+    required this.inProgress,
+    required this.inCancel,
+    required this.inDone,
+    required this.inDoneHint,
+    required this.inDoneApp,
+    required this.inBack,
+    required this.inDeclined,
+    required this.inDeclinedText,
+    required this.inCancelled,
+    required this.inCancelledText,
+    required this.inFailed,
+    required this.inFailedText,
+    required this.inGone,
+    required this.inGoneText,
   });
 
   final String navConnect;
@@ -524,6 +547,29 @@ class NdMobileStrings {
   final String sendDeclined;
   final String sendFailed;
   final String sendHide;
+  final String inTitle;
+  final String inBanner;
+  final String inMany;
+  final String inAskHint;
+  final String inWarnApp;
+  final String inSaveNote;
+  final String inAccept;
+  final String inDecline;
+  final String inLoading;
+  final String inProgress;
+  final String inCancel;
+  final String inDone;
+  final String inDoneHint;
+  final String inDoneApp;
+  final String inBack;
+  final String inDeclined;
+  final String inDeclinedText;
+  final String inCancelled;
+  final String inCancelledText;
+  final String inFailed;
+  final String inFailedText;
+  final String inGone;
+  final String inGoneText;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -786,6 +832,29 @@ class NdMobileStrings {
     sendDeclined: 'Техник отклонил файл',
     sendFailed: 'Не удалось отправить файл',
     sendHide: 'Скрыть',
+    inTitle: 'Техник отправляет вам файл',
+    inBanner: 'Идёт сессия · {name}',
+    inMany: 'Файлов: {n} · {size}',
+    inAskHint: 'Принимайте, только если ждёте этот файл от техника.',
+    inWarnApp: 'Это приложение. Через установленное приложение можно получить доступ к вашим деньгам и сообщениям. Принимайте, только если сами просили установить его и знаете зачем.',
+    inSaveNote: 'Файл сохранится в папку «{folder}». Сам он не откроется и не установится.',
+    inAccept: 'Принять',
+    inDecline: 'Отклонить',
+    inLoading: 'Получаем файл',
+    inProgress: '{done} из {total}',
+    inCancel: 'Отменить',
+    inDone: 'Файл получен',
+    inDoneHint: 'Файл останется на телефоне и после конца сессии.',
+    inDoneApp: 'Android ещё раз спросит, разрешить ли установку. Neo Desk ничего не устанавливает сам.',
+    inBack: 'К сессии',
+    inDeclined: 'Файл не принят',
+    inDeclinedText: 'Техник увидит, что вы отказались. Сессия продолжается.',
+    inCancelled: 'Получение остановлено',
+    inCancelledText: 'Техник увидит, что вы остановили получение. Сессия продолжается.',
+    inFailed: 'Не удалось получить файл',
+    inFailedText: 'Техник может отправить его ещё раз. Сессия продолжается.',
+    inGone: 'Техник отменил отправку',
+    inGoneText: 'Файл не сохранён. Сессия продолжается.',
   );
 
   static const en = NdMobileStrings(
@@ -1049,6 +1118,29 @@ class NdMobileStrings {
     sendDeclined: 'The technician declined the file',
     sendFailed: 'Couldn\'t send the file',
     sendHide: 'Hide',
+    inTitle: 'The technician is sending you a file',
+    inBanner: 'Session in progress · {name}',
+    inMany: '{n} files · {size}',
+    inAskHint: 'Accept only if you are expecting this file from the technician.',
+    inWarnApp: 'This is an app. An installed app can reach your money and your messages. Accept only if you asked to install it yourself and know why.',
+    inSaveNote: 'The file is saved to the “{folder}” folder. It won\'t open or install by itself.',
+    inAccept: 'Accept',
+    inDecline: 'Decline',
+    inLoading: 'Receiving the file',
+    inProgress: '{done} of {total}',
+    inCancel: 'Cancel',
+    inDone: 'File received',
+    inDoneHint: 'The file stays on the phone after the session ends.',
+    inDoneApp: 'Android will ask again before installing. Neo Desk never installs anything by itself.',
+    inBack: 'Back to the session',
+    inDeclined: 'File declined',
+    inDeclinedText: 'The technician will see that you declined. The session goes on.',
+    inCancelled: 'Receiving stopped',
+    inCancelledText: 'The technician will see that you stopped it. The session goes on.',
+    inFailed: 'Couldn\'t receive the file',
+    inFailedText: 'The technician can send it again. The session goes on.',
+    inGone: 'The technician cancelled sending',
+    inGoneText: 'Nothing was saved. The session goes on.',
   );
 
   static const az = NdMobileStrings(
@@ -1312,5 +1404,28 @@ class NdMobileStrings {
     sendDeclined: 'Texnik faylı rədd etdi',
     sendFailed: 'Faylı göndərmək alınmadı',
     sendHide: 'Gizlət',
+    inTitle: 'Texnik sizə fayl göndərir',
+    inBanner: 'Sessiya gedir · {name}',
+    inMany: 'Fayl sayı: {n} · {size}',
+    inAskHint: 'Yalnız bu faylı texnikdən gözləyirsinizsə qəbul edin.',
+    inWarnApp: 'Bu tətbiqdir. Quraşdırılmış tətbiq pulunuza və mesajlarınıza çıxış əldə edə bilər. Yalnız onu quraşdırmağı özünüz istəmisinizsə və nə üçün olduğunu bilirsinizsə qəbul edin.',
+    inSaveNote: 'Fayl «{folder}» qovluğunda saxlanacaq. Özü açılmayacaq və quraşdırılmayacaq.',
+    inAccept: 'Qəbul et',
+    inDecline: 'Rədd et',
+    inLoading: 'Fayl qəbul edilir',
+    inProgress: '{total} ölçüdən {done}',
+    inCancel: 'Ləğv et',
+    inDone: 'Fayl qəbul edildi',
+    inDoneHint: 'Fayl sessiya bitdikdən sonra da telefonda qalacaq.',
+    inDoneApp: 'Android quraşdırmağa icazə verib-verməməyi yenidən soruşacaq. Neo Desk özü heç nə quraşdırmır.',
+    inBack: 'Sessiyaya qayıt',
+    inDeclined: 'Fayl qəbul edilmədi',
+    inDeclinedText: 'Texnik imtina etdiyinizi görəcək. Sessiya davam edir.',
+    inCancelled: 'Qəbul dayandırıldı',
+    inCancelledText: 'Texnik qəbulu dayandırdığınızı görəcək. Sessiya davam edir.',
+    inFailed: 'Faylı qəbul etmək alınmadı',
+    inFailedText: 'Texnik onu yenidən göndərə bilər. Sessiya davam edir.',
+    inGone: 'Texnik göndərməni ləğv etdi',
+    inGoneText: 'Fayl saxlanmadı. Sessiya davam edir.',
   );
 }

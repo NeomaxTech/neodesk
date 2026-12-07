@@ -16,6 +16,7 @@ import '../pages/mobile_active_screen.dart';
 import '../pages/mobile_consent_screen.dart';
 import '../pages/mobile_share_screen.dart';
 import '../widgets/widgets.dart';
+import 'file_incoming_live.dart';
 import 'file_send_live.dart';
 import 'history_live.dart';
 import 'live_common.dart';
@@ -58,6 +59,7 @@ String _permsText(Client c) {
 class NdMobileClients extends ChangeNotifier {
   NdMobileClients._() {
     gFFI.serverModel.addListener(_sync);
+    NdFileIncoming.I;
   }
 
   static NdMobileClients? _instance;

@@ -21,4 +21,7 @@ class NdHooks {
 
   /// On the shared side: our file offers' states and transfer progress.
   static void Function(Map<String, dynamic> evt)? cmFileLog;
+
+  /// On the shared side: files the technician sends and their progress.
+  static void Function(Map<String, dynamic> evt)? cmIncomingLog;
 }

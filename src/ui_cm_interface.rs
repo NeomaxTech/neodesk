@@ -413,6 +413,16 @@ pub fn nd_offer_file(id: i32, path: String) {
     }
 }
 
+// Neo Desk: accept or refuse a file the controller of this connection sends.
+#[inline]
+#[cfg(not(any(target_os = "ios")))]
+pub fn nd_incoming_answer(conn: i32, id: i32, accept: bool) {
+    let clients = CLIENTS.read().unwrap();
+    if let Some(client) = clients.get(&conn) {
+        allow_err!(client.tx.send(Data::NdIncomingAnswer { id, accept }));
+    }
+}
+
 #[inline]
 #[cfg(not(any(target_os = "ios")))]
 pub fn switch_permission(id: i32, name: String, enabled: bool) {

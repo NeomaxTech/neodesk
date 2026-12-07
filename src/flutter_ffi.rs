@@ -2269,6 +2269,11 @@ pub fn cm_nd_offer_file(conn_id: i32, path: String) {
     crate::ui_cm_interface::nd_offer_file(conn_id, path);
 }
 
+pub fn cm_nd_incoming_answer(conn_id: i32, id: i32, accept: bool) {
+    #[cfg(not(any(target_os = "ios")))]
+    crate::ui_cm_interface::nd_incoming_answer(conn_id, id, accept);
+}
+
 pub fn cm_login_res(conn_id: i32, res: bool) {
     #[cfg(not(any(target_os = "ios")))]
     if res {

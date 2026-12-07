@@ -466,6 +466,11 @@ pub struct Connection {
     nd_offers: HashMap<i32, String>,
     nd_offer_jobs: HashSet<i32>,
     nd_offer_next: i32,
+    // Neo Desk: files the controller sends that wait for the user's answer, with the
+    // messages that came for them meanwhile; then the accepted ones and their running jobs.
+    nd_incoming: HashMap<i32, Vec<Message>>,
+    nd_incoming_ok: HashSet<i32>,
+    nd_incoming_jobs: HashSet<i32>,
     terminal_service_id: String,
     terminal_persistent: bool,
     // Used to avoid too many repeated scope violation warnings.
@@ -670,6 +675,9 @@ impl Connection {
             nd_offers: HashMap::new(),
             nd_offer_jobs: HashSet::new(),
             nd_offer_next: 1_000_000,
+            nd_incoming: HashMap::new(),
+            nd_incoming_ok: HashSet::new(),
+            nd_incoming_jobs: HashSet::new(),
             terminal_service_id: "".to_owned(),
             terminal_persistent: false,
             scope_violation_messages: HashSet::new(),
@@ -818,6 +826,18 @@ impl Connection {
                         }
                         ipc::Data::NdFileOffer{path} => {
                             conn.nd_offer_file(path).await;
+                        }
+                        ipc::Data::NdIncomingAnswer{id, accept} => {
+                            let mut alive = true;
+                            for m in conn.nd_incoming_answer(id, accept).await {
+                                if !conn.on_message(m).await {
+                                    alive = false;
+                                    break;
+                                }
+                            }
+                            if !alive {
+                                break;
+                            }
                         }
                         ipc::Data::SwitchPermission{name, enabled} => {
                             log::info!("Change permission {} -> {}", name, enabled);
@@ -2972,6 +2992,14 @@ impl Connection {
                 return false;
             }
         }
+        let msg = if self.authorized {
+            match self.nd_hold_incoming(msg).await {
+                Some(msg) => msg,
+                None => return true,
+            }
+        } else {
+            msg
+        };
         if self.authorized {
             if matches!(msg.union.as_ref(), Some(message::Union::LoginRequest(_))) {
                 return true;
@@ -5673,6 +5701,117 @@ impl Connection {
         self.send_to_cm(ipc::Data::FileTransferLog((
             "nd_offer".to_string(),
             json!({ "id": id, "conn": self.inner.id(), "path": path, "state": state, "job": job }).to_string(),
+        )));
+    }
+
+    // Neo Desk: on Android a file the controller sends waits until the user accepts it.
+    // Returns the message when it goes on as usual.
+    #[cfg(target_os = "android")]
+    async fn nd_hold_incoming(&mut self, msg: Message) -> Option<Message> {
+        {
+            if self.file_transfer.is_none() {
+                return Some(msg);
+            }
+            let id = match msg.union.as_ref() {
+                Some(message::Union::FileAction(fa)) => match fa.union.as_ref() {
+                    Some(file_action::Union::Receive(r)) => {
+                        if self.nd_incoming_ok.remove(&r.id) {
+                            self.nd_incoming_jobs.insert(r.id);
+                            return Some(msg);
+                        }
+                        if self.nd_incoming.contains_key(&r.id)
+                            || !crate::common::is_peer_path_allowed_async(&r.path, false).await
+                        {
+                            return Some(msg);
+                        }
+                        let name = r
+                            .files
+                            .first()
+                            .map(|f| f.name.rsplit(['/', '\\']).next().unwrap_or("").to_owned())
+                            .unwrap_or_default();
+                        let info = json!({
+                            "id": r.id,
+                            "conn": self.inner.id(),
+                            "state": "asked",
+                            "name": name,
+                            "count": r.files.len(),
+                            "size": r.total_size,
+                            "path": r.path,
+                        });
+                        let id = r.id;
+                        self.nd_incoming.insert(id, vec![msg]);
+                        self.send_to_cm(ipc::Data::FileTransferLog((
+                            "nd_incoming".to_string(),
+                            info.to_string(),
+                        )));
+                        return None;
+                    }
+                    Some(file_action::Union::Cancel(c)) => {
+                        if self.nd_incoming.remove(&c.id).is_some() {
+                            self.nd_incoming_log(c.id, "canceled");
+                            return None;
+                        }
+                        self.nd_incoming_jobs.remove(&c.id);
+                        return Some(msg);
+                    }
+                    Some(file_action::Union::SendConfirm(r)) => r.id,
+                    _ => return Some(msg),
+                },
+                Some(message::Union::FileResponse(fr)) => match fr.union.as_ref() {
+                    Some(file_response::Union::Block(b)) => b.id,
+                    Some(file_response::Union::Done(d)) => d.id,
+                    Some(file_response::Union::Digest(d)) => d.id,
+                    Some(file_response::Union::Error(e)) => e.id,
+                    _ => return Some(msg),
+                },
+                _ => return Some(msg),
+            };
+            const MAX_HELD: usize = 256;
+            let Some(queue) = self.nd_incoming.get_mut(&id) else {
+                return Some(msg);
+            };
+            if queue.len() < MAX_HELD {
+                queue.push(msg);
+                return None;
+            }
+            self.nd_incoming.remove(&id);
+            self.send(fs::new_error(id, "Too much data before the user answered", 0))
+                .await;
+            self.nd_incoming_log(id, "error");
+            None
+        }
+    }
+
+    #[cfg(not(target_os = "android"))]
+    async fn nd_hold_incoming(&mut self, msg: Message) -> Option<Message> {
+        Some(msg)
+    }
+
+    // Neo Desk: the user's answer about a file the controller sends. Returns the held
+    // messages to handle now.
+    async fn nd_incoming_answer(&mut self, id: i32, accept: bool) -> Vec<Message> {
+        if let Some(held) = self.nd_incoming.remove(&id) {
+            if accept {
+                self.nd_incoming_ok.insert(id);
+                self.nd_incoming_log(id, "accepted");
+                return held;
+            }
+            self.send(fs::new_error(id, "The user declined the file", 0))
+                .await;
+            self.nd_incoming_log(id, "declined");
+        } else if !accept && self.nd_incoming_jobs.remove(&id) {
+            self.send_fs(ipc::FS::CancelWrite { id });
+            self.send(fs::new_error(id, "The user cancelled the file", 0))
+                .await;
+            self.nd_incoming_log(id, "cancelled");
+        }
+        vec![]
+    }
+
+    fn nd_incoming_log(&mut self, id: i32, state: &str) {
+        self.send_to_cm(ipc::Data::FileTransferLog((
+            "nd_incoming".to_string(),
+            json!({ "id": id, "conn": self.inner.id(), "state": state }).to_string(),
         )));
     }
 

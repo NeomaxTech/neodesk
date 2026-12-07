@@ -4,6 +4,7 @@ import '../l10n.dart';
 import '../widgets/widgets.dart';
 import 'address_book_screen.dart';
 import 'connection_screen.dart';
+import 'file_incoming.dart';
 import 'file_offer.dart';
 import 'first_run_screen.dart';
 import 'history_screen.dart';
@@ -59,6 +60,11 @@ enum NdScreenSample {
   phoneOfferAsk,
   phoneOfferLoad,
   phoneOfferDone,
+  phoneInAsk,
+  phoneInApp,
+  phoneInLoad,
+  phoneInDone,
+  phoneInDeclined,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -96,6 +102,11 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneOfferAsk => 'Техник: клиент отправляет файл',
       NdScreenSample.phoneOfferLoad => 'Техник: получаем файл',
       NdScreenSample.phoneOfferDone => 'Техник: файл сохранён',
+      NdScreenSample.phoneInAsk => 'Телефон: техник шлёт файл',
+      NdScreenSample.phoneInApp => 'Телефон: техник шлёт приложение',
+      NdScreenSample.phoneInLoad => 'Телефон: получаем файл',
+      NdScreenSample.phoneInDone => 'Телефон: файл получен',
+      NdScreenSample.phoneInDeclined => 'Телефон: файл не принят',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -120,7 +131,12 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneActiveFile ||
       NdScreenSample.phoneOfferAsk ||
       NdScreenSample.phoneOfferLoad ||
-      NdScreenSample.phoneOfferDone =>
+      NdScreenSample.phoneOfferDone ||
+      NdScreenSample.phoneInAsk ||
+      NdScreenSample.phoneInApp ||
+      NdScreenSample.phoneInLoad ||
+      NdScreenSample.phoneInDone ||
+      NdScreenSample.phoneInDeclined =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -306,6 +322,11 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneOfferAsk => _offer(NdOfferStage.ask),
       NdScreenSample.phoneOfferLoad => _offer(NdOfferStage.loading),
       NdScreenSample.phoneOfferDone => _offer(NdOfferStage.done),
+      NdScreenSample.phoneInAsk => _incoming(NdIncomingStage.ask),
+      NdScreenSample.phoneInApp => _incoming(NdIncomingStage.ask, app: true),
+      NdScreenSample.phoneInLoad => _incoming(NdIncomingStage.loading),
+      NdScreenSample.phoneInDone => _incoming(NdIncomingStage.done),
+      NdScreenSample.phoneInDeclined => _incoming(NdIncomingStage.declined),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -464,6 +485,20 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       orgName: 'ТехСервис',
     );
   }
+
+  Widget _incoming(NdIncomingStage stage, {bool app = false}) => _phone(NdIncomingFileView(
+        person: 'Эльчин Мамедов',
+        name: app ? 'techservice-mdm.apk' : 'Настройка почты.pdf',
+        size: app ? '14,6 МБ' : '220 КБ',
+        folder: 'Neo Desk',
+        stage: stage,
+        progress: 0.64,
+        progressText: '140 из 220 КБ',
+        onAccept: () {},
+        onDecline: () {},
+        onCancel: () {},
+        onClose: () {},
+      ));
 
   Widget _offer(NdOfferStage stage) {
     final c = NdColors.of(context);

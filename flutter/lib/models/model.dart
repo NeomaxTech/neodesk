@@ -444,6 +444,7 @@ class FfiModel with ChangeNotifier {
         }
       } else if (name == "cm_file_transfer_log") {
         NdHooks.cmFileLog?.call(evt);
+        NdHooks.cmIncomingLog?.call(evt);
         if (isDesktop) {
           gFFI.cmFileModel.onFileTransferLog(evt);
         }

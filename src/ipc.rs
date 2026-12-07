@@ -374,6 +374,11 @@ pub enum Data {
     NdFileOffer {
         path: String,
     },
+    // Neo Desk: the user's answer about a file the controller sends.
+    NdIncomingAnswer {
+        id: i32,
+        accept: bool,
+    },
     SwitchPermission {
         name: String,
         enabled: bool,
