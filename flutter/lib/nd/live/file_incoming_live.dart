@@ -204,7 +204,8 @@ class _IncomingPageState extends State<_IncomingPage> {
     if (one == null) return const SizedBox.shrink();
     final person = _person(one.conn);
     if (person == null && one.stage == NdIncomingStage.ask) one.stage = NdIncomingStage.gone;
-    final folder = one.path.replaceAll('\\', '/').split('/').where((s) => s.isNotEmpty).lastOrNull ?? one.path;
+    final parts = one.path.replaceAll('\\', '/').split('/').where((s) => s.isNotEmpty).toList();
+    final folder = parts.isEmpty ? one.path : parts.last;
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
