@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
@@ -46,6 +47,26 @@ class NdFileSend extends ChangeNotifier {
   }
 
   Future<String> _staging() async => PathUtil.join(await AndroidDocuments.workspace(), 'nd-offer', false);
+
+  /// The computer offers the file where it lies; nothing is copied.
+  Future<void> pickDesktop(int conn) async {
+    if (_picking || !isWindows) return;
+    _picking = true;
+    try {
+      final picked = await FilePicker.platform.pickFiles();
+      final path = picked?.files.single.path;
+      if (path == null) return;
+      final name = path.replaceAll('\\', '/').split('/').last;
+      _sent[conn] = _Sent(conn, name, path);
+      notifyListeners();
+      await bind.cmNdOfferFile(connId: conn, path: path);
+    } catch (e) {
+      debugPrint('nd send: $e');
+      showToast(NdL.mo.sendFailed);
+    } finally {
+      _picking = false;
+    }
+  }
 
   Future<void> pick(int conn) async {
     if (_picking || !isAndroid) return;
@@ -102,8 +123,18 @@ class NdFileSend extends ChangeNotifier {
 
   void _onOffer(Map<String, dynamic> o) {
     final s = _sent[o['conn'] as int? ?? -1];
-    if (s == null || s.path != o['path']) return;
-    switch (o['state']) {
+    if (s == null) return;
+    final state = o['state'];
+    // The end of the job comes by job id (Windows reads in the connection manager).
+    if (state == 'done' || state == 'failed') {
+      if (s.job == null || s.job != o['job'] || s.stage != NdSendStage.running) return;
+      s.stage = state == 'done' ? NdSendStage.done : NdSendStage.failed;
+      if (state == 'done') s.progress = 1;
+      notifyListeners();
+      return;
+    }
+    if (s.path != o['path']) return;
+    switch (state) {
       case 'offered':
         s.offer = o['id'] as int?;
       case 'accepted':

@@ -5697,6 +5697,14 @@ impl Connection {
         }
     }
 
+    // Neo Desk: on Windows the connection manager reads offered files and its progress log
+    // drops finished jobs, so the end of an offer's job is reported here.
+    fn nd_offer_finished(&mut self, job: i32, state: &str) {
+        if self.nd_offer_jobs.remove(&job) {
+            self.nd_offer_log(0, "", state, job);
+        }
+    }
+
     fn nd_offer_log(&mut self, id: i32, path: &str, state: &str, job: i32) {
         self.send_to_cm(ipc::Data::FileTransferLog((
             "nd_offer".to_string(),
@@ -5837,6 +5845,7 @@ impl Connection {
             return;
         }
 
+        self.nd_offer_finished(id, "done");
         // Forward done message to client
         let mut done = FileTransferDone::new();
         done.id = id;
@@ -5860,6 +5869,7 @@ impl Connection {
             return;
         }
 
+        self.nd_offer_finished(id, "failed");
         // Forward error to client
         self.send(fs::new_error(id, err, file_num)).await;
     }

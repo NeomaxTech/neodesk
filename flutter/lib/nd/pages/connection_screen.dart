@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../l10n.dart';
 import '../widgets/widgets.dart';
+import 'file_offer.dart' show NdOutgoingFile, NdOutgoingFileCard;
 
 enum NdConnState { incoming, active, ended }
 
@@ -64,6 +65,9 @@ class NdConnectionView extends StatelessWidget {
     this.onTogglePause,
     this.onEnd,
     this.onClose,
+    this.onSendFile,
+    this.outgoing,
+    this.onHideOutgoing,
   });
 
   final NdConnState state;
@@ -93,6 +97,13 @@ class NdConnectionView extends StatelessWidget {
   final VoidCallback? onTogglePause;
   final VoidCallback? onEnd;
   final VoidCallback? onClose;
+
+  /// Sends a file the person picks to the technician; null hides the button.
+  final VoidCallback? onSendFile;
+
+  /// The last file sent to the technician and where it stands.
+  final NdOutgoingFile? outgoing;
+  final VoidCallback? onHideOutgoing;
 
   @override
   Widget build(BuildContext context) {
@@ -310,6 +321,14 @@ class NdConnectionView extends StatelessWidget {
               size: NdButtonSize.small,
               onPressed: onChat,
             ),
+            if (onSendFile != null)
+              NdButton(
+                label: NdL.mo.sendFile,
+                icon: Icons.attach_file_rounded,
+                variant: NdButtonVariant.secondary,
+                size: NdButtonSize.small,
+                onPressed: onSendFile,
+              ),
             if (showPermissions && onTogglePause != null)
               NdButton(
                 label: paused ? s.returnControl : s.takeControl,
@@ -330,6 +349,22 @@ class NdConnectionView extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            AnimatedSize(
+              duration: NdMotion.enterDuration,
+              curve: NdMotion.enter,
+              alignment: Alignment.topCenter,
+              child: outgoing == null
+                  ? const SizedBox(width: double.infinity)
+                  : Padding(
+                      padding: const EdgeInsets.only(bottom: 16),
+                      child: NdOutgoingFileCard(
+                        name: outgoing!.name,
+                        stage: outgoing!.stage,
+                        progress: outgoing!.progress,
+                        onHide: onHideOutgoing,
+                      ),
+                    ),
+            ),
             Semantics(
               header: true,
               child: Text(s.whatsHappening,

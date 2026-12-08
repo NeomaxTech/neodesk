@@ -13,6 +13,7 @@ import '../l10n.dart';
 import '../pages/connection_screen.dart';
 import '../widgets/widgets.dart';
 import 'file_incoming_live.dart';
+import 'file_send_live.dart';
 import 'history_live.dart';
 import 'live_common.dart';
 
@@ -47,6 +48,7 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
     super.initState();
     ndInitLocale();
     NdFileIncoming.I;
+    NdFileSend.I.addListener(_changed);
     // The tab's header used to announce selection; keep chat and file state
     // pointing at this client.
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -149,8 +151,13 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
     }
   }
 
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void dispose() {
+    NdFileSend.I.removeListener(_changed);
     _history.ended();
     super.dispose();
   }
@@ -195,6 +202,11 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
         onTogglePause: _hasPermissions && _canModify ? _togglePause : null,
         onEnd: () => bind.cmCloseConnection(connId: client.id),
         onClose: _close,
+        onSendFile: isWindows && client.type_() == ClientType.remote && !client.disconnected
+            ? () => NdFileSend.I.pickDesktop(client.id)
+            : null,
+        outgoing: NdFileSend.I.of(client.id),
+        onHideOutgoing: () => NdFileSend.I.hide(client.id),
       ),
     );
   }

@@ -68,6 +68,7 @@ enum NdScreenSample {
   phoneInAppDone,
   pcInAsk,
   pcInDone,
+  pcSendFile,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -113,6 +114,7 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneInAppDone => 'Телефон: приложение получено',
       NdScreenSample.pcInAsk => 'Компьютер: техник шлёт файл',
       NdScreenSample.pcInDone => 'Компьютер: файл получен',
+      NdScreenSample.pcSendFile => 'Компьютер: файл технику',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -120,7 +122,8 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.controlled ||
       NdScreenSample.ended ||
       NdScreenSample.pcInAsk ||
-      NdScreenSample.pcInDone =>
+      NdScreenSample.pcInDone ||
+      NdScreenSample.pcSendFile =>
         const Size(420, 640),
       NdScreenSample.session => const Size(1200, 300),
       NdScreenSample.phoneMain ||
@@ -342,6 +345,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneInAppDone => _incoming(NdIncomingStage.done, app: true),
       NdScreenSample.pcInAsk => _pcIncoming(NdIncomingStage.ask),
       NdScreenSample.pcInDone => _pcIncoming(NdIncomingStage.done),
+      NdScreenSample.pcSendFile => _connection(NdConnState.active, file: true),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -938,8 +942,13 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     );
   }
 
-  Widget _connection(NdConnState state) {
+  Widget _connection(NdConnState state, {bool file = false}) {
     return NdConnectionView(
+      onSendFile: () {},
+      outgoing: file
+          ? const NdOutgoingFile(name: 'Акт сверки ноябрь.xlsx', stage: NdSendStage.running, progress: 0.42)
+          : null,
+      onHideOutgoing: () {},
       state: state,
       name: 'Анна Котова',
       peerId: '284557901',
