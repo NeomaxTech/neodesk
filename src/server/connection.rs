@@ -5709,8 +5709,10 @@ impl Connection {
     // Returns the message when it goes on as usual.
     #[cfg(any(target_os = "android", target_os = "windows"))]
     async fn nd_hold_incoming(&mut self, msg: Message) -> Option<Message> {
+        // The owner turned the consent off on 2026-12-09: files arrive without asking.
+        const ND_FILE_CONSENT: bool = false;
         {
-            if self.file_transfer.is_none() {
+            if !ND_FILE_CONSENT || self.file_transfer.is_none() {
                 return Some(msg);
             }
             #[cfg(target_os = "windows")]
