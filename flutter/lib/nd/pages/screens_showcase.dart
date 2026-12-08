@@ -66,6 +66,8 @@ enum NdScreenSample {
   phoneInDone,
   phoneInDeclined,
   phoneInAppDone,
+  pcInAsk,
+  pcInDone,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -109,10 +111,17 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneInDone => 'Телефон: файл получен',
       NdScreenSample.phoneInDeclined => 'Телефон: файл не принят',
       NdScreenSample.phoneInAppDone => 'Телефон: приложение получено',
+      NdScreenSample.pcInAsk => 'Компьютер: техник шлёт файл',
+      NdScreenSample.pcInDone => 'Компьютер: файл получен',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
-      NdScreenSample.incoming || NdScreenSample.controlled || NdScreenSample.ended => const Size(420, 640),
+      NdScreenSample.incoming ||
+      NdScreenSample.controlled ||
+      NdScreenSample.ended ||
+      NdScreenSample.pcInAsk ||
+      NdScreenSample.pcInDone =>
+        const Size(420, 640),
       NdScreenSample.session => const Size(1200, 300),
       NdScreenSample.phoneMain ||
       NdScreenSample.phoneAddressBook ||
@@ -331,6 +340,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneInDone => _incoming(NdIncomingStage.done),
       NdScreenSample.phoneInDeclined => _incoming(NdIncomingStage.declined),
       NdScreenSample.phoneInAppDone => _incoming(NdIncomingStage.done, app: true),
+      NdScreenSample.pcInAsk => _pcIncoming(NdIncomingStage.ask),
+      NdScreenSample.pcInDone => _pcIncoming(NdIncomingStage.done),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -504,6 +515,20 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onClose: () {},
         onOpen: app ? null : () {},
       ));
+
+  Widget _pcIncoming(NdIncomingStage stage) => NdIncomingFileView(
+        person: 'Эльчин Мамедов',
+        name: 'NeoAgent-Setup.exe',
+        size: '8,2 МБ',
+        folder: 'Downloads',
+        stage: stage,
+        desktop: true,
+        onAccept: () {},
+        onDecline: () {},
+        onClose: () {},
+        onOpen: () {},
+        openLabel: NdL.mo.offerOpenFolder,
+      );
 
   Widget _offer(NdOfferStage stage) {
     final c = NdColors.of(context);

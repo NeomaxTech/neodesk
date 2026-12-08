@@ -2,7 +2,9 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/main.dart' show showCmWindow;
 import 'package:flutter_hbb/models/platform_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../features.dart';
 import '../l10n.dart';
@@ -150,6 +152,10 @@ class NdFileIncoming extends ChangeNotifier {
   Future<void> open() async {
     final one = _current;
     if (one == null || !_canOpen(one)) return;
+    if (isDesktop) {
+      if (!await launchUrl(Uri.file(one.path))) showToast(NdL.mo.inOpenFailed);
+      return;
+    }
     final path = '${one.path.replaceAll(RegExp(r'/+$'), '')}/${one.first.replaceAll('\\', '/')}';
     try {
       final ok = await gFFI.invokeMethodWithResult<bool>('nd_open_file', {'path': path});
@@ -160,8 +166,10 @@ class NdFileIncoming extends ChangeNotifier {
     }
   }
 
+  /// Android opens one received file in an app; a computer opens the folder.
   static bool _canOpen(_In one) =>
-      isAndroid && one.stage == NdIncomingStage.done && one.count == 1 && one.first.isNotEmpty && !ndIsAppFile(one.name);
+      one.stage == NdIncomingStage.done &&
+      (isDesktop ? one.path.isNotEmpty : isAndroid && one.count == 1 && one.first.isNotEmpty && !ndIsAppFile(one.name));
 
   /// Leaves the result screen; the next file waiting, if any, comes up.
   void close() {
@@ -177,6 +185,7 @@ class NdFileIncoming extends ChangeNotifier {
   }
 
   void _show() {
+    if (isDesktop && !gFFI.serverModel.hideCm) showCmWindow();
     final nav = globalKey.currentState;
     if (_open || nav == null) return;
     _open = true;
@@ -255,6 +264,8 @@ class _IncomingPageState extends State<_IncomingPage> {
         onCancel: m.cancel,
         onClose: m.close,
         onOpen: NdFileIncoming._canOpen(one) ? m.open : null,
+        openLabel: isDesktop ? NdL.mo.offerOpenFolder : null,
+        desktop: isDesktop,
       ),
     );
   }

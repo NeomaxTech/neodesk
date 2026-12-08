@@ -7,10 +7,17 @@ import 'file_offer.dart' show NdFileBadge;
 /// Where the client is with a file the technician sends.
 enum NdIncomingStage { ask, loading, done, declined, cancelled, failed, gone }
 
-/// Files Android installs as apps; the client gets a warning before accepting.
+const _appExtensions = {
+  'apk', 'apks', 'xapk', 'aab', // Android
+  'exe', 'msi', 'msix', 'appx', 'bat', 'cmd', 'com', 'scr', 'ps1', 'vbs', 'js', 'jse', 'wsf', 'hta',
+  'jar', 'lnk', 'reg', 'cpl', // Windows
+};
+
+/// Files that install or run as programs; the client gets a warning before
+/// accepting and no button that opens them.
 bool ndIsAppFile(String name) {
-  final n = name.toLowerCase();
-  return n.endsWith('.apk') || n.endsWith('.apks') || n.endsWith('.xapk') || n.endsWith('.aab');
+  final dot = name.lastIndexOf('.');
+  return dot >= 0 && _appExtensions.contains(name.substring(dot + 1).toLowerCase());
 }
 
 /// The client's full screen when the technician sends a file: what it is,
@@ -31,6 +38,8 @@ class NdIncomingFileView extends StatelessWidget {
     this.onCancel,
     this.onClose,
     this.onOpen,
+    this.openLabel,
+    this.desktop = false,
   });
 
   final String person;
@@ -48,6 +57,10 @@ class NdIncomingFileView extends StatelessWidget {
 
   /// Opens the received file in another app; null hides the button.
   final VoidCallback? onOpen;
+  final String? openLabel;
+
+  /// A computer rather than a phone: texts about the file differ.
+  final bool desktop;
 
   @override
   Widget build(BuildContext context) {
@@ -230,7 +243,10 @@ class NdIncomingFileView extends StatelessWidget {
       const SizedBox(height: 14),
       Text('$name · $folder', style: NdText.body.copyWith(color: c.ink)),
       const SizedBox(height: 14),
-      Text(ndIsAppFile(name) ? NdStrings.fill(mo.inDoneApp, {'folder': folder}) : mo.inDoneHint,
+      Text(
+          ndIsAppFile(name)
+              ? NdStrings.fill(desktop ? mo.inDoneAppPc : mo.inDoneApp, {'folder': folder})
+              : (desktop ? mo.inDoneHintPc : mo.inDoneHint),
           style: NdText.caption.copyWith(color: c.muted)),
       const SizedBox(height: 18),
       if (onOpen == null)
@@ -249,8 +265,8 @@ class NdIncomingFileView extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: NdButton(
-              label: mo.inOpen,
-              icon: Icons.open_in_new_rounded,
+              label: openLabel ?? mo.inOpen,
+              icon: desktop ? Icons.folder_open_outlined : Icons.open_in_new_rounded,
               size: NdButtonSize.large,
               expand: true,
               onPressed: onOpen,

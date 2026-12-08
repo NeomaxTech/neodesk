@@ -276,6 +276,8 @@ class NdMobileStrings {
     required this.inDone,
     required this.inDoneHint,
     required this.inDoneApp,
+    required this.inDoneHintPc,
+    required this.inDoneAppPc,
     required this.inOpen,
     required this.inOpenNone,
     required this.inOpenFailed,
@@ -564,6 +566,8 @@ class NdMobileStrings {
   final String inDone;
   final String inDoneHint;
   final String inDoneApp;
+  final String inDoneHintPc;
+  final String inDoneAppPc;
   final String inOpen;
   final String inOpenNone;
   final String inOpenFailed;
@@ -852,6 +856,8 @@ class NdMobileStrings {
     inDone: 'Файл получен',
     inDoneHint: 'Файл останется на телефоне и после конца сессии.',
     inDoneApp: 'Файл лежит в папке «{folder}». Установить его можно из приложения «Файлы», Android спросит разрешение. Neo Desk ничего не устанавливает сам.',
+    inDoneHintPc: 'Файл останется на компьютере и после конца сессии.',
+    inDoneAppPc: 'Файл лежит в папке «{folder}». Neo Desk сам его не запускает. Запускайте его, только если сами просили установить эту программу.',
     inOpen: 'Открыть',
     inOpenNone: 'На телефоне нет приложения, которое открывает такие файлы',
     inOpenFailed: 'Не удалось открыть файл',
@@ -1141,6 +1147,8 @@ class NdMobileStrings {
     inDone: 'File received',
     inDoneHint: 'The file stays on the phone after the session ends.',
     inDoneApp: 'The file is in the “{folder}” folder. You can install it from the Files app; Android will ask for permission. Neo Desk never installs anything by itself.',
+    inDoneHintPc: 'The file stays on the computer after the session ends.',
+    inDoneAppPc: 'The file is in the “{folder}” folder. Neo Desk never runs it by itself. Run it only if you asked to install this program yourself.',
     inOpen: 'Open',
     inOpenNone: 'No app on the phone opens this kind of file',
     inOpenFailed: 'Couldn\'t open the file',
@@ -1430,6 +1438,8 @@ class NdMobileStrings {
     inDone: 'Fayl qəbul edildi',
     inDoneHint: 'Fayl sessiya bitdikdən sonra da telefonda qalacaq.',
     inDoneApp: 'Fayl «{folder}» qovluğundadır. Onu «Fayllar» tətbiqindən quraşdıra bilərsiniz, Android icazə soruşacaq. Neo Desk özü heç nə quraşdırmır.',
+    inDoneHintPc: 'Fayl sessiya bitdikdən sonra da kompüterdə qalacaq.',
+    inDoneAppPc: 'Fayl «{folder}» qovluğundadır. Neo Desk onu özü işə salmır. Yalnız bu proqramı quraşdırmağı özünüz istəmisinizsə işə salın.',
     inOpen: 'Aç',
     inOpenNone: 'Telefonda bu cür faylları açan tətbiq yoxdur',
     inOpenFailed: 'Faylı açmaq alınmadı',

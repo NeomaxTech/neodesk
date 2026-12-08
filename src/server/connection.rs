@@ -5704,12 +5704,17 @@ impl Connection {
         )));
     }
 
-    // Neo Desk: on Android a file the controller sends waits until the user accepts it.
+    // Neo Desk: on Android and Windows a file the controller sends waits until the user
+    // accepts it. Unattended Windows sessions (permanent password) take files as before.
     // Returns the message when it goes on as usual.
-    #[cfg(target_os = "android")]
+    #[cfg(any(target_os = "android", target_os = "windows"))]
     async fn nd_hold_incoming(&mut self, msg: Message) -> Option<Message> {
         {
             if self.file_transfer.is_none() {
+                return Some(msg);
+            }
+            #[cfg(target_os = "windows")]
+            if self.conn_audit_primary_auth == ConnAuditPrimaryAuth::PermanentPassword {
                 return Some(msg);
             }
             let id = match msg.union.as_ref() {
@@ -5719,9 +5724,12 @@ impl Connection {
                             self.nd_incoming_jobs.insert(r.id);
                             return Some(msg);
                         }
-                        if self.nd_incoming.contains_key(&r.id)
-                            || !crate::common::is_peer_path_allowed_async(&r.path, false).await
-                        {
+                        #[cfg(target_os = "android")]
+                        let path_ok =
+                            crate::common::is_peer_path_allowed_async(&r.path, false).await;
+                        #[cfg(not(target_os = "android"))]
+                        let path_ok = true;
+                        if self.nd_incoming.contains_key(&r.id) || !path_ok {
                             return Some(msg);
                         }
                         let name = r
@@ -5783,7 +5791,7 @@ impl Connection {
         }
     }
 
-    #[cfg(not(target_os = "android"))]
+    #[cfg(not(any(target_os = "android", target_os = "windows")))]
     async fn nd_hold_incoming(&mut self, msg: Message) -> Option<Message> {
         Some(msg)
     }

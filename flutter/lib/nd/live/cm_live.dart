@@ -12,6 +12,7 @@ import 'package:window_manager/window_manager.dart';
 import '../l10n.dart';
 import '../pages/connection_screen.dart';
 import '../widgets/widgets.dart';
+import 'file_incoming_live.dart';
 import 'history_live.dart';
 import 'live_common.dart';
 
@@ -45,6 +46,7 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
   void initState() {
     super.initState();
     ndInitLocale();
+    NdFileIncoming.I;
     // The tab's header used to announce selection; keep chat and file state
     // pointing at this client.
     WidgetsBinding.instance.addPostFrameCallback((_) {
