@@ -302,6 +302,8 @@ class NdMobileStrings {
     required this.lockPrompt,
     required this.setCell,
     required this.setCellWhy,
+    required this.setBubble,
+    required this.setBubbleWhy,
   });
 
   final String navConnect;
@@ -604,6 +606,8 @@ class NdMobileStrings {
   final String lockPrompt;
   final String setCell;
   final String setCellWhy;
+  final String setBubble;
+  final String setBubbleWhy;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -906,6 +910,8 @@ class NdMobileStrings {
     lockPrompt: 'Вход в Neo Desk',
     setCell: 'Беречь мобильный трафик',
     setCellWhy: 'Вне Wi-Fi не больше 3 Мбит/с, около 1,3 ГБ в час.',
+    setBubble: 'Сообщения техника поверх экрана',
+    setBubbleWhy: 'Пока техник управляет телефоном, его сообщения видны маленьким окном в любом приложении. Android попросит разрешение «Поверх других приложений».',
   );
 
   static const en = NdMobileStrings(
@@ -1209,6 +1215,8 @@ class NdMobileStrings {
     lockPrompt: 'Open Neo Desk',
     setCell: 'Save mobile data',
     setCellWhy: 'Off Wi-Fi, at most 3 Mbit/s, about 1.3 GB an hour.',
+    setBubble: 'Technician\'s messages on top',
+    setBubbleWhy: 'While the technician controls the phone, their messages show in a small window over any app. Android will ask for the "Display over other apps" permission.',
   );
 
   static const az = NdMobileStrings(
@@ -1512,5 +1520,7 @@ class NdMobileStrings {
     lockPrompt: 'Neo Desk-ə giriş',
     setCell: 'Mobil trafikə qənaət et',
     setCellWhy: 'Wi-Fi-dan kənarda 3 Mbit/s-dən çox deyil, saatda təxminən 1,3 GB.',
+    setBubble: 'Texnikin mesajları ekranın üstündə',
+    setBubbleWhy: 'Texnik telefonu idarə edərkən onun mesajları istənilən tətbiqdə kiçik pəncərədə görünür. Android «Digər tətbiqlərin üzərində göstər» icazəsini soruşacaq.',
   );
 }

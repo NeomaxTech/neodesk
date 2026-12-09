@@ -24,4 +24,7 @@ class NdHooks {
 
   /// On the shared side: files the technician sends and their progress.
   static void Function(Map<String, dynamic> evt)? cmIncomingLog;
+
+  /// On the shared side: a chat message from a connected client, by its conn id.
+  static void Function(int id, String text)? chatIn;
 }

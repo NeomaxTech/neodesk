@@ -16,6 +16,7 @@ import '../l10n.dart';
 import '../pages/mobile_settings_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
+import 'chat_bubble_live.dart';
 import 'phone_guard_live.dart';
 import 'traffic_live.dart';
 import 'settings_live.dart' show ndBuiltInIdServer, ndPrivacyUrl, ndSourceUrl;
@@ -46,6 +47,13 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
   String _version = '';
   String _buildDate = '';
   bool? _background;
+  bool _bubble = false;
+
+  Future<void> _loadBubble() async {
+    if (!isAndroid) return;
+    final on = await NdChatBubble.I.on();
+    if (mounted) setState(() => _bubble = on);
+  }
 
   @override
   void initState() {
@@ -63,7 +71,10 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) unawaited(_checkBackground());
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_checkBackground());
+      unawaited(_loadBubble());
+    }
   }
 
   Future<void> _load() async {
@@ -90,6 +101,7 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
       _languages = langs;
     });
     await _checkBackground();
+    await _loadBubble();
   }
 
   Future<void> _checkBackground() async {
@@ -201,6 +213,11 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
               onAwake: (v) async {
                 await mainSetLocalBoolOption(kOptionKeepAwakeDuringOutgoingSessions, v);
                 if (mounted) setState(() {});
+              },
+              bubble: isAndroid && !bind.isOutgoingOnly() ? _bubble : null,
+              onBubble: (v) async {
+                await NdChatBubble.I.set(v);
+                await _loadBubble();
               },
               saveCellular: isAndroid ? ndSaveCellular : null,
               onSaveCellular: (v) async {

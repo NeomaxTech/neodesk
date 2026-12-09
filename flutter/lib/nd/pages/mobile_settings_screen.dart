@@ -33,6 +33,8 @@ class NdMobileSettingsView extends StatelessWidget {
     this.onAwake,
     this.saveCellular,
     this.onSaveCellular,
+    this.bubble,
+    this.onBubble,
     this.showShare = true,
     this.permsGranted = 0,
     this.permsTotal = 3,
@@ -77,6 +79,10 @@ class NdMobileSettingsView extends StatelessWidget {
   /// Cap video on a cellular network; null hides the row (not Android).
   final bool? saveCellular;
   final ValueChanged<bool>? onSaveCellular;
+
+  /// Technician's messages over other apps; null hides the row.
+  final bool? bubble;
+  final ValueChanged<bool>? onBubble;
 
   final bool showShare;
   final int permsGranted;
@@ -212,6 +218,10 @@ class NdMobileSettingsView extends StatelessWidget {
             ],
             _Divider(c),
             _TextRow(title: mo.setNotif, text: mo.setNotifWhy),
+            if (bubble != null) ...[
+              _Divider(c),
+              _SwitchRow(title: mo.setBubble, why: mo.setBubbleWhy, value: bubble!, onChanged: onBubble),
+            ],
             if (who != null) ...[
               _Divider(c),
               _TextRow(

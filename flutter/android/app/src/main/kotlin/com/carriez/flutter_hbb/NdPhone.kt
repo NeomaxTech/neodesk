@@ -15,6 +15,7 @@ import io.flutter.plugin.common.MethodChannel
 /** Neo Desk: hiding the app from recents and screenshots, and the app lock. */
 internal class NdPhone(private val activity: Activity) {
     private var pending: MethodChannel.Result? = null
+    private val bubble by lazy { NdChatBubble(activity) }
 
     fun handle(call: MethodCall, result: MethodChannel.Result): Boolean {
         when (call.method) {
@@ -29,6 +30,14 @@ internal class NdPhone(private val activity: Activity) {
             }
             "nd_lock_available" -> result.success(secure())
             "nd_network_cellular" -> result.success(cellular())
+            "nd_chat_bubble" -> {
+                bubble.show(call.argument<String>("name") ?: "", call.argument<String>("text") ?: "")
+                result.success(true)
+            }
+            "nd_chat_bubble_hide" -> {
+                bubble.remove()
+                result.success(true)
+            }
             "nd_unlock" -> unlock(
                 call.argument<String>("title") ?: "",
                 call.argument<String>("subtitle") ?: "",

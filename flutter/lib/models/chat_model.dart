@@ -405,6 +405,7 @@ class ChatModel with ChangeNotifier {
     }
 
     final messagekey = MessageKey(peerId, id);
+    if (id != clientModeID) NdHooks.chatIn?.call(id, text);
 
     // mobile: first message show overlay icon
     // NeoDesk: on the phone, chat lives in our screens (session, "My screen").
