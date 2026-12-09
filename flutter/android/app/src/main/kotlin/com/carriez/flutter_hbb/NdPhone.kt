@@ -28,6 +28,7 @@ internal class NdPhone(private val activity: Activity) {
                 result.success(true)
             }
             "nd_lock_available" -> result.success(secure())
+            "nd_network_cellular" -> result.success(cellular())
             "nd_unlock" -> unlock(
                 call.argument<String>("title") ?: "",
                 call.argument<String>("subtitle") ?: "",
@@ -36,6 +37,17 @@ internal class NdPhone(private val activity: Activity) {
             else -> return false
         }
         return true
+    }
+
+    @Suppress("DEPRECATION")
+    private fun cellular(): Boolean {
+        val cm = activity.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val caps = cm.getNetworkCapabilities(cm.activeNetwork) ?: return false
+            return caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) &&
+                !caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)
+        }
+        return cm.activeNetworkInfo?.type == android.net.ConnectivityManager.TYPE_MOBILE
     }
 
     private fun keyguard() = activity.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager

@@ -670,6 +670,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
 
   bool _pLock = true;
   bool _pHide = true;
+  bool _pCell = true;
 
   Widget _phoneSettings(bool signedIn) {
     return _phone(
@@ -682,6 +683,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onQuality: (q) => setState(() => _pQuality = q),
         awake: _pAwake,
         onAwake: (v) => setState(() => _pAwake = v),
+        saveCellular: _pCell,
+        onSaveCellular: (v) => setState(() => _pCell = v),
         lock: _pLock,
         onLock: (v) => setState(() => _pLock = v),
         hideRecents: _pHide,

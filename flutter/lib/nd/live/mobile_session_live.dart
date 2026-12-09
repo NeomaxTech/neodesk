@@ -18,6 +18,7 @@ import '../pages/mobile_session_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'file_offer_live.dart';
 import 'live_common.dart';
+import 'traffic_live.dart';
 
 String _deviceName(String id) {
   final alias = bind.mainGetPeerOptionSync(id: id, key: 'alias');
@@ -68,6 +69,7 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
   int _seen = 0;
   bool _chatOpen = false;
   final _input = TextEditingController();
+  late final _traffic = NdTrafficSaver(gFFI);
 
   String get id => widget.id;
 
@@ -78,11 +80,13 @@ class _NdMobileSessionFrameState extends State<NdMobileSessionFrame> {
     gFFI.chatModel.addListener(_changed);
     gFFI.qualityMonitorModel.addListener(_changed);
     gFFI.ffiModel.addListener(_changed);
+    _traffic.start();
   }
 
   @override
   void dispose() {
     NdLayout.sessionTopInset = 0;
+    _traffic.stop();
     gFFI.chatModel.removeListener(_changed);
     gFFI.qualityMonitorModel.removeListener(_changed);
     gFFI.ffiModel.removeListener(_changed);

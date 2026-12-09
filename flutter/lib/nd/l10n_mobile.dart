@@ -300,6 +300,8 @@ class NdMobileStrings {
     required this.lockText,
     required this.lockButton,
     required this.lockPrompt,
+    required this.setCell,
+    required this.setCellWhy,
   });
 
   final String navConnect;
@@ -600,6 +602,8 @@ class NdMobileStrings {
   final String lockText;
   final String lockButton;
   final String lockPrompt;
+  final String setCell;
+  final String setCellWhy;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -900,6 +904,8 @@ class NdMobileStrings {
     lockText: 'Подтвердите, что это вы: отпечаток, лицо или PIN телефона.',
     lockButton: 'Разблокировать',
     lockPrompt: 'Вход в Neo Desk',
+    setCell: 'Беречь мобильный трафик',
+    setCellWhy: 'Вне Wi-Fi не больше 3 Мбит/с, около 1,3 ГБ в час.',
   );
 
   static const en = NdMobileStrings(
@@ -1201,6 +1207,8 @@ class NdMobileStrings {
     lockText: 'Confirm it\'s you: fingerprint, face or the phone PIN.',
     lockButton: 'Unlock',
     lockPrompt: 'Open Neo Desk',
+    setCell: 'Save mobile data',
+    setCellWhy: 'Off Wi-Fi, at most 3 Mbit/s, about 1.3 GB an hour.',
   );
 
   static const az = NdMobileStrings(
@@ -1502,5 +1510,7 @@ class NdMobileStrings {
     lockText: 'Siz olduğunuzu təsdiqləyin: barmaq izi, üz və ya telefonun PIN kodu.',
     lockButton: 'Kilidi aç',
     lockPrompt: 'Neo Desk-ə giriş',
+    setCell: 'Mobil trafikə qənaət et',
+    setCellWhy: 'Wi-Fi-dan kənarda 3 Mbit/s-dən çox deyil, saatda təxminən 1,3 GB.',
   );
 }

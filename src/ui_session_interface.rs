@@ -492,6 +492,19 @@ impl<T: InvokeUiSession> Session<T> {
         self.send(Data::Message(msg));
     }
 
+    // Neo Desk: ask the peer for this custom quality for now, without saving it to the
+    // peer's config (the phone caps traffic on a cellular network).
+    pub fn nd_cap_image_quality(&self, custom_image_quality: i32) {
+        let mut misc = Misc::new();
+        misc.set_option(OptionMessage {
+            custom_image_quality: custom_image_quality << 8,
+            ..Default::default()
+        });
+        let mut msg = Message::new();
+        msg.set_misc(misc);
+        self.send(Data::Message(msg));
+    }
+
     pub fn save_image_quality(&self, value: String) {
         let msg = self.lc.write().unwrap().save_image_quality(value.clone());
         if let Some(msg) = msg {

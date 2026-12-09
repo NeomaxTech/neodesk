@@ -17,6 +17,7 @@ import '../pages/mobile_settings_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
 import 'phone_guard_live.dart';
+import 'traffic_live.dart';
 import 'settings_live.dart' show ndBuiltInIdServer, ndPrivacyUrl, ndSourceUrl;
 
 /// Set by the phone's tab frame: opens the My screen tab.
@@ -199,6 +200,11 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
               awake: mainGetLocalBoolOptionSync(kOptionKeepAwakeDuringOutgoingSessions),
               onAwake: (v) async {
                 await mainSetLocalBoolOption(kOptionKeepAwakeDuringOutgoingSessions, v);
+                if (mounted) setState(() {});
+              },
+              saveCellular: isAndroid ? ndSaveCellular : null,
+              onSaveCellular: (v) async {
+                await bind.mainSetLocalOption(key: ndSaveCellularKey, value: v ? 'Y' : 'N');
                 if (mounted) setState(() {});
               },
               lock: isAndroid ? NdPhoneGuard.I.lockOn : null,

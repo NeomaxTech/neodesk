@@ -1474,6 +1474,11 @@ class RustdeskImpl {
     throw UnimplementedError("cmNdOfferFile");
   }
 
+  Future<void> sessionNdCapImageQuality(
+      {required UuidValue sessionId, required int value, dynamic hint}) {
+    return Future.value();
+  }
+
   Future<void> cmNdIncomingAnswer(
       {required int connId, required int id, required bool accept, dynamic hint}) {
     throw UnimplementedError("cmNdIncomingAnswer");

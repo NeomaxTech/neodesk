@@ -31,6 +31,8 @@ class NdMobileSettingsView extends StatelessWidget {
     this.onQuality,
     this.awake = false,
     this.onAwake,
+    this.saveCellular,
+    this.onSaveCellular,
     this.showShare = true,
     this.permsGranted = 0,
     this.permsTotal = 3,
@@ -71,6 +73,10 @@ class NdMobileSettingsView extends StatelessWidget {
   final ValueChanged<NdQuality>? onQuality;
   final bool awake;
   final ValueChanged<bool>? onAwake;
+
+  /// Cap video on a cellular network; null hides the row (not Android).
+  final bool? saveCellular;
+  final ValueChanged<bool>? onSaveCellular;
 
   final bool showShare;
   final int permsGranted;
@@ -163,6 +169,10 @@ class NdMobileSettingsView extends StatelessWidget {
             ),
             _Divider(c),
             _SwitchRow(title: mo.setAwake, why: mo.setAwakeWhy, value: awake, onChanged: onAwake),
+            if (saveCellular != null) ...[
+              _Divider(c),
+              _SwitchRow(title: mo.setCell, why: mo.setCellWhy, value: saveCellular!, onChanged: onSaveCellular),
+            ],
           ]),
         ),
       ],
