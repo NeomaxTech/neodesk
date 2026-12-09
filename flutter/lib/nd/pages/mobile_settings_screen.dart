@@ -44,10 +44,20 @@ class NdMobileSettingsView extends StatelessWidget {
     this.onServerChange,
     this.buildDate = '',
     this.onMore,
+    this.lock,
+    this.onLock,
+    this.hideRecents,
+    this.onHideRecents,
   });
 
   /// Null when signed out.
   final String? accountName;
+
+  /// App lock and hiding from recents; null hides the row (not Android).
+  final bool? lock;
+  final ValueChanged<bool>? onLock;
+  final bool? hideRecents;
+  final ValueChanged<bool>? onHideRecents;
   final String? accountSub;
   final VoidCallback? onSignIn;
   final VoidCallback? onSignOut;
@@ -105,6 +115,17 @@ class NdMobileSettingsView extends StatelessWidget {
       ),
       const SizedBox(height: 14),
       _account(c, mo, s),
+      if (lock != null || hideRecents != null) ...[
+        _Heading(mo.setSafeTitle),
+        NdMobileCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (lock != null) _SwitchRow(title: mo.setLock, why: mo.setLockWhy, value: lock!, onChanged: onLock),
+            if (lock != null && hideRecents != null) _Divider(c),
+            if (hideRecents != null)
+              _SwitchRow(title: mo.setHide, why: mo.setHideWhy, value: hideRecents!, onChanged: onHideRecents),
+          ]),
+        ),
+      ],
       if (showConnect) ...[
         _Heading(mo.setConnTitle),
         NdMobileCard(

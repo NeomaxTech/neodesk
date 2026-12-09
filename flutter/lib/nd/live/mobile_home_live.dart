@@ -9,6 +9,7 @@ import 'live_common.dart';
 import 'mobile_client_live.dart';
 import 'mobile_live.dart';
 import 'mobile_settings_live.dart';
+import 'phone_guard_live.dart';
 
 /// Tabs of the phone app: Connect, My screen, Settings. Upstream's chat tab
 /// goes away; chat lives in the session screens.
@@ -17,6 +18,7 @@ List<PageShape> ndMobilePages() {
   // The phone shares its own screen on Android only; on the iPhone that comes
   // later with ReplayKit.
   if (isAndroid) NdMobileClients.I;
+  NdPhoneGuard.I.start();
   return [
     if (!bind.isIncomingOnly()) NdMobileConnectPage(),
     if (isAndroid && !bind.isOutgoingOnly()) NdMobileSharePage(),

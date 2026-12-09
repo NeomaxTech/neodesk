@@ -290,6 +290,16 @@ class NdMobileStrings {
     required this.inFailedText,
     required this.inGone,
     required this.inGoneText,
+    required this.setSafeTitle,
+    required this.setLock,
+    required this.setLockWhy,
+    required this.setLockNoScreen,
+    required this.setHide,
+    required this.setHideWhy,
+    required this.lockTitle,
+    required this.lockText,
+    required this.lockButton,
+    required this.lockPrompt,
   });
 
   final String navConnect;
@@ -580,6 +590,16 @@ class NdMobileStrings {
   final String inFailedText;
   final String inGone;
   final String inGoneText;
+  final String setSafeTitle;
+  final String setLock;
+  final String setLockWhy;
+  final String setLockNoScreen;
+  final String setHide;
+  final String setHideWhy;
+  final String lockTitle;
+  final String lockText;
+  final String lockButton;
+  final String lockPrompt;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -870,6 +890,16 @@ class NdMobileStrings {
     inFailedText: 'Техник может отправить его ещё раз. Сессия продолжается.',
     inGone: 'Техник отменил отправку',
     inGoneText: 'Файл не сохранён. Сессия продолжается.',
+    setSafeTitle: 'Безопасность',
+    setLock: 'Открывать по отпечатку или лицу',
+    setLockWhy: 'В приложении адресная книга клиентов компании. Подойдёт и PIN телефона.',
+    setLockNoScreen: 'Сначала включите блокировку экрана в настройках телефона',
+    setHide: 'Скрывать в недавних приложениях',
+    setHideWhy: 'Вместо экрана Neo Desk будет пустое окно. Снимки экрана Neo Desk тоже запрещены.',
+    lockTitle: 'Neo Desk заблокирован',
+    lockText: 'Подтвердите, что это вы: отпечаток, лицо или PIN телефона.',
+    lockButton: 'Разблокировать',
+    lockPrompt: 'Вход в Neo Desk',
   );
 
   static const en = NdMobileStrings(
@@ -1161,6 +1191,16 @@ class NdMobileStrings {
     inFailedText: 'The technician can send it again. The session goes on.',
     inGone: 'The technician cancelled sending',
     inGoneText: 'Nothing was saved. The session goes on.',
+    setSafeTitle: 'Security',
+    setLock: 'Open with fingerprint or face',
+    setLockWhy: 'The app holds the company\'s client address book. The phone PIN works too.',
+    setLockNoScreen: 'Turn on the screen lock in the phone settings first',
+    setHide: 'Hide in recent apps',
+    setHideWhy: 'Recent apps show a blank window instead of Neo Desk. Screenshots of Neo Desk are blocked too.',
+    lockTitle: 'Neo Desk is locked',
+    lockText: 'Confirm it\'s you: fingerprint, face or the phone PIN.',
+    lockButton: 'Unlock',
+    lockPrompt: 'Open Neo Desk',
   );
 
   static const az = NdMobileStrings(
@@ -1452,5 +1492,15 @@ class NdMobileStrings {
     inFailedText: 'Texnik onu yenidən göndərə bilər. Sessiya davam edir.',
     inGone: 'Texnik göndərməni ləğv etdi',
     inGoneText: 'Fayl saxlanmadı. Sessiya davam edir.',
+    setSafeTitle: 'Təhlükəsizlik',
+    setLock: 'Barmaq izi və ya üzlə aç',
+    setLockWhy: 'Tətbiqdə şirkətin müştəri ünvan kitabı var. Telefonun PIN kodu da olar.',
+    setLockNoScreen: 'Əvvəlcə telefon ayarlarında ekran kilidini açın',
+    setHide: 'Son tətbiqlərdə gizlət',
+    setHideWhy: 'Neo Desk ekranı əvəzinə boş pəncərə görünəcək. Neo Desk-in ekran şəkilləri də qadağandır.',
+    lockTitle: 'Neo Desk kilidlənib',
+    lockText: 'Siz olduğunuzu təsdiqləyin: barmaq izi, üz və ya telefonun PIN kodu.',
+    lockButton: 'Kilidi aç',
+    lockPrompt: 'Neo Desk-ə giriş',
   );
 }

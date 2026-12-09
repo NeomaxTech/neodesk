@@ -15,6 +15,7 @@ import 'mobile_address_book_screen.dart';
 import 'mobile_consent_screen.dart';
 import 'mobile_files_screen.dart';
 import 'mobile_history_screen.dart';
+import 'mobile_lock_screen.dart';
 import 'mobile_main_screen.dart';
 import 'mobile_session_screen.dart';
 import 'mobile_settings_screen.dart';
@@ -69,6 +70,7 @@ enum NdScreenSample {
   pcInAsk,
   pcInDone,
   pcSendFile,
+  phoneLock,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -115,6 +117,7 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.pcInAsk => 'Компьютер: техник шлёт файл',
       NdScreenSample.pcInDone => 'Компьютер: файл получен',
       NdScreenSample.pcSendFile => 'Компьютер: файл технику',
+      NdScreenSample.phoneLock => 'Телефон: заблокировано',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -151,7 +154,8 @@ Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
       NdScreenSample.phoneInLoad ||
       NdScreenSample.phoneInDone ||
       NdScreenSample.phoneInDeclined ||
-      NdScreenSample.phoneInAppDone =>
+      NdScreenSample.phoneInAppDone ||
+      NdScreenSample.phoneLock =>
         const Size(390, 844),
       _ => const Size(1200, 760),
     };
@@ -346,6 +350,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.pcInAsk => _pcIncoming(NdIncomingStage.ask),
       NdScreenSample.pcInDone => _pcIncoming(NdIncomingStage.done),
       NdScreenSample.pcSendFile => _connection(NdConnState.active, file: true),
+      NdScreenSample.phoneLock => _phone(NdMobileLockView(onUnlock: () {})),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -663,6 +668,9 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   bool _pBg = false;
   ThemeMode _pTheme = ThemeMode.system;
 
+  bool _pLock = true;
+  bool _pHide = true;
+
   Widget _phoneSettings(bool signedIn) {
     return _phone(
       NdMobileSettingsView(
@@ -674,6 +682,10 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onQuality: (q) => setState(() => _pQuality = q),
         awake: _pAwake,
         onAwake: (v) => setState(() => _pAwake = v),
+        lock: _pLock,
+        onLock: (v) => setState(() => _pLock = v),
+        hideRecents: _pHide,
+        onHideRecents: (v) => setState(() => _pHide = v),
         permsGranted: 1,
         onPerms: () {},
         background: _pBg,
