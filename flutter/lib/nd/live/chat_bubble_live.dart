@@ -1,17 +1,24 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
+import 'package:dash_chat_2/dash_chat_2.dart' show ChatMessage;
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/consts.dart';
+import 'package:flutter_hbb/models/chat_model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
 
 import '../features.dart';
+import '../l10n.dart';
 
 const ndChatBubbleKey = 'nd-chat-bubble';
+const ndChatNotifKey = 'nd-chat-notif';
 
-/// On the phone being controlled: the technician's chat messages in a small
-/// window over other apps while Neo Desk is not on screen.
+bool get ndChatNotif => bind.mainGetLocalOption(key: ndChatNotifKey) != 'N';
+
+/// On the phone being controlled: while Neo Desk is not on screen, the
+/// technician's chat messages show in a small window over other apps and as a
+/// notification with a reply field.
 class NdChatBubble with WidgetsBindingObserver {
   NdChatBubble._();
 
@@ -30,6 +37,27 @@ class NdChatBubble with WidgetsBindingObserver {
     _started = true;
     WidgetsBinding.instance.addObserver(this);
     NdHooks.chatIn = _onMessage;
+    NdHooks.chatReply = _onReply;
+  }
+
+  Future<void> setNotif(bool v) async {
+    await bind.mainSetLocalOption(key: ndChatNotifKey, value: v ? 'Y' : 'N');
+    if (!v) unawaited(_clearNotif());
+  }
+
+  Future<void> _clearNotif() async {
+    try {
+      await gFFI.invokeMethod('nd_chat_notify_clear');
+    } catch (_) {}
+  }
+
+  void _onReply(int id, String text) {
+    final client = gFFI.serverModel.clients.firstWhereOrNull((c) => c.id == id);
+    if (client == null) return;
+    final chat = gFFI.chatModel;
+    final key = MessageKey(client.peerId, client.id);
+    if (chat.currentKey != key) chat.changeCurrentKey(key);
+    chat.send(ChatMessage(text: text, user: chat.me, createdAt: DateTime.now()));
   }
 
   /// Turning it on asks Android for the permission first.
@@ -44,7 +72,10 @@ class NdChatBubble with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _onScreen = state == AppLifecycleState.resumed;
-    if (_onScreen) unawaited(_hide());
+    if (_onScreen) {
+      unawaited(_hide());
+      unawaited(_clearNotif());
+    }
   }
 
   Future<void> _hide() async {
@@ -55,10 +86,24 @@ class NdChatBubble with WidgetsBindingObserver {
 
   void _onMessage(int id, String text) {
     if (_onScreen || text.trim().isEmpty) return;
+    final client = gFFI.serverModel.clients.firstWhereOrNull((c) => c.id == id);
+    final name = client == null ? '' : (client.name.isNotEmpty ? client.name : client.peerId);
+    if (ndChatNotif) {
+      final mo = NdL.mo;
+      unawaited(gFFI.invokeMethod('nd_chat_notify', {
+        'id': id,
+        'name': name,
+        'text': text,
+        'me': mo.chatNotifMe,
+        'reply': mo.chatNotifReply,
+        'channel': mo.chatNotifChannel,
+      }).catchError((e) {
+        debugPrint('nd chat notify: $e');
+        return false;
+      }));
+    }
     unawaited(() async {
       if (!await on()) return;
-      final client = gFFI.serverModel.clients.firstWhereOrNull((c) => c.id == id);
-      final name = client == null ? '' : (client.name.isNotEmpty ? client.name : client.peerId);
       try {
         await gFFI.invokeMethod('nd_chat_bubble', {'name': name, 'text': text});
       } catch (e) {

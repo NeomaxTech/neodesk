@@ -15,6 +15,7 @@ import '../../models/platform_model.dart';
 import '../../models/server_model.dart';
 import '../../utils/android_documents.dart';
 import 'home_page.dart';
+import '../../nd/features.dart' show NdHooks;
 
 class ServerPage extends StatefulWidget implements PageShape {
   @override
@@ -982,6 +983,12 @@ void androidChannelInit() {
             var text = arguments["text"] as String;
             var link = (arguments["link"] ?? '') as String;
             msgBox(gFFI.sessionId, type, title, text, link, gFFI.dialogManager);
+            break;
+          }
+        case "nd_chat_reply":
+          {
+            NdHooks.chatReply
+                ?.call(arguments["id"] as int, arguments["text"] as String);
             break;
           }
         case "stop_service":

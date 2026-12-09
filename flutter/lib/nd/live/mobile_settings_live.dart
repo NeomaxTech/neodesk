@@ -214,6 +214,11 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
                 await mainSetLocalBoolOption(kOptionKeepAwakeDuringOutgoingSessions, v);
                 if (mounted) setState(() {});
               },
+              chatNotif: isAndroid && !bind.isOutgoingOnly() ? ndChatNotif : null,
+              onChatNotif: (v) async {
+                await NdChatBubble.I.setNotif(v);
+                if (mounted) setState(() {});
+              },
               bubble: isAndroid && !bind.isOutgoingOnly() ? _bubble : null,
               onBubble: (v) async {
                 await NdChatBubble.I.set(v);

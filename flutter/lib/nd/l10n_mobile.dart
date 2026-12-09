@@ -304,6 +304,11 @@ class NdMobileStrings {
     required this.setCellWhy,
     required this.setBubble,
     required this.setBubbleWhy,
+    required this.setChatNotif,
+    required this.setChatNotifWhy,
+    required this.chatNotifMe,
+    required this.chatNotifReply,
+    required this.chatNotifChannel,
   });
 
   final String navConnect;
@@ -608,6 +613,11 @@ class NdMobileStrings {
   final String setCellWhy;
   final String setBubble;
   final String setBubbleWhy;
+  final String setChatNotif;
+  final String setChatNotifWhy;
+  final String chatNotifMe;
+  final String chatNotifReply;
+  final String chatNotifChannel;
 
   static const ru = NdMobileStrings(
     navConnect: 'Подключиться',
@@ -912,6 +922,11 @@ class NdMobileStrings {
     setCellWhy: 'Вне Wi-Fi не больше 3 Мбит/с, около 1,3 ГБ в час.',
     setBubble: 'Сообщения техника поверх экрана',
     setBubbleWhy: 'Пока техник управляет телефоном, его сообщения видны маленьким окном в любом приложении. Android попросит разрешение «Поверх других приложений».',
+    setChatNotif: 'Уведомления чата',
+    setChatNotifWhy: 'Когда Neo Desk свёрнут. Ответить можно прямо из уведомления.',
+    chatNotifMe: 'Вы',
+    chatNotifReply: 'Ответить',
+    chatNotifChannel: 'Чат с техником',
   );
 
   static const en = NdMobileStrings(
@@ -1217,6 +1232,11 @@ class NdMobileStrings {
     setCellWhy: 'Off Wi-Fi, at most 3 Mbit/s, about 1.3 GB an hour.',
     setBubble: 'Technician\'s messages on top',
     setBubbleWhy: 'While the technician controls the phone, their messages show in a small window over any app. Android will ask for the "Display over other apps" permission.',
+    setChatNotif: 'Chat notifications',
+    setChatNotifWhy: 'When Neo Desk is minimized. You can reply right from the notification.',
+    chatNotifMe: 'You',
+    chatNotifReply: 'Reply',
+    chatNotifChannel: 'Chat with the technician',
   );
 
   static const az = NdMobileStrings(
@@ -1522,5 +1542,10 @@ class NdMobileStrings {
     setCellWhy: 'Wi-Fi-dan kənarda 3 Mbit/s-dən çox deyil, saatda təxminən 1,3 GB.',
     setBubble: 'Texnikin mesajları ekranın üstündə',
     setBubbleWhy: 'Texnik telefonu idarə edərkən onun mesajları istənilən tətbiqdə kiçik pəncərədə görünür. Android «Digər tətbiqlərin üzərində göstər» icazəsini soruşacaq.',
+    setChatNotif: 'Çat bildirişləri',
+    setChatNotifWhy: 'Neo Desk kiçildiləndə. Birbaşa bildirişdən cavab vermək olar.',
+    chatNotifMe: 'Siz',
+    chatNotifReply: 'Cavab ver',
+    chatNotifChannel: 'Texniklə çat',
   );
 }

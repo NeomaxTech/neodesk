@@ -44,6 +44,10 @@
         </provider>
 
         <receiver
+            android:name=".NdChatReplyReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".BootReceiver"
             android:enabled="true"
             android:exported="true">

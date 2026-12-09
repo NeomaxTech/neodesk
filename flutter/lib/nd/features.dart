@@ -27,4 +27,7 @@ class NdHooks {
 
   /// On the shared side: a chat message from a connected client, by its conn id.
   static void Function(int id, String text)? chatIn;
+
+  /// On the shared side: a reply typed in the chat notification, by conn id.
+  static void Function(int id, String text)? chatReply;
 }

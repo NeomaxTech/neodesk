@@ -672,6 +672,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   bool _pHide = true;
   bool _pCell = true;
   bool _pBubble = false;
+  bool _pChatNotif = true;
 
   Widget _phoneSettings(bool signedIn) {
     return _phone(
@@ -684,6 +685,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onQuality: (q) => setState(() => _pQuality = q),
         awake: _pAwake,
         onAwake: (v) => setState(() => _pAwake = v),
+        chatNotif: _pChatNotif,
+        onChatNotif: (v) => setState(() => _pChatNotif = v),
         bubble: _pBubble,
         onBubble: (v) => setState(() => _pBubble = v),
         saveCellular: _pCell,

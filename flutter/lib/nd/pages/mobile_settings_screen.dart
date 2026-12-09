@@ -35,6 +35,8 @@ class NdMobileSettingsView extends StatelessWidget {
     this.onSaveCellular,
     this.bubble,
     this.onBubble,
+    this.chatNotif,
+    this.onChatNotif,
     this.showShare = true,
     this.permsGranted = 0,
     this.permsTotal = 3,
@@ -83,6 +85,10 @@ class NdMobileSettingsView extends StatelessWidget {
   /// Technician's messages over other apps; null hides the row.
   final bool? bubble;
   final ValueChanged<bool>? onBubble;
+
+  /// Chat notifications with a reply field; null hides the row.
+  final bool? chatNotif;
+  final ValueChanged<bool>? onChatNotif;
 
   final bool showShare;
   final int permsGranted;
@@ -218,6 +224,10 @@ class NdMobileSettingsView extends StatelessWidget {
             ],
             _Divider(c),
             _TextRow(title: mo.setNotif, text: mo.setNotifWhy),
+            if (chatNotif != null) ...[
+              _Divider(c),
+              _SwitchRow(title: mo.setChatNotif, why: mo.setChatNotifWhy, value: chatNotif!, onChanged: onChatNotif),
+            ],
             if (bubble != null) ...[
               _Divider(c),
               _SwitchRow(title: mo.setBubble, why: mo.setBubbleWhy, value: bubble!, onChanged: onBubble),

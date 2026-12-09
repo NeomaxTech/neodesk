@@ -34,6 +34,24 @@ internal class NdPhone(private val activity: Activity) {
                 bubble.show(call.argument<String>("name") ?: "", call.argument<String>("text") ?: "")
                 result.success(true)
             }
+            "nd_chat_notify" -> {
+                NdChatNotify.labels(
+                    call.argument<String>("me") ?: "Me",
+                    call.argument<String>("reply") ?: "Reply",
+                    call.argument<String>("channel") ?: "Chat"
+                )
+                NdChatNotify.show(
+                    activity,
+                    call.argument<Int>("id") ?: 0,
+                    call.argument<String>("name") ?: "",
+                    call.argument<String>("text") ?: ""
+                )
+                result.success(true)
+            }
+            "nd_chat_notify_clear" -> {
+                NdChatNotify.clear(activity)
+                result.success(true)
+            }
             "nd_chat_bubble_hide" -> {
                 bubble.remove()
                 result.success(true)
