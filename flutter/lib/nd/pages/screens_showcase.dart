@@ -71,6 +71,9 @@ enum NdScreenSample {
   pcInDone,
   pcSendFile,
   phoneLock,
+  pcOfferAsk,
+  pcOfferLoad,
+  pcOfferDone,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -118,6 +121,9 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.pcInDone => 'Компьютер: файл получен',
       NdScreenSample.pcSendFile => 'Компьютер: файл технику',
       NdScreenSample.phoneLock => 'Телефон: заблокировано',
+      NdScreenSample.pcOfferAsk => 'Техник на компьютере: клиент отправляет файл',
+      NdScreenSample.pcOfferLoad => 'Техник на компьютере: файл загружается',
+      NdScreenSample.pcOfferDone => 'Техник на компьютере: файл сохранён',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -351,6 +357,9 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.pcInDone => _pcIncoming(NdIncomingStage.done),
       NdScreenSample.pcSendFile => _connection(NdConnState.active, file: true),
       NdScreenSample.phoneLock => _phone(NdMobileLockView(onUnlock: () {})),
+      NdScreenSample.pcOfferAsk => _offer(NdOfferStage.ask, desktop: true),
+      NdScreenSample.pcOfferLoad => _offer(NdOfferStage.loading, desktop: true),
+      NdScreenSample.pcOfferDone => _offer(NdOfferStage.done, desktop: true),
       NdScreenSample.phoneEnded =>
         _phone(NdMobileEndedView(summary: '4 мин 12 с', onDone: () {})),
       NdScreenSample.phoneSession => _phoneSession(),
@@ -539,7 +548,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         openLabel: NdL.mo.offerOpenFolder,
       );
 
-  Widget _offer(NdOfferStage stage) {
+  Widget _offer(NdOfferStage stage, {bool desktop = false}) {
     final c = NdColors.of(context);
     return ColoredBox(
       color: c.scrim,
@@ -553,7 +562,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
             device: 'Бухгалтерия · Ольга',
             stage: stage,
             progress: 0.58,
-            savedTo: 'Сохранён в папку «Download»',
+            savedTo: desktop ? 'Сохранён в папку «Downloads»' : 'Сохранён в папку «Download»',
             onAccept: () {},
             onDecline: () {},
             onCancel: () {},

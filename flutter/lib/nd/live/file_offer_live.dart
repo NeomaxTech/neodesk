@@ -3,6 +3,9 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart' hide Dialog;
+import 'package:flutter_hbb/desktop/widgets/tabbar_widget.dart' show DesktopTabController;
+import 'package:flutter_hbb/models/state_model.dart' show stateGlobal;
+import 'package:get/get.dart';
 import 'package:flutter_hbb/models/file_model.dart';
 import 'package:flutter_hbb/models/model.dart';
 import 'package:flutter_hbb/models/platform_model.dart';
@@ -62,7 +65,23 @@ class _NdFileOfferListenerState extends State<NdFileOfferListener> {
     final offer = _Offer(evt);
     if (offer.path.isEmpty || offer.name.isEmpty) return;
     _waiting.add(offer);
+    if (isDesktop) unawaited(_toFront());
     unawaited(_next());
+  }
+
+  /// On a computer the technician may be in another window or tab: bring the
+  /// session's window forward and switch to its tab so the card is seen.
+  Future<void> _toFront() async {
+    try {
+      await windowOnTop(stateGlobal.windowId);
+      if (Get.isRegistered<DesktopTabController>()) {
+        final tabs = Get.find<DesktopTabController>();
+        final index = tabs.state.value.tabs.indexWhere((e) => e.key == widget.id);
+        if (index >= 0 && tabs.state.value.selected != index) tabs.jumpTo(index);
+      }
+    } catch (e) {
+      debugPrint('nd offer: to front: $e');
+    }
   }
 
   Future<void> _next() async {
