@@ -5,6 +5,7 @@ import 'package:flutter_hbb/models/platform_model.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+import '../l10n.dart';
 import '../pages/first_run_screen.dart';
 import 'live_common.dart';
 import 'settings_live.dart' show ndPrivacyUrl;
@@ -32,6 +33,19 @@ NdOrgInfo? ndBuildOrg() {
     verified: opt('nd-org-verified') == 'Y',
     contacts: contacts.isEmpty ? null : contacts,
   );
+}
+
+/// The note beside a setting the build fixes: "Задано ТехСервис" in an MSP
+/// build, "Задано в сборке" otherwise.
+String ndLockedText() {
+  final org = ndBuildOrg();
+  return org == null ? NdL.mo.setLocked : NdStrings.fill(NdL.m.firstSetBy, {'org': org.name});
+}
+
+/// The note above the server fields, naming the MSP when the build has one.
+String ndServersLockedText() {
+  final org = ndBuildOrg();
+  return org == null ? NdL.s.serversLocked : NdStrings.fill(NdL.m.serversLockedBy, {'org': org.name});
 }
 
 /// Steps 1 and 2 of the first run in upstream's install window. The install

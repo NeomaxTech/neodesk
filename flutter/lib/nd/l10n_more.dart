@@ -99,6 +99,11 @@ class NdMoreStrings {
     required this.firstPath,
     required this.firstChangePath,
     required this.firstSetBy,
+    required this.signInWith,
+    required this.signInCopyLink,
+    required this.signInBrowserHint,
+    required this.signInSsoError,
+    required this.serversLockedBy,
     required this.firstNoUnattended,
     required this.firstAgreement,
     required this.firstAgreementLink,
@@ -210,6 +215,11 @@ class NdMoreStrings {
   final String firstPath;
   final String firstChangePath;
   final String firstSetBy;
+  final String signInWith;
+  final String signInCopyLink;
+  final String signInBrowserHint;
+  final String signInSsoError;
+  final String serversLockedBy;
   final String firstNoUnattended;
   final String firstAgreement;
   final String firstAgreementLink;
@@ -321,6 +331,11 @@ class NdMoreStrings {
     firstPath: 'Папка установки',
     firstChangePath: 'Изменить',
     firstSetBy: 'Задано {org}',
+    signInWith: 'Войти через {provider}',
+    signInCopyLink: 'Скопировать ссылку',
+    signInBrowserHint: 'Браузер не открылся? Откройте эту ссылку сами.',
+    signInSsoError: 'Не удалось войти. Попробуйте ещё раз.',
+    serversLockedBy: 'Серверы задаёт {org}. Их нельзя изменить здесь, чтобы программу не перенаправили на чужой сервер.',
     firstNoUnattended: 'Без вашего разрешения подключаться нельзя. Изменить это может только администратор {org} по договору с вашей компанией.',
     firstAgreement: 'Устанавливая программу, вы принимаете',
     firstAgreementLink: 'лицензионное соглашение',
@@ -433,6 +448,11 @@ class NdMoreStrings {
     firstPath: 'Install folder',
     firstChangePath: 'Change',
     firstSetBy: 'Set by {org}',
+    signInWith: 'Continue with {provider}',
+    signInCopyLink: 'Copy link',
+    signInBrowserHint: 'Browser didn\'t open? Open this link yourself.',
+    signInSsoError: 'Couldn\'t sign in. Try again.',
+    serversLockedBy: 'Servers are set by {org}. They cannot be changed here, so nobody can point the app at someone else’s server.',
     firstNoUnattended: 'Nobody can connect without your permission. Only the {org} administrator can change this, under a contract with your company.',
     firstAgreement: 'By installing the app, you accept the',
     firstAgreementLink: 'license agreement',
@@ -545,6 +565,11 @@ class NdMoreStrings {
     firstPath: 'Quraşdırma qovluğu',
     firstChangePath: 'Dəyiş',
     firstSetBy: '{org} tərəfindən təyin edilib',
+    signInWith: '{provider} ilə daxil ol',
+    signInCopyLink: 'Linki kopyala',
+    signInBrowserHint: 'Brauzer açılmadı? Bu linki özünüz açın.',
+    signInSsoError: 'Daxil olmaq alınmadı. Yenidən cəhd edin.',
+    serversLockedBy: 'Serverləri {org} təyin edir. Proqramın başqasının serverinə yönləndirilməməsi üçün onları burada dəyişmək olmaz.',
     firstNoUnattended: 'Sizin icazəniz olmadan qoşulmaq olmaz. Bunu yalnız {org} administratoru şirkətinizlə müqavilə əsasında dəyişə bilər.',
     firstAgreement: 'Proqramı quraşdırmaqla siz qəbul edirsiniz:',
     firstAgreementLink: 'lisenziya müqaviləsi',

@@ -18,6 +18,7 @@ import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 import '../l10n.dart';
+import 'first_run_live.dart' show ndLockedText, ndServersLockedText;
 import '../pages/connection_screen.dart' show NdPerm;
 import '../pages/settings_screen.dart';
 import 'live_common.dart';
@@ -263,6 +264,15 @@ class _NdSettingsLiveState extends State<NdSettingsLive> {
           server: server,
           proxy: _proxy,
           onProxy: _fixed('proxy-url') ? null : () => changeSocks5Proxy(),
+          lockedNote: ndLockedText(),
+          languageLocked: _fixed(kCommConfKeyLang),
+          unattendedLocked: _fixed(kOptionVerificationMethod),
+          proxyLocked: _fixed('proxy-url'),
+          lockedPerms: {
+            for (final e in _permOptions.entries)
+              if (_fixed(e.value)) e.key,
+          },
+          serversNote: ndServersLockedText(),
           accountName: signedIn ? user.displayNameOrUserName : null,
           accountEmail: signedIn && user.displayName.value.trim().isNotEmpty
               ? user.userName.value

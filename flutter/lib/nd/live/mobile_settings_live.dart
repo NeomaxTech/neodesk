@@ -17,6 +17,7 @@ import '../pages/mobile_settings_screen.dart';
 import '../widgets/widgets.dart' show NdColors;
 import 'live_common.dart';
 import 'chat_bubble_live.dart';
+import 'first_run_live.dart' show ndLockedText;
 import 'phone_guard_live.dart';
 import 'traffic_live.dart';
 import 'settings_live.dart' show ndBuiltInIdServer, ndPrivacyUrl, ndSourceUrl;
@@ -214,6 +215,7 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
                 await mainSetLocalBoolOption(kOptionKeepAwakeDuringOutgoingSessions, v);
                 if (mounted) setState(() {});
               },
+              lockedNote: ndLockedText(),
               chatNotif: isAndroid && !bind.isOutgoingOnly() ? ndChatNotif : null,
               onChatNotif: (v) async {
                 await NdChatBubble.I.setNotif(v);

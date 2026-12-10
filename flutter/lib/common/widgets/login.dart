@@ -17,7 +17,8 @@ import './oidc_auth_status.dart';
 import '../../nd/features.dart';
 import '../../nd/l10n.dart';
 import '../../nd/live/login_live.dart';
-import '../../nd/pages/login_screen.dart' show NdSignInStep, NdCodeKind;
+import '../../nd/pages/login_screen.dart'
+    show NdSignInStep, NdCodeKind, NdSsoButton, NdSsoStatus;
 
 const kOpSvgList = [
   'github',
@@ -115,6 +116,15 @@ class ButtonOP extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final branding = _oidcProviderBranding(op);
+    if (NdFeatures.screens) {
+      return Obx(() => NdSsoButton(
+            provider: branding.label,
+            mark: _IconOP(op: branding.iconKey, icon: icon, margin: EdgeInsets.zero),
+            busy: curOP.value == op,
+            onPressed:
+                curOP.value == 'rustdesk' || !canStartAuth() ? null : onTap,
+          ));
+    }
     final buttonLabel = translate("Continue with {${branding.label}}");
     return Row(children: [
       Container(
@@ -511,6 +521,21 @@ class _WidgetOPState extends State<WidgetOP> {
           }
           final authAttempt = _authAttempt;
           final authUrl = _url;
+          if (NdFeatures.screens) {
+            final mine = widget.curOP.value == widget.config.op;
+            return NdSsoStatus(
+              waiting: mine && _failedMsg.isEmpty && _stateMsg.isNotEmpty,
+              url: authUrl,
+              onCopy: authUrl.isEmpty
+                  ? null
+                  : () => _runCurrentAuthUrlAction(
+                        authAttempt,
+                        authUrl,
+                        _copyAuthUrl,
+                      ),
+              error: _failedMsg.isEmpty ? null : NdL.m.signInSsoError,
+            );
+          }
           return Offstage(
             offstage:
                 _failedMsg.isEmpty && widget.curOP.value != widget.config.op,
@@ -986,10 +1011,10 @@ Future<bool?> _openLoginDialog() async {
           onRetrySso: optionsLoading ? null : fetchLoginOptions,
           sso: options.isEmpty
               ? null
-              : Wrap(spacing: 8, runSpacing: 8, children: [
+              : Column(children: [
                   for (final e in options)
-                    SizedBox(
-                      width: 172,
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
                       child: WidgetOP(
                         config: ConfigOP(op: e['name'], icon: e['icon']),
                         curOP: curOP,

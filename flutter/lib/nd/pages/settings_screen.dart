@@ -46,6 +46,12 @@ class NdSettingsView extends StatelessWidget {
     this.onDefaultChanged,
     this.proxy = '',
     this.onProxy,
+    this.lockedNote,
+    this.languageLocked = false,
+    this.unattendedLocked = false,
+    this.proxyLocked = false,
+    this.lockedPerms = const {},
+    this.serversNote,
     this.accountName,
     this.accountEmail,
     this.onSignIn,
@@ -86,6 +92,16 @@ class NdSettingsView extends StatelessWidget {
   final NdServerState server;
   final String proxy;
   final VoidCallback? onProxy;
+
+  /// Settings the build fixes show this note ("Задано ТехСервис").
+  final String? lockedNote;
+  final bool languageLocked;
+  final bool unattendedLocked;
+  final bool proxyLocked;
+  final Set<NdPerm> lockedPerms;
+
+  /// Replaces the note above the server fields (names the MSP).
+  final String? serversNote;
 
   final String? accountName;
   final String? accountEmail;
@@ -185,6 +201,10 @@ class NdSettingsView extends StatelessWidget {
           ),
         ),
       ),
+      if (languageLocked && lockedNote != null) ...[
+        const SizedBox(height: 6),
+        NdLockedNote(lockedNote!),
+      ],
       const SizedBox(height: 22),
       NdLabel(s.appearance),
       const SizedBox(height: 6),
@@ -239,6 +259,11 @@ class NdSettingsView extends StatelessWidget {
         values: [unattended],
         onChanged: (_, v) => onUnattended?.call(v),
       ),
+      if (unattendedLocked && lockedNote != null)
+        Padding(
+          padding: const EdgeInsets.only(left: 32, top: 4),
+          child: NdLockedNote(lockedNote!),
+        ),
       if (unattended && onChangePassword != null) ...[
         const SizedBox(height: 8),
         Padding(
@@ -275,6 +300,10 @@ class NdSettingsView extends StatelessWidget {
       ),
       const SizedBox(height: 6),
       Text(s.defaultPermsHint, style: NdText.caption.copyWith(color: c.muted)),
+      if (lockedNote != null && shown.any(lockedPerms.contains)) ...[
+        const SizedBox(height: 6),
+        NdLockedNote('${lockedNote!}: ${[for (final p in shown) if (lockedPerms.contains(p)) permItems[p.index].title].join(', ')}'),
+      ],
     ]);
   }
 
@@ -298,7 +327,7 @@ class NdSettingsView extends StatelessWidget {
           Icon(Icons.lock_outline, size: 20, color: c.brand),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(s.serversLocked,
+            child: Text(serversNote ?? s.serversLocked,
                 style: NdText.body.copyWith(color: c.ink, fontSize: 14, height: 20 / 14)),
           ),
         ]),
@@ -318,6 +347,7 @@ class NdSettingsView extends StatelessWidget {
       Wrap(spacing: 12, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Text(proxy.isEmpty ? s.proxyNone : proxy,
             style: NdText.body.copyWith(color: c.ink, fontFamily: proxy.isEmpty ? null : NdFonts.mono)),
+        if (proxyLocked && lockedNote != null) NdLockedNote(lockedNote!),
         if (onProxy != null)
           NdButton(
             label: s.configure,

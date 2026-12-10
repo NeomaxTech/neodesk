@@ -453,3 +453,105 @@ class _CodeFormatter extends TextInputFormatter {
     return TextEditingValue(text: text, selection: TextSelection.collapsed(offset: text.length));
   }
 }
+
+/// One work-account button ("Войти через Microsoft"): outlined like a
+/// secondary button, the provider's mark on the left, full width.
+class NdSsoButton extends StatelessWidget {
+  const NdSsoButton({
+    super.key,
+    required this.provider,
+    required this.mark,
+    required this.onPressed,
+    this.busy = false,
+  });
+
+  final String provider;
+  final Widget mark;
+  final VoidCallback? onPressed;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NdColors.of(context);
+    final label = NdStrings.fill(NdL.m.signInWith, {'provider': provider});
+    return SizedBox(
+      height: 40,
+      width: double.infinity,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: c.ink,
+          backgroundColor: c.surface,
+          disabledForegroundColor: c.muted,
+          side: BorderSide(color: c.line),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+          textStyle: NdText.body.copyWith(fontWeight: FontWeight.w500),
+        ),
+        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          SizedBox(
+            width: 20,
+            height: 20,
+            child: busy
+                ? Padding(
+                    padding: const EdgeInsets.all(2),
+                    child: CircularProgressIndicator(strokeWidth: 2, color: c.brand),
+                  )
+                : mark,
+          ),
+          const SizedBox(width: 10),
+          Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Under a work-account button while its sign-in runs in the browser, or
+/// after it failed.
+class NdSsoStatus extends StatelessWidget {
+  const NdSsoStatus({super.key, this.waiting = false, this.url = '', this.onCopy, this.error});
+
+  final bool waiting;
+  final String url;
+  final VoidCallback? onCopy;
+  final String? error;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NdColors.of(context);
+    final m = NdL.m;
+    if (error != null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(Icons.error_outline, size: 16, color: c.danger),
+          ),
+          const SizedBox(width: 6),
+          Expanded(child: Text(error!, style: NdText.caption.copyWith(color: c.danger))),
+        ]),
+      );
+    }
+    if (!waiting) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(m.signInSsoWaiting, style: NdText.caption.copyWith(color: c.ink)),
+        if (url.isNotEmpty) ...[
+          const SizedBox(height: 4),
+          Text(m.signInBrowserHint, style: NdText.caption.copyWith(color: c.muted)),
+          const SizedBox(height: 6),
+          NdButton(
+            label: m.signInCopyLink,
+            icon: Icons.content_copy_rounded,
+            variant: NdButtonVariant.secondary,
+            size: NdButtonSize.small,
+            onPressed: onCopy,
+          ),
+        ],
+      ]),
+    );
+  }
+}

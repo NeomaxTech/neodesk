@@ -74,6 +74,8 @@ enum NdScreenSample {
   pcOfferAsk,
   pcOfferLoad,
   pcOfferDone,
+  settingsMspSecurity,
+  settingsMspNetwork,
 }
 
 String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
@@ -124,6 +126,8 @@ String ndScreenSampleTitle(NdScreenSample s) => switch (s) {
       NdScreenSample.pcOfferAsk => 'Техник на компьютере: клиент отправляет файл',
       NdScreenSample.pcOfferLoad => 'Техник на компьютере: файл загружается',
       NdScreenSample.pcOfferDone => 'Техник на компьютере: файл сохранён',
+      NdScreenSample.settingsMspSecurity => 'Настройки MSP: безопасность',
+      NdScreenSample.settingsMspNetwork => 'Настройки MSP: сеть',
     };
 
 Size ndScreenSampleSize(NdScreenSample s) => switch (s) {
@@ -273,6 +277,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.ended => _connection(NdConnState.ended),
       NdScreenSample.session => _session(),
       NdScreenSample.settings => _shell(3, _settings()),
+      NdScreenSample.settingsMspSecurity => _shell(3, _settings(msp: NdSettingsTab.security)),
+      NdScreenSample.settingsMspNetwork => _shell(3, _settings(msp: NdSettingsTab.network)),
       NdScreenSample.signIn => _signIn(NdSignInStep.credentials),
       NdScreenSample.signInCode => _signIn(NdSignInStep.code),
       NdScreenSample.addressBook => _shell(1, _addressBook()),
@@ -371,6 +377,8 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     };
   }
 
+  bool _ssoWaiting = true;
+
   Widget _signIn(NdSignInStep step) {
     return Center(
       child: NdSignInView(
@@ -378,10 +386,20 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         login: _login,
         password: _password,
         onSubmit: () {},
-        sso: Row(children: [
-          Expanded(child: NdButton(label: 'Microsoft', variant: NdButtonVariant.secondary, onPressed: () {})),
-          const SizedBox(width: 8),
-          Expanded(child: NdButton(label: 'Google', variant: NdButtonVariant.secondary, onPressed: () {})),
+        sso: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          NdSsoButton(
+            provider: 'Microsoft',
+            mark: const Icon(Icons.window_rounded, size: 18, color: Color(0xFF00A4EF)),
+            busy: _ssoWaiting,
+            onPressed: () => setState(() => _ssoWaiting = !_ssoWaiting),
+          ),
+          if (_ssoWaiting) NdSsoStatus(waiting: true, url: 'https://login.microsoftonline.com/…', onCopy: () {}),
+          const SizedBox(height: 8),
+          NdSsoButton(
+            provider: 'Google',
+            mark: const Icon(Icons.g_mobiledata_rounded, size: 20, color: Color(0xFF4285F4)),
+            onPressed: () {},
+          ),
         ]),
         code: _code,
         onConfirm: (_) {},
@@ -1058,9 +1076,16 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     );
   }
 
-  Widget _settings() {
+  Widget _settings({NdSettingsTab? msp}) {
     return NdSettingsView(
-      tab: _tab,
+      tab: msp ?? _tab,
+      lockedNote: msp == null ? null : 'Задано ТехСервис',
+      unattendedLocked: msp != null,
+      proxyLocked: msp != null,
+      lockedPerms: msp == null ? const {} : const {NdPerm.files, NdPerm.audio},
+      serversNote: msp == null
+          ? null
+          : 'Серверы задаёт ТехСервис. Их нельзя изменить здесь, чтобы программу не перенаправили на чужой сервер.',
       onTab: (t) => setState(() => _tab = t),
       language: 'ru',
       languages: const [
@@ -1088,7 +1113,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         NdServerField('Ключ сервера', 'vC0k…2X44='),
       ],
       server: NdServerState.online,
-      onProxy: () {},
+      onProxy: msp == null ? () {} : null,
       accountName: 'Анна Котова',
       accountEmail: 'anna@techservice.pro',
       onSignOut: () {},

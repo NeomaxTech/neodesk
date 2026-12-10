@@ -37,6 +37,7 @@ class NdMobileSettingsView extends StatelessWidget {
     this.onBubble,
     this.chatNotif,
     this.onChatNotif,
+    this.lockedNote,
     this.showShare = true,
     this.permsGranted = 0,
     this.permsTotal = 3,
@@ -89,6 +90,9 @@ class NdMobileSettingsView extends StatelessWidget {
   /// Chat notifications with a reply field; null hides the row.
   final bool? chatNotif;
   final ValueChanged<bool>? onChatNotif;
+
+  /// Note beside settings the build fixes; "Задано в сборке" when null.
+  final String? lockedNote;
 
   final bool showShare;
   final int permsGranted;
@@ -175,7 +179,7 @@ class NdMobileSettingsView extends StatelessWidget {
                 ),
                 if (onQuality == null) ...[
                   const SizedBox(height: 6),
-                  NdLockedNote(mo.setLocked),
+                  NdLockedNote(lockedNote ?? mo.setLocked),
                 ],
               ]),
             ),
@@ -237,7 +241,7 @@ class NdMobileSettingsView extends StatelessWidget {
               _TextRow(
                 title: mo.setWho,
                 text: whoLocked ? who! : '${who!} ${mo.setWhoChange}',
-                locked: whoLocked ? mo.setLocked : null,
+                locked: whoLocked ? (lockedNote ?? mo.setLocked) : null,
               ),
             ],
           ]),
@@ -290,7 +294,7 @@ class NdMobileSettingsView extends StatelessWidget {
               onPressed: onServerChange,
             )
           else
-            NdLockedNote(mo.setLocked),
+            NdLockedNote(lockedNote ?? mo.setLocked),
         ]),
       ),
       _Heading(mo.setAbout),
