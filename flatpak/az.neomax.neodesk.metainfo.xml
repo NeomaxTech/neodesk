@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>az.neomax.neodesk</id>
   <developer id="az.neomax">
-    <name>NeomaxTech</name>
+    <name>Neomax Technology</name>
   </developer>
   <launchable type="desktop-id">az.neomax.neodesk.desktop</launchable>
   <metadata_license>CC0-1.0</metadata_license>
@@ -11,7 +11,7 @@
   <summary>Secure remote desktop access</summary>
   <description>
     <p>
-        NeoDesk is a remote desktop application by NeomaxTech for remote support and administration.
+        NeoDesk is a remote desktop application by Neomax Technology for remote support and administration.
     </p>
     <ul>
       <li> Works on Windows, macOS, Linux, iOS and Android. </li>

@@ -27,11 +27,11 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 NeomaxTech"
+LegalCopyright = "Copyright © 2026 Neomax Technology. Based on RustDesk © Purslane Tech Pte. Ltd. AGPL-3.0"
 ProductName = "NeoDesk"
 OriginalFilename = "NeoDesk.exe"
 FileDescription = "NeoDesk"
-CompanyName = "NeomaxTech"
+CompanyName = "Neomax Technology"
 #ProductVersion = ""
 
 [target.'cfg(target_os="windows")'.build-dependencies]
