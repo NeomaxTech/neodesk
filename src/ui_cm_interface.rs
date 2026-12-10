@@ -267,6 +267,7 @@ impl<T: InvokeUiCM> ConnectionManager<T> {
             .unwrap()
             .retain(|_, c| !(c.disconnected && c.peer_id == client.peer_id));
         CLIENTS.write().unwrap().insert(id, client.clone());
+        nd_frame_sync();
         self.ui_handler.add_connection(&client);
     }
 
@@ -292,6 +293,7 @@ impl<T: InvokeUiCM> ConnectionManager<T> {
                 .map(|c| c.disconnected = true);
         }
 
+        nd_frame_sync();
         #[cfg(target_os = "windows")]
         {
             crate::clipboard::try_empty_clipboard_files(ClipboardSide::Host, id);
@@ -369,6 +371,24 @@ pub fn authorize(id: i32) {
         client.authorized = true;
         allow_err!(client.tx.send(Data::Authorize));
     };
+    nd_frame_sync();
+}
+
+/// Neo Desk: the signal frame around the screen is on while any connected
+/// technician has this computer's screen (not files, terminal or camera only).
+fn nd_frame_sync() {
+    #[cfg(target_os = "windows")]
+    {
+        let on = CLIENTS.read().unwrap().values().any(|c| {
+            c.authorized
+                && !c.disconnected
+                && !c.is_file_transfer
+                && !c.is_terminal
+                && !c.is_view_camera
+                && c.port_forward.is_empty()
+        });
+        crate::nd_frame::set(on);
+    }
 }
 
 #[inline]
@@ -391,6 +411,7 @@ pub fn close_window(id: i32) {
 #[inline]
 pub fn remove(id: i32) {
     CLIENTS.write().unwrap().remove(&id);
+    nd_frame_sync();
 }
 
 // server mode send chat to peer

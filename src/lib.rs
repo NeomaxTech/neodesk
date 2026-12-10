@@ -64,6 +64,8 @@ mod whiteboard;
 mod updater;
 
 mod ui_cm_interface;
+#[cfg(target_os = "windows")]
+mod nd_frame;
 mod ui_interface;
 mod ui_session_interface;
 
