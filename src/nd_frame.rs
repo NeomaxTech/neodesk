@@ -182,7 +182,7 @@ fn run() {
             hIconSm: std::ptr::null_mut(),
         };
         if RegisterClassExW(&wc) == 0 {
-            log::error!("nd frame: RegisterClassExW failed");
+            hbb_common::log::error!("nd frame: RegisterClassExW failed");
         }
         let mut bands = Bands {
             class,
