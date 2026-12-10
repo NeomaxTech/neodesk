@@ -11,4 +11,4 @@ PRODUCT_NAME = NeoDesk
 PRODUCT_BUNDLE_IDENTIFIER = az.neomax.neodesk
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 Neomax Technology. Based on RustDesk © Purslane Tech Pte. Ltd. AGPL-3.0
+PRODUCT_COPYRIGHT = Copyright © 2026 Neomax Technology LLC. Based on RustDesk © Purslane Tech Pte. Ltd. AGPL-3.0

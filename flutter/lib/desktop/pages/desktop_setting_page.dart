@@ -2704,7 +2704,7 @@ class _AboutState extends State<_About> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '© 2026 Neomax Technology\nNeoDesk is free software under AGPL-3.0, based on RustDesk © Purslane Tech Pte. Ltd.\n$license',
+                            '© 2026 Neomax Technology LLC\nNeoDesk is free software under AGPL-3.0, based on RustDesk © Purslane Tech Pte. Ltd.\n$license',
                             style: const TextStyle(color: Colors.white),
                           ),
                           InkWell(

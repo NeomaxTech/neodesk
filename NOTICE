@@ -1,5 +1,5 @@
 NeoDesk
-Copyright (C) 2026 Neomax Technology <support@neomax.az>
+Copyright (C) 2026 Neomax Technology LLC <support@neomax.az>
 https://desk.neomax.az
 
 NeoDesk is a modified version of RustDesk.
@@ -14,12 +14,12 @@ FOR A PARTICULAR PURPOSE.
 
 Modifications
 -------------
-Neomax Technology modified RustDesk starting from upstream commit
+Neomax Technology LLC modified RustDesk starting from upstream commit
 621cace69651f9b4ad4651bc053ab484d2d96ed2. The full list of changes, with dates,
 is the git history of this repository after that commit. Notable changes: new
 user interface (flutter/lib/nd), rebranding, Android security and traffic
 options, a signal frame for controlled sessions (src/nd_frame.rs), and an
-update channel pointing to Neomax Technology releases.
+update channel pointing to Neomax Technology LLC releases.
 
 Source code
 -----------
@@ -29,7 +29,7 @@ https://github.com/NeomaxTech/neodesk (the tag or commit of each release).
 Trademarks (AGPL-3.0 section 7(e))
 ----------------------------------
 "NeoDesk", "Neomax" and the NeoDesk and Neomax logos are trademarks of Neomax
-Technology. The AGPL grants no right to use them. Anyone who distributes a
+Technology LLC. The AGPL grants no right to use them. Anyone who distributes a
 modified version must remove them and use their own name and logo.
 
 "RustDesk" is a trademark of its owner and is used here only to state where

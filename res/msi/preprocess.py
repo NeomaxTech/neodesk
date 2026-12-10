@@ -18,7 +18,7 @@ g_indent_unit = "\t"
 # Default product identity of this fork. A build with any other --app-name is
 # treated like a custom client (random component GUIDs, name substitution).
 DEFAULT_APP_NAME = "NeoDesk"
-DEFAULT_MANUFACTURER = "Neomax Technology"
+DEFAULT_MANUFACTURER = "Neomax Technology LLC"
 # Fixed UpgradeCode of NeoDesk, generated for this fork so that the MSI never
 # upgrades or collides with a RustDesk installation. Never change it.
 NEODESK_UPGRADE_CODE = "32AD5EC6-9F54-43CD-A33D-FCD8DF100E28"
