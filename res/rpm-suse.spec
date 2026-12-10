@@ -9,7 +9,7 @@ Recommends: libayatana-appindicator3-1 xdotool
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Scriptlets/
 
 %description
-NeoDesk remote desktop by Neomax Technology LLC.
+NeoDesk remote desktop by Neomax Technology.
 
 %prep
 # we have no source, so nothing here

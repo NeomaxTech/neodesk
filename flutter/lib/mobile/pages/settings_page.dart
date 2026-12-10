@@ -1103,7 +1103,7 @@ class _SettingsState extends State<SettingsPage> with WidgetsBindingObserver {
               leading: Icon(Icons.privacy_tip),
             ),
             SettingsTile(
-              title: Text('© 2026 Neomax Technology LLC'),
+              title: Text('© 2026 Neomax Technology'),
               value: Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Text(
@@ -1233,7 +1233,7 @@ void showAbout(OverlayDialogManager dialogManager) {
                     decoration: TextDecoration.underline,
                   )),
             )),
-        Text('© 2026 Neomax Technology LLC'),
+        Text('© 2026 Neomax Technology'),
         Text(
             'NeoDesk is free software under AGPL-3.0,\nbased on RustDesk © Purslane Tech Pte. Ltd.'),
         InkWell(

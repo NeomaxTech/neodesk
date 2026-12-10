@@ -4,14 +4,14 @@ Release:    0
 Summary:    NeoDesk remote desktop
 License:    GPL-3.0
 URL:        https://desk.neomax.az
-Vendor:     Neomax Technology LLC <support@neomax.az>
+Vendor:     Neomax Technology <support@neomax.az>
 Requires:   gtk3 libxcb libXfixes alsa-lib libva2 gstreamer1-plugins-base
 Recommends: libayatana-appindicator-gtk3 libxdo
 
 # https://docs.fedoraproject.org/en-US/packaging-guidelines/Scriptlets/
 
 %description
-NeoDesk remote desktop by Neomax Technology LLC.
+NeoDesk remote desktop by Neomax Technology.
 
 %prep
 # we have no source, so nothing here

@@ -1,9 +1,9 @@
-# NeoDesk by Neomax Technology LLC
+# NeoDesk by Neomax Technology
 
-NeoDesk is a remote desktop for IT support, developed by **Neomax Technology LLC** (https://desk.neomax.az).
+NeoDesk is a remote desktop for IT support, developed by **Neomax Technology** (https://desk.neomax.az).
 It is a modified version of [RustDesk](https://github.com/rustdesk/rustdesk) and is distributed under the
 GNU AGPL v3.0 (see [LICENCE](LICENCE)). Copyright, modification and trademark notices are in [NOTICE](NOTICE).
-"NeoDesk" and the NeoDesk logo are trademarks of Neomax Technology LLC and are not licensed under the AGPL.
+"NeoDesk" and the NeoDesk logo are trademarks of Neomax Technology and are not licensed under the AGPL.
 
 The original RustDesk README follows.
 
