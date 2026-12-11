@@ -2020,6 +2020,31 @@ Future<Offset?> _adjustRestoreMainWindowOffset(
   }
 }
 
+/// NeoDesk main window size on first launch, in logical pixels.
+const Size kNdDefaultMainWindowSize = Size(1224, 712);
+
+/// Sizes the main window to [kNdDefaultMainWindowSize], shrunk to fit a
+/// small screen. Used only when no window position has been saved yet.
+Future<void> ndApplyDefaultMainWindowSize() async {
+  var w = kNdDefaultMainWindowSize.width;
+  var h = kNdDefaultMainWindowSize.height;
+  if (isWindows || isLinux) {
+    try {
+      final screen = await window_size.getCurrentScreen();
+      if (screen != null) {
+        final scale = kIgnoreDpi ? 1.0 : screen.scaleFactor;
+        final maxW = screen.visibleFrame.width / scale * 0.94;
+        final maxH = screen.visibleFrame.height / scale * 0.94;
+        if (maxW > 0 && w > maxW) w = maxW;
+        if (maxH > 0 && h > maxH) h = maxH;
+      }
+    } catch (e) {
+      debugPrint('Failed to read screen size: $e');
+    }
+  }
+  await windowManager.setSize(Size(w, h));
+}
+
 /// Restore window position and size on start
 /// Note that windowId must be provided if it's subwindow
 //
@@ -2058,8 +2083,10 @@ Future<bool> restoreWindowPosition(WindowType type,
     debugPrint("No window position saved, trying to center the window.");
     switch (type) {
       case WindowType.Main:
+        // NeoDesk: first run opens at the designed size, then centers.
+        if (!bind.isIncomingOnly()) await ndApplyDefaultMainWindowSize();
         // Center the main window only if no position is saved (on first run).
-        if (isWindows || isLinux) {
+        if (isWindows || isLinux || isMacOS) {
           await windowManager.center();
         }
         // For MacOS, the window is already centered by default.
