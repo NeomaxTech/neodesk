@@ -237,6 +237,12 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Ensure unzip
+        # subosito/flutter-action unpacks the SDK with `unzip` from Git Bash; newer Windows runner
+        # images ship Git without it, so the SDK silently stays packed and `flutter` is missing.
+        shell: bash
+        run: command -v unzip || choco install unzip -y --no-progress
+
       - name: Install flutter
         id: flutter
         # arm64 builds with FLUTTER_WINDOWS_ARM_VERSION (>=3.44); x64 stays on FLUTTER_VERSION.
