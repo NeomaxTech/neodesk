@@ -4126,6 +4126,10 @@ void checkUpdate() {
       Timer(const Duration(seconds: 1), () async {
         bind.mainGetSoftwareUpdateUrl();
       });
+      // NeoDesk: a window left open for days still learns about a new release.
+      Timer.periodic(const Duration(hours: 6), (_) {
+        bind.mainGetSoftwareUpdateUrl();
+      });
     }
   }
 }

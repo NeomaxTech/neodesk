@@ -40,6 +40,8 @@ fn make_tray() -> hbb_common::ResultType<()> {
         return Ok(());
     }
 
+    start_update_watch();
+
     let icon;
     #[cfg(target_os = "macos")]
     {
@@ -315,4 +317,83 @@ fn load_icon_from_asset() -> Option<image::DynamicImage> {
         }
     }
     None
+}
+
+/// NeoDesk: the tray runs for as long as the user is signed in, even with the window
+/// closed, so it is where a new release gets noticed. It checks a little after start and
+/// then every 6 hours; for each new version it shows one system notification. The
+/// program's window then offers the update ("Update" notice on the main screen).
+fn start_update_watch() {
+    std::thread::spawn(|| {
+        std::thread::sleep(std::time::Duration::from_secs(90));
+        loop {
+            check_update_and_notify();
+            std::thread::sleep(std::time::Duration::from_secs(6 * 60 * 60));
+        }
+    });
+}
+
+fn check_update_and_notify() {
+    use hbb_common::config::{option2bool, LocalConfig};
+    const NOTIFIED: &str = "nd-update-notified";
+
+    if crate::common::is_custom_client() {
+        return;
+    }
+    let opt = LocalConfig::get_option(keys::OPTION_ENABLE_CHECK_UPDATE);
+    if !option2bool(keys::OPTION_ENABLE_CHECK_UPDATE, &opt) {
+        return;
+    }
+    if let Err(err) = crate::common::do_check_software_update() {
+        log::debug!("Update check failed: {}", err);
+        return;
+    }
+    let version = crate::ui_interface::get_new_version();
+    if version.is_empty() || LocalConfig::get_option(NOTIFIED) == version {
+        return;
+    }
+    LocalConfig::set_option(NOTIFIED.to_owned(), version.clone());
+    let app = crate::get_app_name();
+    let title = format!("{} {}", app, version);
+    let text = translate(format!("new-version-of-{{{}}}-tip", app));
+    let hint = translate("nd-update-notify-hint".to_owned());
+    log::info!("New version {} available, notifying the user", version);
+    show_notification(&app, &title, &text, &hint);
+}
+
+fn show_notification(app: &str, title: &str, text: &str, hint: &str) {
+    #[cfg(windows)]
+    {
+        let _ = app;
+        use tauri_winrt_notification::{Duration, Sound, Toast};
+        Toast::new(Toast::POWERSHELL_APP_ID)
+            .title(title)
+            .text1(text)
+            .text2(hint)
+            .sound(Some(Sound::Default))
+            .duration(Duration::Long)
+            .show()
+            .ok();
+    }
+    #[cfg(target_os = "macos")]
+    {
+        let _ = app;
+        let quote = |s: &str| s.replace('\\', "\\\\").replace('"', "\\\"");
+        let script = format!(
+            "display notification \"{} {}\" with title \"{}\"",
+            quote(text),
+            quote(hint),
+            quote(title)
+        );
+        let _ = std::process::Command::new("osascript")
+            .args(["-e", &script])
+            .spawn();
+    }
+    #[cfg(target_os = "linux")]
+    {
+        let body = format!("{}\n{}", text, hint);
+        let _ = std::process::Command::new("notify-send")
+            .args(["-a", app, "-i", &app.to_lowercase(), title, &body])
+            .spawn();
+    }
 }
