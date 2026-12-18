@@ -469,8 +469,8 @@ class _NdDeviceArt extends StatelessWidget {
           kind: kind,
           body: c.line,
           screen: c.surfaceRaised,
-          glow: c.brand.withValues(alpha: 0.22),
-          bar: c.brand.withValues(alpha: 0.55),
+          glow: c.brand.withOpacity(0.22),
+          bar: c.brand.withOpacity(0.55),
         ),
       );
     });
