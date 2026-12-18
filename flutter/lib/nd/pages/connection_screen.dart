@@ -121,7 +121,7 @@ class NdConnectionView extends StatelessWidget {
     return Row(children: [
       const NdLogo(size: 24),
       const SizedBox(width: 10),
-      Text('NEO DESK', style: NdText.label.copyWith(color: c.muted)),
+      Text('NeoDesk', style: NdText.label.copyWith(color: c.muted)),
     ]);
   }
 

@@ -16,7 +16,7 @@ const ndChatNotifKey = 'nd-chat-notif';
 
 bool get ndChatNotif => bind.mainGetLocalOption(key: ndChatNotifKey) != 'N';
 
-/// On the phone being controlled: while Neo Desk is not on screen, the
+/// On the phone being controlled: while NeoDesk is not on screen, the
 /// technician's chat messages show in a small window over other apps and as a
 /// notification with a reply field.
 class NdChatBubble with WidgetsBindingObserver {

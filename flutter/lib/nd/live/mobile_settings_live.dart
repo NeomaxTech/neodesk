@@ -269,7 +269,7 @@ class _NdMobileSettingsPageState extends State<NdMobileSettingsPage> with Widget
               buildDate: _buildDate,
               onPrivacy: () => launchUrlString(ndPrivacyUrl),
               onSource: () => launchUrlString(ndSourceUrl),
-              onLicenses: () => showLicensePage(context: context, applicationName: 'Neo Desk', applicationVersion: _version),
+              onLicenses: () => showLicensePage(context: context, applicationName: 'NeoDesk', applicationVersion: _version),
               onMore: settingsOff ? null : _more,
             );
           }),

@@ -303,7 +303,7 @@ class NdMobileSettingsView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(version.isEmpty ? 'Neo Desk' : 'Neo Desk $version',
+              Text(version.isEmpty ? 'NeoDesk' : 'NeoDesk $version',
                   style: NdText.body.copyWith(color: c.ink, fontWeight: FontWeight.w500)),
               if (buildDate.isNotEmpty)
                 Text(NdStrings.fill(mo.setBuild, {'date': buildDate}),

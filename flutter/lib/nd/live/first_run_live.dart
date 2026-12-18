@@ -13,7 +13,7 @@ import 'settings_live.dart' show ndPrivacyUrl;
 const _kFirstRunShown = 'nd-first-run-shown';
 
 /// The IT company this build was made for, from the build's own options.
-/// Empty until MSP builds carry them; the screens then speak for Neo Desk.
+/// Empty until MSP builds carry them; the screens then speak for NeoDesk.
 NdOrgInfo? ndBuildOrg() {
   String opt(String k) {
     try {

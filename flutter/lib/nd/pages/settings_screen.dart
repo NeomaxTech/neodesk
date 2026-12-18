@@ -430,7 +430,7 @@ class NdSettingsView extends StatelessWidget {
     final c = NdColors.of(context);
     final s = NdL.s;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('Neo Desk $version',
+      Text('NeoDesk $version',
           style: NdText.heading.copyWith(color: c.ink, fontSize: 20, height: 26 / 20, fontFamily: NdFonts.display)),
       const SizedBox(height: 2),
       Text(NdStrings.fill(s.buildFor, {'platform': platform}),

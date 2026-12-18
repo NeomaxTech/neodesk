@@ -92,7 +92,7 @@ class NdMobileTopBar extends StatelessWidget {
       child: Row(children: [
         const NdLogo(size: 28),
         const SizedBox(width: 10),
-        Text('Neo Desk', style: NdText.heading.copyWith(fontSize: 20, height: 26 / 20, color: c.ink)),
+        Text('NeoDesk', style: NdText.heading.copyWith(fontSize: 20, height: 26 / 20, color: c.ink)),
         const SizedBox(width: 12),
         Expanded(
           child: org == null || org!.isEmpty

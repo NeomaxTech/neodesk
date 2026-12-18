@@ -540,7 +540,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         person: 'Эльчин Мамедов',
         name: app ? 'techservice-mdm.apk' : 'Настройка почты.pdf',
         size: app ? '14,6 МБ' : '220 КБ',
-        folder: 'Neo Desk',
+        folder: 'NeoDesk',
         stage: stage,
         progress: 0.64,
         progressText: '140 из 220 КБ',
@@ -617,7 +617,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   NdFilesTab? _fTab;
   String _fDir = 'Документы';
   final Set<String> _fSel = {'Подпись_2026.htm'};
-  String? _fFolder = 'Neo Desk';
+  String? _fFolder = 'NeoDesk';
 
   static const _fTree = {
     'Документы': [
@@ -678,7 +678,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       onCancel: (_) {},
       onClearDone: () {},
       saveFolder: _fFolder,
-      onChangeFolder: () => setState(() => _fFolder = _fFolder == null ? 'Neo Desk' : null),
+      onChangeFolder: () => setState(() => _fFolder = _fFolder == null ? 'NeoDesk' : null),
       onToScreen: () {},
       onClose: () {},
     );

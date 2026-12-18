@@ -117,7 +117,7 @@ class NdSignInView extends StatelessWidget {
           Row(children: [
             const NdLogo(size: 32),
             const SizedBox(width: 10),
-            Text('Neo Desk', style: NdText.heading.copyWith(color: c.ink)),
+            Text('NeoDesk', style: NdText.heading.copyWith(color: c.ink)),
           ]),
           const SizedBox(height: 20),
           AnimatedSwitcher(

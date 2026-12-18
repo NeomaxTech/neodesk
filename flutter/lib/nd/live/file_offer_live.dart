@@ -202,7 +202,7 @@ class _OfferDialogState extends State<_OfferDialog> {
         isIOS ? await getApplicationDocumentsDirectory() : (await getDownloadsDirectory()) ?? await getApplicationDocumentsDirectory();
     if (base == null) return false;
     _dir = base.path;
-    _dirName = isIOS ? 'Neo Desk' : base.path.split(Platform.pathSeparator).where((p) => p.isNotEmpty).last;
+    _dirName = isIOS ? 'NeoDesk' : base.path.split(Platform.pathSeparator).where((p) => p.isNotEmpty).last;
     return true;
   }
 

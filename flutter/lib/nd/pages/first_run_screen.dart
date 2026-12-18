@@ -18,7 +18,7 @@ class NdOrgInfo {
   final String? contacts;
 }
 
-/// First run on the client's computer: who looks after it, how Neo Desk will
+/// First run on the client's computer: who looks after it, how NeoDesk will
 /// be installed, and the number to give the technician.
 class NdFirstRunView extends StatelessWidget {
   const NdFirstRunView({
@@ -97,7 +97,7 @@ class NdFirstRunView extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                            org?.name ?? 'Neo Desk',
+                            org?.name ?? 'NeoDesk',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: NdText.heading.copyWith(fontSize: 16, color: c.ink),

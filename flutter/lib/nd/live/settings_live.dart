@@ -281,7 +281,7 @@ class _NdSettingsLiveState extends State<NdSettingsLive> {
           onSource: () => launchUrlString(ndSourceUrl),
           onLicenses: () => showLicensePage(
             context: context,
-            applicationName: 'Neo Desk',
+            applicationName: 'NeoDesk',
             applicationVersion: _version,
           ),
           onPrivacy: () => launchUrlString(ndPrivacyUrl),
