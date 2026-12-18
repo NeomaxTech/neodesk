@@ -746,7 +746,8 @@ jobs:
           echo "output_folder=./Release" >> $GITHUB_OUTPUT
           curl -LJ -o ./usbmmidd_v2.zip https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip
           echo "629b51e9944762bae73948171c65d09a79595cf4c771a82ebc003fbba5b24f51  usbmmidd_v2.zip" | sha256sum -c -
-          unzip usbmmidd_v2.zip
+          # Windows runner images no longer ship `unzip` in Git Bash; 7-Zip is preinstalled.
+          7z x -y usbmmidd_v2.zip
           # Do not remove x64 files, because the user may run the 32bit version on a 64bit system.
           # Do not remove ./usbmmidd_v2/deviceinstaller64.exe, as x86 exe cannot install and uninstall drivers when running on x64,
           # we need the x64 exe to install and uninstall the driver.
@@ -1058,7 +1059,12 @@ jobs:
 
       - name: Install build runtime
         run: |
-          brew install llvm create-dmg
+          # A dependency (python@3.x) can fail to link over files preinstalled on the runner;
+          # force the link and retry so the step does not fail on that alone.
+          if ! brew install llvm create-dmg; then
+              for f in $(brew list --formula | grep '^python@'); do brew link --overwrite "$f" || true; done
+              brew install llvm create-dmg
+          fi
           # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
           if command -v pkg-config &>/dev/null; then
               echo "pkg-config is already installed"
