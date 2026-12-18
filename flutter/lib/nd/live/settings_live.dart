@@ -32,7 +32,6 @@ const _permOptions = {
   NdPerm.control: kOptionEnableKeyboard,
   NdPerm.clipboard: kOptionEnableClipboard,
   NdPerm.files: kOptionEnableFileTransfer,
-  NdPerm.audio: kOptionEnableAudio,
 };
 
 /// Our section for an upstream settings tab key.

@@ -191,7 +191,6 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     NdPerm.control: true,
     NdPerm.files: true,
     NdPerm.clipboard: true,
-    NdPerm.audio: false,
   };
   final _since = DateTime.now().subtract(const Duration(minutes: 12, seconds: 4));
   final _login = TextEditingController(text: 'anna@techservice.pro');
@@ -1082,7 +1081,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       lockedNote: msp == null ? null : 'Задано ТехСервис',
       unattendedLocked: msp != null,
       proxyLocked: msp != null,
-      lockedPerms: msp == null ? const {} : const {NdPerm.files, NdPerm.audio},
+      lockedPerms: msp == null ? const {} : const {NdPerm.files},
       serversNote: msp == null
           ? null
           : 'Серверы задаёт ТехСервис. Их нельзя изменить здесь, чтобы программу не перенаправили на чужой сервер.',

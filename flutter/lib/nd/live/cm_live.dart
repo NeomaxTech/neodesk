@@ -22,7 +22,6 @@ const _permNames = {
   NdPerm.clipboard: 'clipboard',
   NdPerm.files: 'file',
   NdPerm.restart: 'restart',
-  NdPerm.audio: 'audio',
 };
 
 /// One connection in the connection-manager window (the person at this
@@ -67,7 +66,6 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
     client.clipboard,
     client.file,
     client.restart,
-    client.audio,
   ];
 
   void _setLocal(NdPerm p, bool v) {
@@ -80,8 +78,6 @@ class _NdClientCardLiveState extends State<NdClientCardLive> {
         client.file = v;
       case NdPerm.restart:
         client.restart = v;
-      case NdPerm.audio:
-        client.audio = v;
       case NdPerm.screen:
         break;
     }

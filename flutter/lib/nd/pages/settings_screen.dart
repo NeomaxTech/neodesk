@@ -252,7 +252,7 @@ class NdSettingsView extends StatelessWidget {
     final c = NdColors.of(context);
     final s = NdL.s;
     final permItems = ndPermissionItems();
-    const shown = [NdPerm.control, NdPerm.files, NdPerm.clipboard, NdPerm.audio];
+    const shown = [NdPerm.control, NdPerm.files, NdPerm.clipboard];
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       NdPermissionList(
         items: [NdPermission(title: s.unattended, hint: s.unattendedHint, icon: Icons.lock_clock_outlined)],

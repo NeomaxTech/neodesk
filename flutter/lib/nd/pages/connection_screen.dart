@@ -8,7 +8,7 @@ enum NdConnState { incoming, active, ended }
 
 /// Permissions the person at the computer grants, in display order. Index 0
 /// (see the screen) is always on.
-enum NdPerm { screen, control, clipboard, files, restart, audio }
+enum NdPerm { screen, control, clipboard, files, restart }
 
 List<NdPermission> ndPermissionItems() {
   final s = NdL.s;
@@ -18,7 +18,6 @@ List<NdPermission> ndPermissionItems() {
     NdPermission(title: s.permClipboard, icon: Icons.content_paste_outlined),
     NdPermission(title: s.permFiles, hint: s.permFilesNote, icon: Icons.folder_outlined),
     NdPermission(title: s.permRestart, hint: s.permRestartNote, icon: Icons.restart_alt),
-    NdPermission(title: s.permAudio, icon: Icons.volume_up_outlined),
   ];
 }
 
@@ -30,7 +29,6 @@ String ndPermShort(NdPerm p) {
     NdPerm.clipboard => s.shortClipboard,
     NdPerm.files => s.shortFiles,
     NdPerm.restart => s.shortRestart,
-    NdPerm.audio => s.shortAudio,
   };
 }
 

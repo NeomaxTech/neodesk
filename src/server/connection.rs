@@ -609,7 +609,8 @@ impl Connection {
             unauthorized_id: Some(unauthorized),
             keyboard: Self::permission(keys::OPTION_ENABLE_KEYBOARD, &control_permissions),
             clipboard: Self::permission(keys::OPTION_ENABLE_CLIPBOARD, &control_permissions),
-            audio: Self::permission(keys::OPTION_ENABLE_AUDIO, &control_permissions),
+            // NeoDesk sends no sound or microphone: the feature is removed.
+            audio: false,
             // to-do: make sure is the option correct here
             file: Self::permission(keys::OPTION_ENABLE_FILE_TRANSFER, &control_permissions),
             restart: Self::permission(keys::OPTION_ENABLE_REMOTE_RESTART, &control_permissions),
@@ -872,8 +873,10 @@ impl Connection {
                                         conn.inner.clone(), conn.can_sub_clipboard_service());
                                 }
                             } else if &name == "audio" {
-                                conn.audio = enabled;
-                                conn.send_permission(Permission::Audio, enabled).await;
+                                // Sound is removed in NeoDesk: the switch can only turn it off.
+                                let _ = enabled;
+                                conn.audio = false;
+                                conn.send_permission(Permission::Audio, false).await;
                                 if conn.authorized {
                                     if let Some(s) = conn.server.upgrade() {
                                         if conn.is_authed_view_camera_conn() {
@@ -2454,7 +2457,8 @@ impl Connection {
     }
 
     fn audio_enabled(&self) -> bool {
-        self.audio && !self.disable_audio
+        // NeoDesk sends no sound or microphone, whatever the settings say.
+        false
     }
 
     #[cfg(any(target_os = "windows", feature = "unix-file-copy-paste"))]
@@ -4219,8 +4223,9 @@ impl Connection {
                             NonZeroI64::new(request.req_timestamp)
                                 .unwrap_or(NonZeroI64::new(get_time()).unwrap()),
                         );
-                        // Notify the connection manager.
-                        self.send_to_cm(Data::VoiceCallIncoming);
+                        // Voice calls use the microphone, which NeoDesk does not offer:
+                        // decline at once instead of asking the person at the computer.
+                        self.handle_voice_call(false).await;
                     } else {
                         self.close_voice_call().await;
                     }
