@@ -187,10 +187,26 @@ class NdIncomingFileView extends StatelessWidget {
     ]);
   }
 
+  /// Status in the middle, the button at the bottom where the thumb is,
+  /// like the question screen before it.
+  Widget _pinned(List<Widget> content, Widget actions) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Expanded(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: content,
+        ),
+      ),
+      const SizedBox(height: 16),
+      actions,
+    ]);
+  }
+
   Widget _loading(BuildContext context) {
     final c = NdColors.of(context);
     final mo = NdL.mo;
-    return Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    return _pinned([
       _title(context, mo.inLoading),
       const SizedBox(height: 14),
       Text(name, style: NdText.body.copyWith(color: c.ink)),
@@ -214,21 +230,19 @@ class NdIncomingFileView extends StatelessWidget {
         const SizedBox(height: 14),
         Text(progressText, style: NdText.caption.copyWith(color: c.muted)),
       ],
-      const SizedBox(height: 18),
-      NdButton(
-        label: mo.inCancel,
-        variant: NdButtonVariant.secondary,
-        size: NdButtonSize.large,
-        expand: true,
-        onPressed: onCancel,
-      ),
-    ]);
+    ], NdButton(
+      label: mo.inCancel,
+      variant: NdButtonVariant.secondary,
+      size: NdButtonSize.large,
+      expand: true,
+      onPressed: onCancel,
+    ));
   }
 
   Widget _done(BuildContext context) {
     final c = NdColors.of(context);
     final mo = NdL.mo;
-    return Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    return _pinned([
       Align(
         alignment: Alignment.centerLeft,
         child: Container(
@@ -248,11 +262,9 @@ class NdIncomingFileView extends StatelessWidget {
               ? NdStrings.fill(desktop ? mo.inDoneAppPc : mo.inDoneApp, {'folder': folder})
               : (desktop ? mo.inDoneHintPc : mo.inDoneHint),
           style: NdText.caption.copyWith(color: c.muted)),
-      const SizedBox(height: 18),
-      if (onOpen == null)
-        NdButton(label: mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose)
-      else
-        Row(children: [
+    ], onOpen == null
+        ? NdButton(label: mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose)
+        : Row(children: [
           Expanded(
             child: NdButton(
               label: mo.inBack,
@@ -272,19 +284,16 @@ class NdIncomingFileView extends StatelessWidget {
               onPressed: onOpen,
             ),
           ),
-        ]),
-    ]);
+        ]));
   }
 
   Widget _result(BuildContext context, String title, String text) {
     final c = NdColors.of(context);
-    return Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+    return _pinned([
       _title(context, title),
       const SizedBox(height: 14),
       Text(text, style: NdText.body.copyWith(color: c.ink)),
-      const SizedBox(height: 18),
-      NdButton(label: NdL.mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose),
-    ]);
+    ], NdButton(label: NdL.mo.inBack, size: NdButtonSize.large, expand: true, onPressed: onClose));
   }
 }
 

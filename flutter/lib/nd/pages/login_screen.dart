@@ -71,20 +71,31 @@ class NdSignInView extends StatelessWidget {
     return LayoutBuilder(builder: (context, box) {
       final wide = box.maxWidth >= 860;
       final card = _card(context);
-      return Container(
+      final pad = wide ? 40.0 : 24.0;
+      final content = wide
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                SizedBox(width: 420, child: card),
+                const SizedBox(width: 48),
+                const SizedBox(width: 300, child: NdSignInBenefits()),
+              ],
+            )
+          : ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: card);
+      // A short window (or the Microsoft/Google waiting step) must scroll, not clip.
+      return ColoredBox(
         color: c.surface,
-        padding: EdgeInsets.all(wide ? 40 : 24),
-        child: wide
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  SizedBox(width: 420, child: card),
-                  const SizedBox(width: 48),
-                  const SizedBox(width: 300, child: NdSignInBenefits()),
-                ],
-              )
-            : ConstrainedBox(constraints: const BoxConstraints(maxWidth: 420), child: card),
+        child: SingleChildScrollView(
+          padding: EdgeInsets.all(pad),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minWidth: box.hasBoundedWidth ? box.maxWidth - pad * 2 : 0,
+              minHeight: box.hasBoundedHeight ? box.maxHeight - pad * 2 : 0,
+            ),
+            child: Center(child: content),
+          ),
+        ),
       );
     });
   }

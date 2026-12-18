@@ -400,7 +400,10 @@ class NdConnectionView extends StatelessWidget {
             _who(context),
             if (events.isNotEmpty) ...[
               const SizedBox(height: 16),
-              NdEventLog(events: events),
+              // The session is over: requests in the log can no longer be answered.
+              NdEventLog(events: [
+                for (final e in events) NdEvent(time: e.time, text: e.text, detail: e.detail),
+              ]),
             ],
           ]),
         ),

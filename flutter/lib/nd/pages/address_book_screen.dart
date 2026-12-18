@@ -333,7 +333,7 @@ List<NdAbDevice> ndFilterDevices(List<NdAbDevice> devices, String query) {
 
 const _colId = 118.0;
 const _colStatus = 108.0;
-const _colAction = 176.0;
+const _colAction = 192.0;
 
 class _HeaderRow extends StatelessWidget {
   const _HeaderRow();
