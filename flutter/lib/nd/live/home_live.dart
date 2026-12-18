@@ -47,12 +47,8 @@ class _NdHomeLiveState extends State<NdHomeLive> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ndShowFirstRunDoneOnce(context);
     });
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (_idController.text.isEmpty) {
-        final last = await bind.mainGetLastRemoteId();
-        if (mounted && _idController.text.isEmpty) _idController.id = last;
-      }
-    });
+    // NeoDesk: the ID field starts empty; the last ID is not filled in for the next
+    // person at this computer. Recent devices are listed below it.
   }
 
   @override

@@ -1045,8 +1045,12 @@ async fn handle(data: Data, stream: &mut Connection) {
             Some(value) => {
                 let mut updated = true;
                 if name == "id" {
-                    // An empty id would wipe the local id and unconfirm the key (cf. #15626).
-                    if value.is_empty() {
+                    // NeoDesk: the ID is random and given by the program; nobody may set it.
+                    if Config::is_disable_change_id() {
+                        log::warn!("Ignoring id write over IPC: changing ID is disabled");
+                        updated = false;
+                    } else if value.is_empty() {
+                        // An empty id would wipe the local id and unconfirm the key (cf. #15626).
                         log::warn!("Ignoring empty id write over IPC");
                         updated = false;
                     } else {

@@ -82,10 +82,7 @@ class _NdMobileConnectPageState extends State<NdMobileConnectPage> {
     gFFI.recentPeersModel.addListener(_changed);
     gFFI.favoritePeersModel.addListener(_changed);
     _onlines.start();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      final last = await bind.mainGetLastRemoteId();
-      if (mounted && _id.text.isEmpty && last.isNotEmpty) _id.text = ndFormatId(last);
-    });
+    // NeoDesk: the ID field starts empty; recent devices are listed below it.
   }
 
   @override

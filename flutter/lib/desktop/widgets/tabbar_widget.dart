@@ -24,7 +24,9 @@ import '../../utils/multi_window_manager.dart';
 const double _kTabBarHeight = kDesktopRemoteTabBarHeight;
 const double _kIconSize = 18;
 const double _kDividerIndent = 10;
-const double _kActionIconSize = 12;
+const double _kActionIconSize = 14;
+// NeoDesk: minimise / maximise / close are as wide as the system ones.
+const double _kWindowButtonWidth = 46;
 
 class TabInfo {
   final String key; // Notice: cm use client_id.toString() as key
@@ -794,6 +796,7 @@ class WindowActionPanelState extends State<WindowActionPanel> {
                     }
                   },
                   isClose: false,
+                  boxWidth: _kWindowButtonWidth,
                 ),
               if (widget.showMaximize && !isMacOS)
                 Obx(() => ActionIcon(
@@ -807,6 +810,7 @@ class WindowActionPanelState extends State<WindowActionPanel> {
                           ? null
                           : _toggleMaximize,
                       isClose: false,
+                      boxWidth: _kWindowButtonWidth,
                     )),
               if (widget.showClose && !isMacOS)
                 ActionIcon(
@@ -828,6 +832,7 @@ class WindowActionPanelState extends State<WindowActionPanel> {
                     }
                   },
                   isClose: true,
+                  boxWidth: _kWindowButtonWidth,
                 )
             ],
           ),
@@ -1269,6 +1274,7 @@ class ActionIcon extends StatefulWidget {
   final bool isClose;
   final double iconSize;
   final double boxSize;
+  final double? boxWidth;
 
   const ActionIcon(
       {Key? key,
@@ -1278,7 +1284,8 @@ class ActionIcon extends StatefulWidget {
       this.onTapDown,
       this.isClose = false,
       this.iconSize = _kActionIconSize,
-      this.boxSize = _kTabBarHeight - 1})
+      this.boxSize = _kTabBarHeight - 1,
+      this.boxWidth})
       : super(key: key);
 
   @override
@@ -1302,7 +1309,7 @@ class _ActionIconState extends State<ActionIcon> {
         onTapDown: widget.onTapDown,
         child: SizedBox(
           height: widget.boxSize,
-          width: widget.boxSize,
+          width: widget.boxWidth ?? widget.boxSize,
           child: widget.onTap == null
               ? Icon(
                   widget.icon,

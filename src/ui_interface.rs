@@ -1137,6 +1137,10 @@ impl DeployResult {
 }
 
 pub fn deploy_device(token: String, new_id: Option<String>) -> DeployResult {
+    // NeoDesk: a device keeps its own random ID; a server cannot assign one.
+    if new_id.is_some() && Config::is_disable_change_id() {
+        return DeployResult::Error("Changing ID is disabled".to_owned());
+    }
     if Config::no_register_device() {
         return DeployResult::Error("Cannot deploy an unregistrable device!".to_owned());
     }
@@ -1556,6 +1560,11 @@ pub async fn change_id_shared(id: String, old_id: String) -> String {
 }
 
 pub async fn change_id_shared_(id: String, old_id: String) -> &'static str {
+    // NeoDesk: the ID is random and given by the program; nobody may choose it.
+    if Config::is_disable_change_id() {
+        let _ = (id, old_id);
+        return "Changing ID is disabled";
+    }
     if !hbb_common::is_valid_custom_id(&id) {
         log::debug!(
             "debugging invalid id: \"{id}\", len: {}, base64: \"{}\"",
