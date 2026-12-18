@@ -1334,7 +1334,9 @@ fn get_api_server_(api: String, custom: String) -> String {
             return format!("http://{}", s);
         }
     }
-    "https://rs.neomax.az".to_owned()
+    // NeoDesk platform API (sign-in, address book). Builds up to 1.5.4 used https://rs.neomax.az,
+    // which the same server also answers, so older installs keep working.
+    "https://api.desk.neomax.az".to_owned()
 }
 
 #[inline]
