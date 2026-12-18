@@ -727,7 +727,7 @@ class NdAddDeviceView extends StatelessWidget {
           enabled: !busy,
           autofocus: true,
           mono: true,
-          hint: '000 000 000',
+          hint: '0 000 000 000',
           keyboardType: TextInputType.text,
           onSubmitted: (_) => onAdd?.call(),
         ),

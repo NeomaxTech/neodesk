@@ -119,7 +119,7 @@ class NdMobileConsentView extends StatelessWidget {
                         style: NdText.heading.copyWith(color: c.ink)),
                     if (org != null && org!.isNotEmpty)
                       Text(org!, style: NdText.body.copyWith(color: c.muted)),
-                    Text(NdStrings.fill(mo.consentFrom, {'id': ndFormatId(peerId)}),
+                    Text(NdStrings.fill(mo.consentFrom, {'id': ndFormatId(peerId).replaceAll(' ', '\u00A0')}),
                         style: NdText.caption.copyWith(color: c.muted)),
                   ]),
                 ),

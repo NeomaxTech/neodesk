@@ -151,7 +151,7 @@ class NdConnectionView extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(name, style: NdText.body.copyWith(color: c.ink, fontWeight: FontWeight.w600)),
             Text(
-              NdStrings.fill(s.fromComputer, {'id': ndFormatId(peerId)}),
+              NdStrings.fill(s.fromComputer, {'id': ndFormatId(peerId).replaceAll(' ', '\u00A0')}),
               style: NdText.caption.copyWith(color: c.muted),
             ),
             if (kindLabel != null) ...[

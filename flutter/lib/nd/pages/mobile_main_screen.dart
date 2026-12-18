@@ -174,7 +174,7 @@ class _ConnectCard extends StatelessWidget {
               decoration: InputDecoration(
                 filled: true,
                 fillColor: c.surface,
-                hintText: '000 000 000',
+                hintText: '0 000 000 000',
                 hintStyle: NdText.deviceId.copyWith(fontSize: 24, height: 1.2, color: c.line),
                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 border: OutlineInputBorder(

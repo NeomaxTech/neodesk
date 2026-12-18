@@ -257,7 +257,7 @@ class _ThisComputer extends StatelessWidget {
       child: NdCard(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const NdIdDisplay(
-            id: '482913077',
+            id: '1482913077',
             label: 'Ваш ID',
             copyLabel: 'Скопировать',
             copiedLabel: 'Скопировано',
@@ -323,7 +323,7 @@ class _Devices extends StatelessWidget {
       child: Column(children: [
         NdDeviceRow(
           name: 'Бухгалтерия-2',
-          id: '284557901',
+          id: '1284557901',
           client: 'ООО «Каспий Трейд»',
           os: 'Windows 11',
           status: NdStatus.online,
@@ -334,7 +334,7 @@ class _Devices extends StatelessWidget {
         const SizedBox(height: 8),
         NdDeviceRow(
           name: 'Ресепшн',
-          id: '731004218',
+          id: '1731004218',
           client: 'Клиника «Шафа»',
           os: 'macOS 15',
           osIcon: Icons.laptop_mac_outlined,
@@ -346,7 +346,7 @@ class _Devices extends StatelessWidget {
         const SizedBox(height: 8),
         const NdDeviceRow(
           name: 'Склад, ноутбук кладовщика с очень длинным названием',
-          id: '905112633',
+          id: '1905112633',
           client: 'ООО «Каспий Трейд»',
           os: 'Windows 10',
           status: NdStatus.offline,

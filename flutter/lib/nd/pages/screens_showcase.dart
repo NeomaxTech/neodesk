@@ -179,7 +179,7 @@ class NdScreenSampleView extends StatefulWidget {
 }
 
 class _NdScreenSampleViewState extends State<NdScreenSampleView> {
-  final _id = TextEditingController(text: '615 204 398');
+  final _id = TextEditingController(text: '1 615 204 398');
   var _perms = [true, true, true, false, false, false];
   bool _paused = false;
   bool _viewOnly = false;
@@ -209,14 +209,14 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   final _histNote = TextEditingController();
   NdNoteState _histNoteState = NdNoteState.idle;
   final Map<String, String> _histNotes = {};
-  final _phoneId = TextEditingController(text: '615 204 39');
+  final _phoneId = TextEditingController(text: '16 152 043');
   NdMobileDevicesTab _phoneTab = NdMobileDevicesTab.recent;
   bool _phoneEditing = false;
-  List<String> _phoneFavs = ['615204398', '106932474', '742318590'];
+  List<String> _phoneFavs = ['1615204398', '1106932474', '1742318590'];
   final _abQuery = TextEditingController();
   NdMobileAbFilter _abFilter = NdMobileAbFilter.all;
-  String? _abOpen = '106932474';
-  final _abNewId = TextEditingController(text: '557 302 841');
+  String? _abOpen = '1106932474';
+  final _abNewId = TextEditingController(text: '1 557 302 841');
   final _abNewName = TextEditingController(text: 'Склад-ПК');
   String? _abNewClient = 'Альфа-Строй';
   bool _shareOn = true;
@@ -240,13 +240,13 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
   );
 
   static const _devices = [
-    NdAbDevice(id: '615204398', name: 'Бухгалтерия-02', client: 'Альфа-Строй', system: 'Windows 11', status: NdStatus.online, favorite: true),
-    NdAbDevice(id: '377120845', name: 'Ресепшен ноутбук', client: 'Медцентр «Здоровье»', system: 'Windows 10', status: NdStatus.online),
-    NdAbDevice(id: '904551263', name: 'Склад-ПК', client: 'Альфа-Строй', system: 'Windows 10', status: NdStatus.offline),
-    NdAbDevice(id: '218664019', name: 'Директор MacBook', client: 'Альфа-Строй', system: 'macOS 15', status: NdStatus.online),
-    NdAbDevice(id: '530087712', name: 'Регистратура-1', client: 'Медцентр «Здоровье»', system: 'Windows 11', status: NdStatus.online),
-    NdAbDevice(id: '106932474', name: 'Сервер 1С', client: 'Альфа-Строй', system: 'Windows Server 2022', status: NdStatus.online),
-    NdAbDevice(id: '742318590', name: 'Касса-3', client: 'Кофейня «Зерно»', system: 'Ubuntu 24.04', status: NdStatus.offline),
+    NdAbDevice(id: '1615204398', name: 'Бухгалтерия-02', client: 'Альфа-Строй', system: 'Windows 11', status: NdStatus.online, favorite: true),
+    NdAbDevice(id: '1377120845', name: 'Ресепшен ноутбук', client: 'Медцентр «Здоровье»', system: 'Windows 10', status: NdStatus.online),
+    NdAbDevice(id: '1904551263', name: 'Склад-ПК', client: 'Альфа-Строй', system: 'Windows 10', status: NdStatus.offline),
+    NdAbDevice(id: '1218664019', name: 'Директор MacBook', client: 'Альфа-Строй', system: 'macOS 15', status: NdStatus.online),
+    NdAbDevice(id: '1530087712', name: 'Регистратура-1', client: 'Медцентр «Здоровье»', system: 'Windows 11', status: NdStatus.online),
+    NdAbDevice(id: '1106932474', name: 'Сервер 1С', client: 'Альфа-Строй', system: 'Windows Server 2022', status: NdStatus.online),
+    NdAbDevice(id: '1742318590', name: 'Касса-3', client: 'Кофейня «Зерно»', system: 'Ubuntu 24.04', status: NdStatus.offline),
   ];
 
   @override
@@ -312,7 +312,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       NdScreenSample.phoneConsent => _phone(NdMobileConsentView(
           name: 'Эльчин Мамедов',
           org: 'техник ТехСервис',
-          peerId: '615204398',
+          peerId: '1615204398',
           control: _cControl,
           files: _cFiles,
           onControl: (v) => setState(() => _cControl = v),
@@ -450,7 +450,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       onInstall: () {},
       onRunWithout: () {},
       onAgreement: () {},
-      myId: '615204398',
+      myId: '1615204398',
       onClose: () {},
     );
   }
@@ -465,26 +465,26 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     final s1 = at(0, 10, 12), s2 = at(0, 9, 5), s3 = at(1, 16, 40), s4 = at(3, 14, 2), s5 = at(4, 11, 30);
     final i1 = at(5, 18, 10), i2 = at(18, 9, 44);
     return [
-      NdHistSession(key: 's0', dir: NdHistDir.outgoing, start: at(0, 10, 58), live: true, peerId: '106932474', device: 'Сервер 1С', who: 'Альфа-Строй', direct: true,
+      NdHistSession(key: 's0', dir: NdHistDir.outgoing, start: at(0, 10, 58), live: true, peerId: '1106932474', device: 'Сервер 1С', who: 'Альфа-Строй', direct: true,
           events: [ev(at(0, 10, 58), 'Подключение установлено')]),
-      NdHistSession(key: 's1', dir: NdHistDir.outgoing, start: s1, end: s1.add(const Duration(minutes: 35)), peerId: '615204398', device: 'Бухгалтерия · Ольга', who: 'Альфа-Строй', direct: true,
+      NdHistSession(key: 's1', dir: NdHistDir.outgoing, start: s1, end: s1.add(const Duration(minutes: 35)), peerId: '1615204398', device: 'Бухгалтерия · Ольга', who: 'Альфа-Строй', direct: true,
           note: 'Настроила рабочую почту в Outlook, перенесла подпись.',
           events: [ev(s1, 'Подключение установлено'), ev(s1.add(const Duration(minutes: 19)), 'Перезапуск Outlook'), ev(s1.add(const Duration(minutes: 35)), 'Сессия завершена')]),
-      NdHistSession(key: 's2', dir: NdHistDir.outgoing, start: s2, end: s2.add(const Duration(minutes: 72)), peerId: '482913077', device: 'Сервер 1С · Альфа-Строй', who: 'Альфа-Строй', direct: false,
+      NdHistSession(key: 's2', dir: NdHistDir.outgoing, start: s2, end: s2.add(const Duration(minutes: 72)), peerId: '1482913077', device: 'Сервер 1С · Альфа-Строй', who: 'Альфа-Строй', direct: false,
           events: [ev(s2, 'Подключение установлено'), ev(s2.add(const Duration(minutes: 72)), 'Сессия завершена')]),
-      NdHistSession(key: 's3', dir: NdHistDir.outgoing, start: s3, end: s3.add(const Duration(minutes: 12)), peerId: '730118562', device: 'Регистратура, ПК 2', who: 'Медцентр «Здоровье»', kind: NdHistKind.viewOnly, direct: true,
+      NdHistSession(key: 's3', dir: NdHistDir.outgoing, start: s3, end: s3.add(const Duration(minutes: 12)), peerId: '1730118562', device: 'Регистратура, ПК 2', who: 'Медцентр «Здоровье»', kind: NdHistKind.viewOnly, direct: true,
           note: 'Показала, как сменить принтер по умолчанию.',
           events: [ev(s3, 'Подключение установлено'), ev(s3, 'Включён режим «только просмотр»'), ev(s3.add(const Duration(minutes: 12)), 'Сессия завершена')]),
-      NdHistSession(key: 's4', dir: NdHistDir.outgoing, start: s4, end: s4.add(const Duration(minutes: 48)), peerId: '209774315', device: 'Касса · Кофейня «Зерно»', who: 'Кофейня «Зерно»', kind: NdHistKind.files,
+      NdHistSession(key: 's4', dir: NdHistDir.outgoing, start: s4, end: s4.add(const Duration(minutes: 48)), peerId: '1209774315', device: 'Касса · Кофейня «Зерно»', who: 'Кофейня «Зерно»', kind: NdHistKind.files,
           note: 'Переустановила драйвер чекового принтера.',
           events: [ev(s4, 'Подключение установлено'), ev(s4.add(const Duration(minutes: 48)), 'Сессия завершена')]),
-      NdHistSession(key: 's5', dir: NdHistDir.outgoing, start: s5, end: s5.add(const Duration(minutes: 6)), peerId: '391640228', device: 'Ноутбук директора', who: 'Альфа-Строй', declined: true,
+      NdHistSession(key: 's5', dir: NdHistDir.outgoing, start: s5, end: s5.add(const Duration(minutes: 6)), peerId: '1391640228', device: 'Ноутбук директора', who: 'Альфа-Строй', declined: true,
           events: [ev(s5, 'Запрос на подключение'), ev(s5.add(const Duration(minutes: 6)), 'Пользователь отклонил запрос')]),
-      NdHistSession(key: 'i1', dir: NdHistDir.incoming, start: i1, end: i1.add(const Duration(minutes: 20)), peerId: '120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор',
+      NdHistSession(key: 'i1', dir: NdHistDir.incoming, start: i1, end: i1.add(const Duration(minutes: 20)), peerId: '1120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор',
           events: [ev(i1, 'Руслан Алиев подключился: экран, управление'), ev(i1.add(const Duration(minutes: 20)), 'Сессия завершена')]),
-      NdHistSession(key: 'i2', dir: NdHistDir.incoming, start: i2, end: i2.add(const Duration(minutes: 8)), peerId: '120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор', kind: NdHistKind.viewOnly,
+      NdHistSession(key: 'i2', dir: NdHistDir.incoming, start: i2, end: i2.add(const Duration(minutes: 8)), peerId: '1120557903', device: 'Руслан Алиев', who: 'ТехСервис · администратор', kind: NdHistKind.viewOnly,
           events: [ev(i2, 'Руслан Алиев подключился: экран'), ev(i2.add(const Duration(minutes: 8)), 'Сессия завершена')]),
-      NdHistSession(key: 'i3', dir: NdHistDir.incoming, start: at(2, 20, 41), peerId: '993104227', device: 'Неизвестный', declined: true,
+      NdHistSession(key: 'i3', dir: NdHistDir.incoming, start: at(2, 20, 41), peerId: '1993104227', device: 'Неизвестный', declined: true,
           events: [ev(at(2, 20, 41), 'Запрос на подключение от Неизвестный'), ev(at(2, 20, 41), 'Вы отклонили запрос')]),
     ];
   }
@@ -852,7 +852,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     final mo = NdL.mo;
     return NdMobileShareView(
       on: on,
-      id: '742318590',
+      id: '1742318590',
       password: 'k7m4p2',
       onNewPassword: () {},
       onTurnOn: () => setState(() => _shareOn = !_shareOn),
@@ -918,7 +918,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     return NdMobileAddressBookView(
       devices: [
         for (final d in _devices)
-          NdAbDevice(id: d.id, name: d.name, status: d.id == '904551263' ? NdStatus.session : d.status, client: d.client, system: d.system, favorite: favs.contains(d.id)),
+          NdAbDevice(id: d.id, name: d.name, status: d.id == '1904551263' ? NdStatus.session : d.status, client: d.client, system: d.system, favorite: favs.contains(d.id)),
       ],
       query: _abQuery,
       filter: _abFilter,
@@ -971,7 +971,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
     return _shell(
       0,
       NdMainView(
-        myId: '482913077',
+        myId: '1482913077',
         password: 'k7m-42q',
         onRefreshPassword: () {},
         idController: _id,
@@ -980,10 +980,10 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onOpenAddressBook: () {},
         onOpenRecent: (_) {},
         recent: const [
-          NdRecentDevice(id: '615204398', name: 'Бухгалтерия-02', status: NdStatus.online),
-          NdRecentDevice(id: '377120845', name: 'Ресепшен ноутбук', status: NdStatus.session),
-          NdRecentDevice(id: '904551263', name: 'Склад-ПК', status: NdStatus.offline),
-          NdRecentDevice(id: '218664019', name: 'Директор MacBook', status: NdStatus.online),
+          NdRecentDevice(id: '1615204398', name: 'Бухгалтерия-02', status: NdStatus.online),
+          NdRecentDevice(id: '1377120845', name: 'Ресепшен ноутбук', status: NdStatus.session),
+          NdRecentDevice(id: '1904551263', name: 'Склад-ПК', status: NdStatus.offline),
+          NdRecentDevice(id: '1218664019', name: 'Директор MacBook', status: NdStatus.online),
         ],
       ),
     );
@@ -998,7 +998,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
       onHideOutgoing: () {},
       state: state,
       name: 'Анна Котова',
-      peerId: '284557901',
+      peerId: '1284557901',
       permissions: _perms,
       onPermissionChanged: (p, v) => setState(() {
         _perms = [..._perms]..[p.index] = v;
@@ -1049,7 +1049,7 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
           child: Center(
             child: NdSessionBar(
               name: 'Бухгалтерия-02',
-              peerId: '615204398',
+              peerId: '1615204398',
               client: 'Альфа-Строй',
               latency: '38 ms',
               direct: true,

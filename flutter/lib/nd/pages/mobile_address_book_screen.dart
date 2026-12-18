@@ -521,7 +521,7 @@ class NdMobileAddDeviceSheet extends StatelessWidget {
                 inputFormatters: [ndIdInputFormatter()],
                 keyboardType: TextInputType.number,
                 style: NdText.data.copyWith(fontSize: 16, color: c.ink),
-                decoration: deco('000 000 000', mono: true),
+                decoration: deco('0 000 000 000', mono: true),
               ),
               const SizedBox(height: 14),
               label(mo.abNameField),

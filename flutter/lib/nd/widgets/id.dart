@@ -8,13 +8,14 @@ import 'basics.dart';
 import 'button.dart';
 import 'pressable.dart';
 
-/// `482913077` → `482 913 077`. IDs with letters (custom IDs) stay as they are.
+/// `1482913077` → `1 482 913 077`, grouped in threes from the right like a number.
+/// IDs with letters (custom IDs) stay as they are.
 String ndFormatId(String id) {
   final raw = id.replaceAll(' ', '');
   if (!RegExp(r'^\d+$').hasMatch(raw)) return raw;
   final b = StringBuffer();
   for (var i = 0; i < raw.length; i++) {
-    if (i > 0 && i % 3 == 0) b.write(' ');
+    if (i > 0 && (raw.length - i) % 3 == 0) b.write(' ');
     b.write(raw[i]);
   }
   return b.toString();
@@ -135,7 +136,7 @@ class _NdIdFieldState extends State<NdIdField> {
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
-                hintText: '000 000 000',
+                hintText: '0 000 000 000',
                 hintStyle: NdText.deviceId.copyWith(fontSize: 22, height: 1.2, color: c.line),
                 contentPadding: EdgeInsets.zero,
               ),
