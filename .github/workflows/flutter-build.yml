@@ -1059,11 +1059,15 @@ jobs:
 
       - name: Install build runtime
         run: |
+          # Homebrew ships no Intel bottles for this macOS (Tier 3), so `llvm` would be compiled
+          # from source for ~5 hours. It is keg-only and nothing in the build uses it (Xcode's
+          # clang/libclang is used), so Intel installs only create-dmg.
+          if [ "${{ matrix.job.arch }}" = "x86_64" ]; then pkgs="create-dmg"; else pkgs="llvm create-dmg"; fi
           # A dependency (python@3.x) can fail to link over files preinstalled on the runner;
           # force the link and retry so the step does not fail on that alone.
-          if ! brew install llvm create-dmg; then
+          if ! brew install $pkgs; then
               for f in $(brew list --formula | grep '^python@'); do brew link --overwrite "$f" || true; done
-              brew install llvm create-dmg
+              brew install $pkgs
           fi
           # pkg-config is handled in a separate step, because it may be already installed by `macos-latest`(14.7.1) runner
           if command -v pkg-config &>/dev/null; then
