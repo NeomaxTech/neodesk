@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 
 import '../l10n.dart';
@@ -93,11 +95,24 @@ class NdShellProfile extends StatelessWidget {
   }
 }
 
+/// What the device looks like when there is no picture of its screen yet.
+enum NdDeviceKind { desktop, laptop, mac }
+
 class NdRecentDevice {
-  const NdRecentDevice({required this.id, required this.name, required this.status});
+  const NdRecentDevice({
+    required this.id,
+    required this.name,
+    required this.status,
+    this.kind = NdDeviceKind.desktop,
+    this.thumb,
+  });
   final String id;
   final String name;
   final NdStatus status;
+  final NdDeviceKind kind;
+
+  /// The last picture of its screen (PNG), saved when the previous session closed.
+  final Uint8List? thumb;
 }
 
 /// Main technician screen: this computer's ID and password, connect by ID,
@@ -368,38 +383,22 @@ class NdRecentCard extends StatelessWidget {
               AspectRatio(
                 aspectRatio: 16 / 10,
                 child: Container(
+                  clipBehavior: Clip.antiAlias,
                   decoration: BoxDecoration(
                     color: c.surface,
                     borderRadius: BorderRadius.circular(4),
                     border: Border.all(color: frame, width: 2),
                   ),
-                  child: LayoutBuilder(builder: (context, b) {
-                    return Stack(children: [
-                      Positioned(
-                        left: b.maxWidth * 0.14,
-                        top: b.maxHeight * 0.16,
-                        width: b.maxWidth * 0.46,
-                        height: 10,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                              color: c.line, borderRadius: BorderRadius.circular(4)),
-                        ),
-                      ),
-                      Positioned(
-                        left: b.maxWidth * 0.14,
-                        top: b.maxHeight * 0.36,
-                        width: b.maxWidth * 0.72,
-                        height: b.maxHeight * 0.40,
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            color: c.surfaceRaised,
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(color: c.line),
-                          ),
-                        ),
-                      ),
-                    ]);
-                  }),
+                  child: device.thumb != null
+                      ? Image.memory(
+                          device.thumb!,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          gaplessPlayback: true,
+                          filterQuality: FilterQuality.medium,
+                          errorBuilder: (_, __, ___) => _NdDeviceArt(kind: device.kind),
+                        )
+                      : _NdDeviceArt(kind: device.kind),
                 ),
               ),
               const SizedBox(height: 12),
@@ -453,4 +452,115 @@ class NdSectionPage extends StatelessWidget {
       ]),
     );
   }
+}
+
+/// A drawn computer, laptop or MacBook for a device whose screen has not been seen yet.
+class _NdDeviceArt extends StatelessWidget {
+  const _NdDeviceArt({required this.kind});
+  final NdDeviceKind kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = NdColors.of(context);
+    return LayoutBuilder(builder: (context, b) {
+      return CustomPaint(
+        size: Size(b.maxWidth, b.maxHeight),
+        painter: _DeviceArtPainter(
+          kind: kind,
+          body: c.line,
+          screen: c.surfaceRaised,
+          glow: c.brand.withValues(alpha: 0.22),
+          bar: c.brand.withValues(alpha: 0.55),
+        ),
+      );
+    });
+  }
+}
+
+class _DeviceArtPainter extends CustomPainter {
+  _DeviceArtPainter({
+    required this.kind,
+    required this.body,
+    required this.screen,
+    required this.glow,
+    required this.bar,
+  });
+  final NdDeviceKind kind;
+  final Color body, screen, glow, bar;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final fill = Paint()..color = body;
+    final screenPaint = Paint()..color = screen;
+    // The screen is 64% of the card wide, centred a little above the middle.
+    final sw = w * 0.64, sh = sw * 0.62;
+    final left = (w - sw) / 2;
+    final top = (h - sh) / 2 - h * (kind == NdDeviceKind.desktop ? 0.08 : 0.04);
+    final outer = RRect.fromRectAndRadius(
+        Rect.fromLTWH(left, top, sw, sh), Radius.circular(sw * 0.035));
+    canvas.drawRRect(outer, fill);
+    final bezel = sw * 0.035;
+    final inner = Rect.fromLTWH(left + bezel, top + bezel, sw - bezel * 2, sh - bezel * 2);
+    canvas.drawRect(inner, screenPaint);
+    // A soft picture on the screen: a title strip and a window.
+    canvas.drawRect(
+        Rect.fromLTWH(inner.left, inner.top, inner.width, inner.height * 0.12), Paint()..color = glow);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromLTWH(inner.left + inner.width * 0.12, inner.top + inner.height * 0.3,
+                inner.width * 0.5, inner.height * 0.07),
+            const Radius.circular(2)),
+        Paint()..color = bar);
+    canvas.drawRRect(
+        RRect.fromRectAndRadius(
+            Rect.fromLTWH(inner.left + inner.width * 0.12, inner.top + inner.height * 0.48,
+                inner.width * 0.76, inner.height * 0.32),
+            const Radius.circular(3)),
+        Paint()..color = glow);
+
+    final bottom = top + sh;
+    switch (kind) {
+      case NdDeviceKind.desktop:
+        // Neck and foot of a monitor.
+        final neckW = sw * 0.1, neckH = sh * 0.2;
+        canvas.drawRect(Rect.fromLTWH((w - neckW) / 2, bottom, neckW, neckH), fill);
+        canvas.drawRRect(
+            RRect.fromRectAndRadius(
+                Rect.fromLTWH((w - sw * 0.36) / 2, bottom + neckH, sw * 0.36, sh * 0.06),
+                Radius.circular(sh * 0.03)),
+            fill);
+      case NdDeviceKind.laptop:
+      case NdDeviceKind.mac:
+        // A keyboard base a little wider than the lid, with a notch for opening it.
+        final baseW = sw * 1.18, baseH = sh * 0.07;
+        final base = RRect.fromRectAndCorners(
+          Rect.fromLTWH((w - baseW) / 2, bottom, baseW, baseH),
+          bottomLeft: Radius.circular(baseH),
+          bottomRight: Radius.circular(baseH),
+        );
+        canvas.drawRRect(base, fill);
+        final notchW = sw * 0.18;
+        canvas.drawRRect(
+            RRect.fromRectAndCorners(
+                Rect.fromLTWH((w - notchW) / 2, bottom, notchW, baseH * 0.45),
+                bottomLeft: Radius.circular(baseH * 0.3),
+                bottomRight: Radius.circular(baseH * 0.3)),
+            screenPaint);
+        if (kind == NdDeviceKind.mac) {
+          // MacBooks have a camera notch at the top of the screen.
+          final camW = inner.width * 0.12;
+          canvas.drawRRect(
+              RRect.fromRectAndCorners(
+                  Rect.fromLTWH((w - camW) / 2, inner.top, camW, inner.height * 0.06),
+                  bottomLeft: const Radius.circular(3),
+                  bottomRight: const Radius.circular(3)),
+              fill);
+        }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_DeviceArtPainter old) =>
+      old.kind != kind || old.body != body || old.screen != screen || old.glow != glow;
 }

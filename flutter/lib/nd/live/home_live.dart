@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hbb/common.dart';
 import 'package:flutter_hbb/common/formatter/id_formatter.dart';
 import 'package:flutter_hbb/common/widgets/login.dart' show loginDialog;
+import 'package:flutter_hbb/consts.dart';
 import 'package:flutter_hbb/desktop/pages/connection_page.dart' show OnlineStatusWidget;
 import 'package:flutter_hbb/models/model.dart';
 import 'package:flutter_hbb/models/peer_model.dart';
@@ -18,6 +19,7 @@ import 'ab_live.dart';
 import 'first_run_live.dart';
 import 'history_live.dart';
 import 'live_common.dart';
+import 'peer_thumbs.dart';
 import 'settings_live.dart';
 
 /// The technician's main window content (the "home" tab): nav rail with
@@ -46,6 +48,9 @@ class _NdHomeLiveState extends State<NdHomeLive> {
     Get.put<IDTextEditingController>(_idController);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ndShowFirstRunDoneOnce(context);
+    });
+    NdPeerThumbs.init().then((_) {
+      if (mounted) setState(() {});
     });
     // NeoDesk: the ID field starts empty; the last ID is not filled in for the next
     // person at this computer. Recent devices are listed below it.
@@ -177,10 +182,19 @@ class _NdMainLiveState extends State<_NdMainLive> {
     final name = p.alias.isNotEmpty
         ? p.alias
         : (p.hostname.isNotEmpty ? p.hostname : ndFormatId(p.id));
+    final words = '${p.alias} ${p.hostname}'.toLowerCase();
+    final kind = p.platform == kPeerPlatformMacOS
+        ? NdDeviceKind.mac
+        : RegExp(r'laptop|notebook|book|ноут|thinkpad|zenbook|ideapad|latitude')
+                .hasMatch(words)
+            ? NdDeviceKind.laptop
+            : NdDeviceKind.desktop;
     return NdRecentDevice(
       id: p.id,
       name: name,
       status: p.online ? NdStatus.online : NdStatus.offline,
+      kind: kind,
+      thumb: NdPeerThumbs.of(p.id),
     );
   }
 

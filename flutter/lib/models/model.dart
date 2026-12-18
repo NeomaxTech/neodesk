@@ -50,6 +50,7 @@ import 'package:flutter_hbb/generated_bridge.dart'
     if (dart.library.html) 'package:flutter_hbb/web/bridge.dart';
 import 'package:flutter_hbb/native/custom_cursor.dart'
     if (dart.library.html) 'package:flutter_hbb/web/custom_cursor.dart';
+import '../nd/live/peer_thumbs.dart';
 
 typedef HandleMsgBox = Function(Map<String, dynamic> evt, String id);
 typedef ReconnectHandle = Function(OverlayDialogManager, SessionID, bool);
@@ -4417,6 +4418,8 @@ class FFI {
           canvasModel.scale,
           ffiModel.pi.currentDisplay);
     }
+    // NeoDesk: keep the last picture of the remote screen for its recent-device card.
+    if (!isWeb && id.isNotEmpty) await NdPeerThumbs.save(id, imageModel.image);
     imageModel.callbacksOnFirstImage.clear();
     shortcutModel.clear();
     await imageModel.update(null);

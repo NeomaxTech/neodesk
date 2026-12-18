@@ -981,9 +981,9 @@ class _NdScreenSampleViewState extends State<NdScreenSampleView> {
         onOpenRecent: (_) {},
         recent: const [
           NdRecentDevice(id: '1615204398', name: 'Бухгалтерия-02', status: NdStatus.online),
-          NdRecentDevice(id: '1377120845', name: 'Ресепшен ноутбук', status: NdStatus.session),
+          NdRecentDevice(id: '1377120845', name: 'Ресепшен ноутбук', status: NdStatus.session, kind: NdDeviceKind.laptop),
           NdRecentDevice(id: '1904551263', name: 'Склад-ПК', status: NdStatus.offline),
-          NdRecentDevice(id: '1218664019', name: 'Директор MacBook', status: NdStatus.online),
+          NdRecentDevice(id: '1218664019', name: 'Директор MacBook', status: NdStatus.online, kind: NdDeviceKind.mac),
         ],
       ),
     );
